@@ -89,8 +89,7 @@ font-family: "Ranade", serif; /* Ranade is a serif-ish transitional grotesk, but
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
   <!-- Your CSS and JS -->
-  <link rel="stylesheet" href="main.css">
-  <link rel="stylesheet" href="refresh.css">
+  <link rel="stylesheet" href="page.css?v=footer-spacing-20261114">
   <script defer="" src="scripts.js"></script>
 
 
@@ -152,37 +151,30 @@ font-family: "Ranade", serif; /* Ranade is a serif-ish transitional grotesk, but
 <body class="design-system-page">
 
   <%- include(`${templatePath}/shared/comp_progressBar`) %>
-  <%- include(`${templatePath}/shared2026/header`, {
-    headerVariant: 'detail',
-    headerHome: '/worklog',
-    headerAvatar: '../web_images/photo_profile_avatar.png',
-    headerLinks: [
-      { href: '#content1', label: 'Foundations' },
-      { href: '#content2', label: 'Elements' },
-      { href: '#content3', label: 'Components' },
-      { href: '#content4', label: 'Blocks' }
-    ]
-  }) %>
+  <div class="workroom-chrome">
+    <header class="nav">
+      <div class="container nav-inner">
+        <a href="/" class="nav-brand"><img src="/photo_profile_avatar.png" alt="Vicky Wang"><span>Vicky Wang</span></a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="/#work">Work</a>
+          <a href="#contact">Contact</a>
+          <a href="/resume/" class="btn btn-secondary">Resume</a>
+        </nav>
+      </div>
+    </header>
+  </div>
 
-  <section class="ds-refresh-hero">
-    <div class="ds-refresh-container">
-      <div class="ds-refresh-meta">
-        <span>PERSONAL DESIGN SYSTEM</span>
-        <span>2020 &ndash; PRESENT</span>
-      </div>
-      <div class="ds-refresh-hero-grid">
-        <div class="ds-refresh-hero-copy">
-          <p class="ds-refresh-kicker">A living product-design practice</p>
-          <h1>Designing the system behind the screens</h1>
-          <p class="ds-refresh-lead">A working archive of responsive foundations, reusable components, accessibility decisions, and design-to-code patterns developed across multiple generations of this portfolio.</p>
-          <p class="ds-refresh-note">Built from scratch as an earlier hands-on exploration, this system helped me understand how design decisions translate into reusable HTML, CSS, and JavaScript. It is separate from the system used for the current case-study pages.</p>
-        </div>
-        <figure class="ds-refresh-hero-media">
-          <img src="MockupL.png" alt="Responsive views of the Vicky Wang portfolio design system">
-        </figure>
-      </div>
-    </div>
-  </section>
+  <div class="workroom-chrome">
+    <section class="hero container">
+      <div class="eyebrow">PERSONAL DESIGN SYSTEM · 2020–PRESENT</div>
+      <h1>Designing the system <span>behind the screens.</span></h1>
+      <p>A working archive of responsive foundations, reusable components, accessibility decisions, and design-to-code patterns developed across multiple generations of this portfolio.</p>
+      <p>Built by hand as an earlier exploration, this library helped me understand how design decisions translate into reusable HTML, CSS, and JavaScript. It is separate from the system used for the current case-study pages.</p>
+      <figure class="media-panel">
+        <img src="MockupL.png" alt="Responsive views of the Vicky Wang portfolio design system">
+      </figure>
+    </section>
+  </div>
 
   <div class="wrapper ds-refresh-content">
     <div class="blankHXXS"></div>
@@ -2771,7 +2763,7 @@ font-family: "Ranade", serif; /* Ranade is a serif-ish transitional grotesk, but
               <%- include(`${templatePath}/shared/comp_tabs_content`, {name:'textualElements', idTab: `teTab3`, lableTxt:'_closingMessage'}) %>
               <!-- Tab 3 -->
               <div class="tabContent-content">
-                <%- include(`${templatePath}/shared/comp_closingMessage`, {CMspacing: false, version: '', message: '999'}) %>
+                
                 <%- include(`${templatePath}/shared/block_copyCode`, {
                   wrapperGrid: ``, 
                   copyCodeName:'closingMessage', 
@@ -3738,17 +3730,13 @@ font-family: "Ranade", serif; /* Ranade is a serif-ish transitional grotesk, but
               <div class="tabContent-content">
                 <div>
                   <div class="Grid Grid--gutters Grid--full">
-                    <%- include(`${templatePath}/shared/comp_textualElements_title`, {
-                    fontColor:``,
-                    fontSize:`h4`,
-                    titleText:`Default`,
-                    }) %>
+                    <div class="Grid-cell"><div class="element"><h4>Default</h4></div></div>
                   </div>
                   <nav class="headerDEMO" id="">
                     <div class="backgroundColorNavDEMO">
-                      <a href="http://vickywang.me/"><img class="logo pointer marginS" src="/icon/LOGO.svg" alt="VW" title="vickywang.me"></a>
-                      <div class="navbar">
-                        <ul class="nav-menu">
+                      <a href="http://vickywang.me/"><img class="ds-demo-logo" src="/icon/LOGO.svg" alt="VW" title="vickywang.me"></a>
+                      <div class="ds-demo-links">
+                        <ul class="ds-demo-menu">
 
                           <li class="nav-item marginZero active activeNav">
 
@@ -3791,11 +3779,7 @@ font-family: "Ranade", serif; /* Ranade is a serif-ish transitional grotesk, but
                   <div class="Grid Grid--gutters Grid--full">
 
 
-                    <%- include(`${templatePath}/shared/comp_textualElements_title`, {
-                    fontColor:``,
-                    fontSize:`h4`,
-                    titleText:`Back with Menu`,
-                    }) %>
+                    <div class="Grid-cell"><div class="element"><h4>Back with Menu</h4></div></div>
                   </div>
                   <nav class="headerDEMO navbarN" id="">
                     <div class="backgroundColorNavDEMO">
@@ -3805,8 +3789,8 @@ font-family: "Ranade", serif; /* Ranade is a serif-ish transitional grotesk, but
                         </div>
                         <h4 class="backText">BACK</h4>
                       </a>
-                      <div class="navbar">
-                        <ul class="nav-menu">
+                      <div class="ds-demo-links">
+                        <ul class="ds-demo-menu">
                           <li class="nav-item marginZero active activeNav">
                             <a href="/" class="nav-link_archived box">PROJECT</a>
                           </li>
@@ -3837,11 +3821,7 @@ font-family: "Ranade", serif; /* Ranade is a serif-ish transitional grotesk, but
                   <div class="Grid Grid--gutters Grid--full">
 
 
-                    <%- include(`${templatePath}/shared/comp_textualElements_title`, {
-                    fontColor:``,
-                    fontSize:`h4`,
-                    titleText:`Back + Text`,
-                    }) %>
+                    <div class="Grid-cell"><div class="element"><h4>Back + Text</h4></div></div>
                   </div>
                   <nav class="headerDEMO" id="">
                     <div class="backgroundColorNavDEMO">
@@ -3852,7 +3832,7 @@ font-family: "Ranade", serif; /* Ranade is a serif-ish transitional grotesk, but
                         </div>
                         <h4 class="backText">BACK</h4>
                       </a>
-                      <div class="navbar">
+                      <div class="ds-demo-links">
                         <a href="http://vickywang.me/"><img class="pointer widthXXS marginS" src="/icon/LOGOtxtOnly.svg" alt="VW" title="vickywang.me"></a>
                       </div>
                     </div>
@@ -4055,27 +4035,6 @@ font-family: "Ranade", serif; /* Ranade is a serif-ish transitional grotesk, but
 
 
 
-        <div class="wrapper">
-          <div class="Grid Grid--full Grid--gutters u-textCenter">
-            <div class="Grid-cell">
-              <div class="element">
-                <h1 class="colorYellowVW700 fontWeight400">Navigation Exploration</h1>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="wrapper">
-
-          <%- include(`${templatePath}/shared/block_cardNoPassword`, {
-          hoverBorderColor:``,
-          cardNoPwURL:`${websitePath}/design_system/navigation/`,
-          cardNoPwImgURL:`${websitePath}/project_images/vicky_website_short.svg`,
-          cardNoPwTitle: `Navigation Exploration`, 
-          cardNoPwDescription:`Developing a more structured and logical navigation system for displaying case
-                studies` 
-          }) %>
-
-        </div>
       </section>
 
       <div class="blankHS"></div>
@@ -4134,17 +4093,30 @@ font-family: "Ranade", serif; /* Ranade is a serif-ish transitional grotesk, but
 
 
   <!-- Shared across the platform -->
-  <%- include(`${templatePath}/shared/comp_closingMessage`, { 
-    version:``,  message:``}) %>
+  
 
   <%- include(`${templatePath}/shared/comp_modal`) %>
 
-  <%- include(`${templatePath}/shared2026/footer`, {
-    footerVariant: 'case-study',
-    footerAllCaseStudiesHref: '/worklog',
-    footerResumeHref: '/resume/'
-  }) %>
-
+  <div class="workroom-chrome">
+    <section class="career container" id="contact">
+      <div class="career-intro">
+        <img src="/photo_profile_avatar.png" alt="Vicky Wang">
+        <div class="career-intro-text">
+          <h2>Looking for my next product design role.</h2>
+          <p>I do my best work on marketplaces, operational tools, and partner integrations. If that sounds like your team, I’d like to hear about it.</p>
+          <div class="career-ctas">
+            <button type="button" class="btn btn-sm btn-primary" id="copy-email" data-email="vickyw.design@gmail.com">Copy email</button>
+            <a href="https://www.linkedin.com/in/vicky-wyq/" class="btn btn-sm btn-secondary">LinkedIn</a>
+            <a href="https://github.com/vicky-wyq" class="btn btn-sm btn-secondary">GitHub</a>
+            <a href="/resume/" class="btn btn-sm btn-secondary">Resume</a>
+            <span id="copy-email-status" class="copy-email-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="footer container"><span>&copy; 2020–2026 vickywang.me</span><span>Designed and built by Vicky Wang, with AI.</span></footer>
+  </div>
+  <script src="/workroom/scripts.js" defer></script>
 
   <!-- Shared across the platform -->
 </body>

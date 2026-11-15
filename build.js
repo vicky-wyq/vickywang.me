@@ -55,6 +55,30 @@ async function processFile(filePath, relativePath = '') {
 async function buildTemplates() {
   await clearOutputDir();
   await processFile(templatesDir);
+  // Reuse current Workroom foundations only inside the legacy design-system chrome.
+  // CSS scope prevents navigation, button, and reset rules from changing its demos.
+  const workroomStyles = await fs.readFile(path.join(templatesDir, 'workroom/style.css'), 'utf8');
+  const scopedChrome = `@scope (.workroom-chrome) {
+${workroomStyles.replace(/:root/g, ':scope')}
+ :scope { font-family: var(--sans); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+/* The legacy library also has a tiny floating .nav widget. Reset its geometry. */
+:scope .nav {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  transform: none;
+}
+:scope .nav-brand { flex-shrink: 0; white-space: nowrap; }
+:scope a:hover { color: var(--accent-hover) !important; }
+:scope .hero { padding-bottom: var(--section-space); }
+:scope .hero .media-panel { width: 100%; margin: 0; }
+:scope .hero .media-panel img { display: block; width: 100%; height: auto; }
+}`;
+  await fs.outputFile(path.join(outputDir, 'design_system/workroom-chrome.css'), scopedChrome);
   await fs.copy(
     path.join(__dirname, 'robots.txt'),
     path.join(outputDir, 'robots.txt')
