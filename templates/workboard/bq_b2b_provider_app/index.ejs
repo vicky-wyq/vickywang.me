@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+
+  <title>Vicky Wang · Product Designer · BabyQuip Provider App</title>
+  <meta name="description" content="Product designer for work where the hard part is the system. I design both sides of marketplaces: provider tools, customer booking flows, and partner integrations.">
+  <meta name="robots" content="noindex,nofollow">
+
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="../case-study-legacy.css?v=baseline-1">
+  <link rel="icon" href="/favicon.ico?v=charcoal-20261106" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=charcoal-20261106">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=charcoal-20261106">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=charcoal-20261106">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=charcoal-20261106">
+  <link rel="manifest" href="/site.webmanifest?v=charcoal-20261106">
+</head>
+
+<body class="case-study" data-side="supply" data-media-inset="flush">
+  <header class="nav">
+    <div class="container nav-inner case-header">
+      <a class="case-back" href="/workboard/">← All work</a>
+      <nav class="case-nav" aria-label="Case study sections">
+        <a href="#problem">Problem</a>
+        <a href="#research">Research</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#design">Decisions</a>
+        <a href="#experience">Experience</a>
+        <a href="#impact">Outcome</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="page-intro container section">
+      <div class="cluster u-mb-sm">
+        <span class="text-label text-faint u-mb-0">May–July 2026 · BabyQuip</span>
+        <span class="badge">SUPPLY SIDE — PROVIDER APP</span>
+      </div>
+      <h1 class="heading heading--display">A provider app for the work that happens away from a desk.</h1>
+      <p class="text-lead">I defined BabyQuip’s first provider app around planning the week, understanding each reservation, and handling time-sensitive work. The project was to make the platform’s existing capabilities useful on the go, with a focused first release.</p>
+      <figure class="u-m-0 u-mt-lg">
+        <div class="media-panel"><img class="modal-target" src="provider-app-overview.png" alt="BabyQuip provider app design overview showing the Inbox and weekly Reservations view" width="1318" height="930" fetchpriority="high" data-modal-gallery="provider-overview"></div>
+        <figcaption class="media-caption media-caption--title">Reservations and Inbox</figcaption>
+        <p class="text-body u-mt-xs">Two connected places to see upcoming work and respond in context.</p>
+      </figure>
+      <div class="metric-group">
+        <div class="grid grid--metrics rule-top">
+          <div>
+            <div class="metric">0 → 1</div>
+            <div class="outcome-description">BabyQuip’s first dedicated provider app</div>
+          </div>
+          <div>
+            <div class="metric">3 → 1</div>
+            <div class="outcome-description">attention types organized in one Inbox</div>
+          </div>
+          <div>
+            <div class="text-label">JULY 2026 MILESTONE</div>
+            <p class="text-body">Phase 1 design approved for engineering handoff</p>
+          </div>
+        </div>
+        <p class="text-note">These describe product scope and design delivery. The source case study reports no post-launch behavioral results.</p>
+      </div>
+      <div class="grid grid--metrics rule-top">
+        <div><div class="text-label">ROLE</div><p class="text-body">Senior UX designer · product definition, information architecture, core workflows, and engineering handoff</p></div>
+        <div><div class="text-label">CONSTRAINT</div><p class="text-body">Reuse existing BabyQuip capabilities. Phase 1 could not depend on a new routing, CRM, or operations backend.</p></div>
+        <div><div class="text-label">COLLABORATORS</div><p class="text-body">Product, engineering, operations, Service Desk, and internal Quality Providers</p></div>
+      </div>
+    </section>
+
+    <section class="section container" id="problem">
+      <div class="section-label">01 · PROBLEM</div>
+      <h2 class="heading">Providers worked in the field. The platform lived on a desktop.</h2>
+      <p class="text-lead">Providers run independent rental businesses: preparing gear, coordinating with customers, delivering orders, picking them up, and making the gear rentable again. Much of that work happens away from a computer.</p>
+      <p class="text-body">BabyQuip controlled the reservations, order details, messages, modifications, and transfers, but providers reached them through a desktop-oriented Partner Portal. They pieced together their working day with printed lists, notebooks, calendars, routing tools, SMS, and message templates.</p>
+      <aside class="takeaway" aria-label="The product question">
+        <p class="text-label">THE PRODUCT QUESTION</p>
+        <p class="text-lead u-mb-0">What should BabyQuip’s first provider app be responsible for?</p>
+      </aside>
+      <div class="grid grid--two u-mt-lg">
+        <div class="text-panel">
+          <div class="text-label">PARTNER PORTAL</div>
+          <h3 class="heading heading--small">Administer the business</h3>
+          <p class="text-body">The full set of BabyQuip administration and configuration tools.</p>
+        </div>
+        <div class="text-panel text-panel--highlighted">
+          <div class="text-label">MOBILE APP</div>
+          <h3 class="heading heading--small">Act on active work</h3>
+          <p class="text-body">Access the platform’s reservation context, communication, and required responses while operating in the real world.</p>
+        </div>
+      </div>
+      <h3 class="heading heading--small u-mt-lg">Routing mattered, but it was a different product problem</h3>
+      <p class="text-body">Routing came up repeatedly. It also required sequencing, travel-time logic, delivery windows, vehicle capacity, and support for different operating models. I kept it visible as a future opportunity while defining a first release that could use the capabilities BabyQuip already owned.</p>
+    </section>
+
+    <section class="section container" id="research">
+      <div class="section-label">02 · RESEARCH</div>
+      <h2 class="heading">The reservation was the record. The day was the working object.</h2>
+      <p class="text-lead">One provider printed outbound inventory lists, then rewrote each day in a notebook: route order, delivery windows, customer details, gear counts, confirmation checks, and completion marks. The platform held the information; the provider rebuilt it into a plan.</p>
+      <div class="grid grid--three u-mt-lg">
+        <div class="text-panel"><div class="text-label">01 · EXTRACT</div><h3 class="heading heading--small">Printed inventory</h3><p class="text-body">Gear and quantities came from the system’s outbound list.</p></div>
+        <div class="text-panel"><div class="text-label">02 · REORGANIZE</div><h3 class="heading heading--small">A daily plan</h3><p class="text-body">Timing, stops, instructions, and completion checks were assembled around the working day.</p></div>
+        <div class="text-panel"><div class="text-label">03 · LOOK AHEAD</div><h3 class="heading heading--small">A weekly view</h3><p class="text-body">Upcoming deliveries and pickups became a planning horizon.</p></div>
+      </div>
+      <p class="text-note">Summary of the printed-list and handwritten-plan artifacts described in the worklog case study.</p>
+      <h3 class="heading heading--small u-mt-lg">Evidence beyond the five-provider survey</h3>
+      <p class="text-body">I combined an exploratory survey of five providers with internal-provider and Service Desk conversations, real workflow artifacts, a Partner Portal audit, and account-calendar reviews sampled across lower, middle, and upper Supply Index ranges. The survey was directional; recurring patterns across these sources drove the decisions.</p>
+      <!-- Source: exploratory five-QP survey documented in the May–July 2026 worklog case study. -->
+      <div class="grid grid--three rule-top u-mt-lg">
+        <div><div class="metric metric--compact">4 of 5</div><p class="outcome-description">primarily communicated with customers by text</p></div>
+        <div><div class="metric metric--compact">4 of 5</div><p class="outcome-description">said conversations moved off-platform almost always</p></div>
+        <div><div class="metric metric--compact">0 of 5</div><p class="outcome-description">selected platform messaging as their primary method</p></div>
+      </div>
+      <p class="text-note">Small exploratory sample; these findings do not estimate behavior across the provider population.</p>
+      <div class="table-scroll u-mt-lg" tabindex="0" role="region" aria-label="Research findings and design implications">
+        <table class="data-table">
+          <caption>What changed the design</caption>
+          <thead><tr><th scope="col">Finding</th><th scope="col">Design implication</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Three time horizons</th><td>Support weekly planning, day-before coordination, and day-of execution.</td></tr>
+            <tr><th scope="row">Uneven daily workload</th><td>A Today-only home can look empty; a month view can bury immediate work. Start with the week.</td></tr>
+            <tr><th scope="row">Communication completes the job</th><td>Keep reservation context attached to customer conversations.</td></tr>
+            <tr><th scope="row">Context was rebuilt across tools</th><td>Bring customer, gear, location, changes, and next actions into the reservation.</td></tr>
+            <tr><th scope="row">Unread did not mean responsibility</th><td>Separate decisions that must persist from conversations and updates that only need awareness.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section container" id="architecture">
+      <div class="section-label">03 · ARCHITECTURE</div>
+      <h2 class="heading">Organize by the work and the response it needs.</h2>
+      <p class="text-lead">Two connected models shaped the app: a path from planning to action, and an Inbox that distinguishes responsibility from unread information.</p>
+      <div class="grid grid--four u-mt-lg">
+        <div class="rule-top"><div class="text-label">01 · WEEK</div><h3 class="heading heading--small">What is coming up?</h3><p class="text-body">Weekly calendar and workload indicators.</p></div>
+        <div class="rule-top"><div class="text-label">02 · DAY</div><h3 class="heading heading--small">What happens that day?</h3><p class="text-body">Date-specific deliveries and pickups.</p></div>
+        <div class="rule-top"><div class="text-label">03 · RESERVATION</div><h3 class="heading heading--small">What does this order need?</h3><p class="text-body">Timing, location, gear, instructions, customer, and history.</p></div>
+        <div class="rule-top"><div class="text-label">04 · ACTION</div><h3 class="heading heading--small">What must I do now?</h3><p class="text-body">Navigate, message, approve, decline, or respond to a transfer.</p></div>
+      </div>
+      <div class="table-scroll u-mt-xl" tabindex="0" role="region" aria-label="Inbox attention types and behavior">
+        <table class="data-table">
+          <caption>One Inbox, three behavioral contracts</caption>
+          <thead><tr><th scope="col">Type</th><th scope="col">What it means</th><th scope="col">When it clears</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Action Items</th><td>A decision or response is required: transfer offers and changes needing provider approval.</td><td>Persists until resolved.</td></tr>
+            <tr><th scope="row">Messages</th><td>A customer conversation may need a reply, with reservation context attached.</td><td>Preserves the conversation’s read state.</td></tr>
+            <tr><th scope="row">Alerts</th><td>A routine change should be noticed without becoming a permanent task.</td><td>Clears once the Alerts view is reviewed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="takeaway" aria-label="Architecture principle"><p class="text-label">THE DISTINCTION</p><p class="text-lead u-mb-0"><strong>Unread information and unresolved responsibility are different states.</strong> The app needed to make that distinction understandable.</p></aside>
+    </section>
+
+    <section class="section container" id="design">
+      <div class="section-label">04 · DESIGN DECISIONS</div>
+      <h2 class="heading">Three choices defined the first release.</h2>
+      <div class="stack stack--large u-mt-lg">
+        <div>
+          <h3 class="heading heading--small">Start with the week</h3>
+          <p class="text-body u-mb-sm">The weekly calendar became the default Reservations view. It gives lighter providers upcoming context and helps busy providers spot heavy days, without an often-empty Today dashboard or the portal’s dense month view. List View remains available for customer, reservation-number, and street searches, unpaid or recently booked filters, and custom dates.</p>
+          <figure class="u-m-0"><div class="media-panel cs-ar-wide"><img src="planning-options.svg" alt="Placeholder for Today-first, week-first, and list-first wireframe comparison" width="1120" height="700" loading="lazy"></div><figcaption class="media-caption media-caption--title">Planning-horizon exploration</figcaption><p class="text-note">Wireframe comparison placeholder retained from the source case study.</p></figure>
+        </div>
+        <div>
+          <h3 class="heading heading--small">One Inbox, with three distinct behaviors</h3>
+          <p class="text-body u-mb-sm">Separate destinations would scatter related reservation information. A mixed feed would give routine updates, customer conversations, and required decisions the same weight. I consolidated them into one Inbox while keeping their behaviors distinct. Each item links back to its reservation.</p>
+          <figure class="u-m-0"><div class="media-panel cs-ar-wide"><img src="inbox-options.svg" alt="Placeholder for separate destinations, mixed feed, and categorized Inbox comparison" width="1120" height="700" loading="lazy"></div><figcaption class="media-caption media-caption--title">Inbox-structure exploration</figcaption><p class="text-note">Wireframe comparison placeholder retained from the source case study.</p></figure>
+        </div>
+        <div>
+          <h3 class="heading heading--small">Put fulfillment first in reservation details</h3>
+          <p class="text-body u-mb-sm">The detail page prioritizes delivery and pickup windows, location, instructions, customer contact, gear, private notes, and change history. When a change needs approval, it shifts from reference to decision: an approval state at the top, highlighted changes, and persistent Approve / Decline actions.</p>
+          <figure class="u-m-0"><div class="media-panel cs-ar-wide"><img src="reservation-states.svg" alt="Placeholder for standard reservation details and the approval-required state" width="1120" height="700" loading="lazy"></div><figcaption class="media-caption media-caption--title">Reference mode and decision mode</figcaption><p class="text-note">Detailed screen placeholder retained from the source case study.</p></figure>
+        </div>
+      </div>
+      <h3 class="heading heading--small u-mt-xl">Draw a boundary the team can build</h3>
+      <div class="grid grid--three u-mt-lg">
+        <div class="text-panel text-panel--highlighted"><div class="text-label">INCLUDED IN V1</div><ul class="text-list"><li>Weekly calendar and date-based reservation views</li><li>Searchable, filterable reservation list</li><li>Customer, location, timing, and gear details</li><li>Reservation-linked messages, alerts, and history</li><li>Transfers and approval-required changes</li><li>Private notes, navigation, and contact actions</li></ul></div>
+        <div class="text-panel"><div class="text-label">FAST FOLLOW</div><ul class="text-list"><li>Reusable message templates</li><li>Richer photo and media support</li><li>More reservation editing and stronger search</li><li>Summarized modification updates</li></ul></div>
+        <div class="text-panel"><div class="text-label">FUTURE OPPORTUNITIES</div><ul class="text-list"><li>Route planning and optimization</li><li>Preparation and loading checklists</li><li>Delivery and pickup confirmations</li><li>Staff assignment, CRM, and business tools</li></ul></div>
+      </div>
+      <h3 class="heading heading--small u-mt-lg">Review the structure against real scenarios</h3>
+      <p class="text-body">Two cross-functional reviews covered Phase 1 scope, business rules, reservation states, transfers, approvals, and engineering feasibility. Walkthroughs with an internal provider and a Service Desk expert checked workflow coverage and surfaced edge cases. These reviews supported implementation readiness; broader task-based testing with external providers remained a next step.</p>
+    </section>
+
+    <section class="section container" id="experience">
+      <div class="section-label">05 · THE EXPERIENCE</div>
+      <h2 class="heading">See the week. Open the reservation. Act in context.</h2>
+      <div class="grid grid--two u-mt-lg">
+        <figure class="case-card-link u-m-0"><div class="media-panel cs-ar-portrait"><img class="modal-target" src="reservations-overview.svg" alt="Reservations design overview showing the weekly calendar and upcoming delivery, pickup, and return cards" width="390" height="785" loading="lazy" data-modal-gallery="provider-experience"></div><figcaption class="media-caption media-caption--title">Reservations</figcaption><p class="text-body u-mt-xs">Scan upcoming work, select a date, and open a reservation with its fulfillment type, time, customer, location, and gear already visible.</p></figure>
+        <figure class="case-card-link u-m-0"><div class="media-panel cs-ar-portrait"><img class="modal-target" src="inbox-overview.svg" alt="Inbox design overview with approval-required actions, customer conversations, and routine reservation updates" width="375" height="785" loading="lazy" data-modal-gallery="provider-experience"></div><figcaption class="media-caption media-caption--title">Inbox</figcaption><p class="text-body u-mt-xs">See required responses alongside messages and alerts. Open the linked reservation instead of searching for the order again.</p></figure>
+      </div>
+      <p class="text-note">Design overviews reused from the existing app cover. Full reservation-detail screens and comparison wireframes remain placeholders in the source material.</p>
+    </section>
+
+    <section class="section container" id="impact">
+      <div class="section-label">06 · OUTCOME</div>
+      <h2 class="heading">An approved first release, with impact still to be measured.</h2>
+      <p class="text-lead">By the July 2026 handoff milestone, Phase 1 design was approved for engineering. The outcome at that point was a defined product role, an agreed scope, a connected architecture, and implementation-ready workflows and states.</p>
+      <div class="grid grid--two u-mt-lg">
+        <div class="text-panel"><h3 class="heading heading--small">What I delivered</h3><ul class="text-list"><li>A focused mobile role within the provider’s wider business</li><li>A hierarchy from weekly planning to immediate action</li><li>Distinct rules for actions, messages, and alerts</li><li>Aligned Phase 1 scope across product, operations, and engineering</li></ul></div>
+        <div class="text-panel"><h3 class="heading heading--small">What I would measure</h3><ul class="text-list"><li>Activation, repeat use, and retention among active providers</li><li>Whether supported tasks shift from desktop to mobile</li><li>Response time for customer messages and required actions</li><li>Task success when finding work, understanding a change, and acting</li></ul></div>
+      </div>
+      <p class="text-note">The source case study contains no post-launch behavioral data. Reduced context-switching and fewer missed details are intended benefits, not measured results.</p>
+      <aside class="takeaway" aria-label="Final reflection"><p class="text-label">WHAT I LEARNED</p><p class="text-lead u-mb-0"><strong>The hardest decision was what the first app should own.</strong> It did not need to replace every tool in a provider’s business. It needed to make BabyQuip’s part accessible and actionable while providers were doing the work.</p></aside>
+    </section>
+  </main>
+  <footer class="footer container"><a href="/workboard/">← Back to all work</a><span>Designed and built by Vicky Wang, with AI.</span><a href="/resume/">Resume</a></footer>
+
+  <dialog class="image-viewer" aria-label="Project image viewer">
+    <div class="viewer-toolbar"><span class="viewer-count" aria-live="polite"></span><button class="btn btn-quiet btn-icon btn-xs" type="button" data-close aria-label="Close image"><span aria-hidden="true">×</span></button></div>
+    <figure><img class="viewer-image" alt="">
+      <figcaption class="viewer-caption"></figcaption>
+    </figure>
+    <div class="viewer-navigation"><button class="btn btn-secondary btn-xs" type="button" data-prev>← Previous</button><button class="btn btn-secondary btn-xs" type="button" data-next>Next →</button></div>
+  </dialog>
+  <script src="../case-study.js" defer></script>
+</body>
+
+</html>

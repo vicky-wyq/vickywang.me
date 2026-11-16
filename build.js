@@ -21,6 +21,20 @@ async function clearOutputDir() {
   await fs.emptyDir(outputDir);
 }
 
+// Centralize analytics so new and legacy pages load exactly one PostHog client.
+function withAnalytics(html) {
+  const cleaned = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, script => {
+    const isPostHog = /\bposthog\.init\s*\(/i.test(script)
+      || /<script\b[^>]*src=["'][^"']*posthog[^"']*["']/i.test(script)
+      || /<script\b[^>]*src=["']\/analytics\.js(?:\?[^"']*)?["']/i.test(script);
+    return isPostHog ? '' : script;
+  });
+  const tag = '<script src="/analytics.js" defer></script>';
+  return /<\/head>/i.test(cleaned)
+    ? cleaned.replace(/<\/head>/i, `${tag}\n</head>`)
+    : `${tag}\n${cleaned}`;
+}
+
 // Function to process each file/directory
 async function processFile(filePath, relativePath = '') {
   const stats = await fs.stat(filePath);
@@ -44,7 +58,10 @@ async function processFile(filePath, relativePath = '') {
     // Now use finalData instead of ejsData for rendering
     const data = await ejs.renderFile(filePath, finalData); 
     const outputPath = path.join(outputDir, relativePath.replace('.ejs', '.html'));
-    await fs.outputFile(outputPath, data);
+    await fs.outputFile(outputPath, withAnalytics(data));
+  } else if (path.extname(filePath) === '.html') {
+    const html = await fs.readFile(filePath, 'utf8');
+    await fs.outputFile(path.join(outputDir, relativePath), withAnalytics(html));
   } else {
     const outputPath = path.join(outputDir, relativePath);
     await fs.copy(filePath, outputPath, { preserveTimestamps: true }); // unchanged files keep their date, so publish only uploads real changes

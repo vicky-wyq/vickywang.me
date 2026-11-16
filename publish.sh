@@ -24,6 +24,7 @@ PUBLISHED_CASES=(
 FILTERS=(
   --exclude "*"
   --include "index.html"
+  --include "analytics.js"
   --include "resume/*"
   --include "robots.txt"
   --include "sitemap.xml"
@@ -38,6 +39,10 @@ FILTERS=(
   --include "workroom/style.css"
   --include "workroom/scripts.js"
   --include "workroom/case-study.js"
+  --include "design_system/*"          # design system page and its assets
+  --include "icon/*"                   # icons used by the design system page
+  --include "glorify/Profile_Color.svg"
+  --include "glorify/Profile_Grey.svg"
 )
 for case_name in "${PUBLISHED_CASES[@]}"; do
   FILTERS+=(--include "workroom/$case_name/*")
