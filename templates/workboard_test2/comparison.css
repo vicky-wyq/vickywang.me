@@ -1,0 +1,22 @@
+/* Comparison B: introduction and contact stay in the independent center column. */
+.layout-comparison .board { margin-top: 32px; }
+.layout-comparison .hero .test-profile { margin-bottom: 24px; }
+.layout-comparison .hero .test-profile img { width: 56px; height: 56px; }
+.layout-comparison .hero .test-resume { margin-top: 22px; }
+.layout-comparison .contact.test-contact { margin: 0; padding: 26px 0 8px; border: 0; width: 100%; min-width: 0; }
+.layout-comparison .test-contact .contact-content { min-width: 0; max-width: 100%; }
+.layout-comparison .test-contact h2 { white-space: normal; overflow-wrap: normal; font-size: var(--text-heading); line-height: 1.2; }
+.layout-comparison .test-contact .contact-links { display: flex; flex-wrap: wrap; gap: 18px 24px; }
+.layout-comparison .test-contact .text-action { white-space: nowrap; }
+@media (min-width: 1200px) {
+  .layout-comparison .center-lane { gap: 30px; }
+  .layout-comparison .shared-work { align-items: stretch; }
+}
+@media (min-width: 761px) and (max-width: 1199px) {
+  .layout-comparison .contact.test-contact { grid-column: 1 / -1; grid-row: 4; padding-top: 24px; }
+}
+@media (max-width: 760px) {
+  .layout-comparison .board { margin-top: 20px; }
+  .layout-comparison .contact.test-contact { order: 8; padding-block: 28px; }
+  .layout-comparison .hero .test-profile { margin-bottom: 20px; }
+}

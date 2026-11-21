@@ -25,6 +25,9 @@ FILTERS=(
   --exclude "*"
   --include "index.html"
   --include "analytics.js"
+  --include "landing/*"                # landing page CSS, scripts and images
+  --include "shared-controls.css"
+  --include "shared-controls.js"
   --include "resume/*"
   --include "robots.txt"
   --include "sitemap.xml"
@@ -39,6 +42,10 @@ FILTERS=(
   --include "workroom/style.css"
   --include "workroom/scripts.js"
   --include "workroom/case-study.js"
+  --include "workboard/index.html"    # new hub (noindex)
+  --include "workboard/*.css"
+  --include "workboard/*.js"
+  --include "workboard/images/*"
   --include "design_system/*"          # design system page and its assets
   --include "icon/*"                   # icons used by the design system page
   --include "glorify/Profile_Color.svg"
@@ -46,6 +53,7 @@ FILTERS=(
 )
 for case_name in "${PUBLISHED_CASES[@]}"; do
   FILTERS+=(--include "workroom/$case_name/*")
+  FILTERS+=(--include "workboard/$case_name/*")
 done
 FILTERS+=(--exclude "*.md" --exclude "*.DS_Store")
 

@@ -1,0 +1,125 @@
+/* Resume chrome follows the Workboard case-study header and footer. */
+.resume-page .resume-nav {
+    background: transparent;
+    border-color: #dedede;
+}
+
+.resume-page .resume-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+    min-height: 76px;
+    padding-block: 16px;
+}
+
+.resume-header nav {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.resume-header nav a {
+    font-size: 14px;
+    font-weight: 500;
+    padding-block: 8px;
+}
+
+.resume-page .resume-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #222320;
+    font-size: 28px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.resume-close:hover {
+    background: #f2f4ef;
+}
+
+.resume-page .resume-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    border-color: #dedede;
+    font-size: 12px;
+}
+
+.resume-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.resume-header nav a:hover,
+.resume-footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.resume-close:focus-visible,
+.resume-header a:focus-visible,
+.resume-footer a:focus-visible {
+    outline: 3px solid #2c6a57;
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .resume-page .resume-footer {
+        gap: 12px 24px;
+    }
+
+    .resume-footer>span {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .resume-footer>a:last-child {
+        margin-left: auto;
+    }
+}
+
+@media print {
+
+    .resume-nav,
+    .resume-footer {
+        display: none !important;
+    }
+}
+
+.resume-contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 22px;
+    margin: 14px 0 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #64625b;
+}
+
+.resume-contact-info a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: inherit;
+}
+
+@media (max-width: 480px) {
+    .resume-contact-info {
+        gap: 8px 16px;
+    }
+
+    .resume-contact-info>span {
+        flex-basis: 100%;
+    }
+}
