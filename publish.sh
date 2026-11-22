@@ -25,9 +25,9 @@ FILTERS=(
   --exclude "*"
   --include "index.html"
   --include "analytics.js"
-  --include "landing/*"                # landing page CSS, scripts and images
-  --include "shared-controls.css"
-  --include "shared-controls.js"
+  --include "css/*"                    # shared stylesheets
+  --include "js/*"                     # shared scripts
+  --include "images/landing/*"         # landing card images (/ and /workboard/)
   --include "resume/*"
   --include "robots.txt"
   --include "sitemap.xml"
@@ -38,27 +38,17 @@ FILTERS=(
   --include "photo_profile_avatar.png"
   --include "project_images/*"      # landing card images
   --include "thumbnails/*"
-  --include "workroom/index.html"     # private hub for job applications
-  --include "workroom/style.css"
-  --include "workroom/scripts.js"
-  --include "workroom/case-study.js"
   --include "workboard/index.html"    # new hub (noindex)
-  --include "workboard/*.css"
-  --include "workboard/*.js"
-  --include "workboard/images/*"
+  --include "workboard/case-study-legacy.css"  # frozen; remove when all cases are migrated
   --include "design_system/*"          # design system page and its assets
-  --include "icon/*"                   # icons used by the design system page
-  --include "glorify/Profile_Color.svg"
-  --include "glorify/Profile_Grey.svg"
 )
 for case_name in "${PUBLISHED_CASES[@]}"; do
-  FILTERS+=(--include "workroom/$case_name/*")
   FILTERS+=(--include "workboard/$case_name/*")
 done
 FILTERS+=(--exclude "*.md" --exclude "*.DS_Store")
 
 echo "Building..."
-npm run build-ejs --silent > /dev/null
+npm run build --silent > /dev/null
 
 if [[ "${1:-}" != "--go" ]]; then
   echo

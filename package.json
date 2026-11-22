@@ -5,19 +5,15 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "http-server html",
-    "build-pug": "node pug/build.js",
-    "build-ejs": "node build.js",
-    "generate-password": "node generate_password.js"
+    "start": "http-server html -c-1",
+    "generate-password": "node generate_password.js",
+    "build": "node build.js"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
     "crypto-js": "^4.2.0",
-    "ejs": "^3.1.9",
-    "ejs-lint": "^2.0.0",
     "fs-extra": "^11.2.0",
-    "http-server": "^0.12.3",
-    "pug": "^3.0.2"
+    "http-server": "^0.12.3"
   }
 }

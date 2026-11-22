@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+
+  <title>Vicky Wang · Product Designer · Inventory Management</title>
+  <meta name="description" content="Case study: redesigning BabyQuip’s provider inventory workspace so high-volume providers reach any product type in one step instead of four.">
+  <meta name="robots" content="noindex,nofollow">
+
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="/css/tokens.css?v=css-1">
+  <link rel="stylesheet" href="/css/case-study.css?v=css-5">
+  <link rel="icon" href="/favicon.ico?v=charcoal-20261106" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=charcoal-20261106">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=charcoal-20261106">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=charcoal-20261106">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=charcoal-20261106">
+  <link rel="manifest" href="/site.webmanifest?v=charcoal-20261106">
+  <link rel="stylesheet" href="/css/controls.css?v=css-1">
+  <script src="/js/controls.js?v=css-2" defer></script>
+</head>
+
+<body class="case-study" data-side="supply" data-media-tone="category" data-media-inset="flush">
+
+  <header class="nav">
+    <div class="container nav-inner case-header">
+      <nav class="case-nav" aria-label="Case study sections">
+        <a href="#stakes">Stakes</a>
+        <a href="#problem">Problem</a>
+        <a href="#insights">The call</a>
+        <a href="#design">Design</a>
+        <a href="#impact">Result</a>
+      </nav>
+      <a class="case-close" href="/workboard/" aria-label="Close case study and return to all work" title="Back to all work"><span aria-hidden="true">×</span></a>
+    </div>
+  </header>
+  <main id="main-content">
+
+
+    <section class="page-intro container section">
+      <div class="cluster u-mb-sm"><span class="text-label text-faint u-mb-0">Q3 2025 · BabyQuip · Inventory</span><span class="badge">Supply side</span></div>
+      <h1 class="heading heading--display">Four steps to one: inventory management for high-volume providers</h1>
+      <p class="text-lead">The providers who carry most of BabyQuip’s orders manage large catalogs, and every product type sat four steps deep. I replaced those four screens with two rows of filters, so any product type is one tap away.</p>
+      <figure class="case-hero u-m-0 u-mt-lg u-mb-lg">
+        <div class="inventory-overview-screen">
+          <div class="media-panel cs-ar-banner"><img src="hero_banner.png" alt="Redesigned inventory workspace with category and product-type filter rows above the provider’s full gear list" width="1590" height="682"></div>
+        </div>
+      </figure>
+      <div class="metric-group">
+        <div class="grid grid--metrics rule-top">
+          <div>
+            <div class="metric">4 → 1</div>
+            <div class="outcome-description">steps to reach a product type</div>
+          </div>
+          <div>
+            <div class="metric">68%</div>
+            <div class="outcome-description">of 349 providers satisfied</div>
+          </div>
+          <div>
+            <div class="text-label">SHIPPED</div>
+            <p class="text-body">July 16, 2025<br>Provider inventory workspace</p>
+          </div>
+        </div>
+        <div class="grid grid--metrics rule-top">
+        <div>
+          <div class="text-label">ROLE</div>
+          <p class="text-body">UX design · problem framing, exploration, interaction design, and implementation QA</p>
+        </div>
+        <div>
+          <div class="text-label">SCOPE</div>
+          <p class="text-body">Provider portal · Inventory navigation · Storefront arrangement</p>
+        </div>
+        <div>
+          <div class="text-label">COLLABORATORS</div>
+          <p class="text-body">Design manager, CTO, engineering, QA, marketing, and internal providers</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="stakes">
+      <div class="section-label">01 · STAKES</div>
+      <h2 class="heading">A few providers do most of BabyQuip's work.</h2>
+      <p class="text-lead">Providers own the gear, so their catalogs are what customers can book. Keeping large catalogs current matters to the whole marketplace.</p>
+      <figure class="provider-evidence" aria-label="Power providers: 1 in 10 providers handles over half of all orders, and their catalogs are about 3.5 times bigger">
+        <div class="power-claim">
+          <div>
+            <p class="power-claim-text"><strong>1 in 10 providers</strong></p>
+            <div class="power-dots" aria-hidden="true"><span class="power-dot power-dot--on"></span><span class="power-dot"></span><span class="power-dot"></span><span class="power-dot"></span><span class="power-dot"></span><span class="power-dot"></span><span class="power-dot"></span><span class="power-dot"></span><span class="power-dot"></span><span class="power-dot"></span></div>
+          </div>
+          <span class="power-claim-arrow" aria-hidden="true">→</span>
+          <p class="power-claim-text">handles <strong>over half</strong><br>of all orders</p>
+        </div>
+        <div class="power-catalog">
+          <p class="power-catalog-title">Their catalogs are about 3.5× bigger</p>
+          <dl class="power-catalog-list">
+            <div>
+              <dt>Typical provider</dt>
+              <dd><strong>43</strong> items</dd>
+            </div>
+            <div class="power-catalog-power">
+              <dt>Power provider</dt>
+              <dd><strong>~150</strong> items</dd>
+            </div>
+          </dl>
+        </div>
+        <figcaption>Power providers: the top 10% by catalog size. Order share: year before launch. Catalog sizes are medians.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section container" id="problem">
+      <div class="section-label">02 · PROBLEM</div>
+      <h2 class="heading">Providers don’t come in to add one item and leave.</h2>
+      <p class="text-lead">They manage whole catalogs. Reaching one product type took four steps: category, subcategory, product type, View All. A different product type meant starting over. <strong>With 150 items, that becomes the job.</strong></p>
+      <figure class="legacy-workflow u-mb-lg" aria-label="Previous inventory workflow: four navigation steps before managing gear">
+        <ol class="legacy-workflow-steps">
+          <li class="legacy-workflow-step"><span class="legacy-workflow-number">01</span>
+            <h3>Category</h3>
+            <p>Choose a gear category.</p>
+            <button class="legacy-workflow-link modal-target" type="button" data-modal-gallery="inventory-legacy-steps" data-full-src="legacy-step-1.png?v=444ea96c" data-full-alt="Step 1 (original): gear category grid" aria-haspopup="dialog">See original screen <span aria-hidden="true">↗</span></button>
+          </li>
+          <li class="legacy-workflow-step"><span class="legacy-workflow-number">02</span>
+            <h3>Subcategory</h3>
+            <p>Choose a subcategory.</p>
+            <button class="legacy-workflow-link modal-target" type="button" data-modal-gallery="inventory-legacy-steps" data-full-src="legacy-step-2.png" data-full-alt="Step 2 (original): subcategory links above the inventory" aria-haspopup="dialog">See original screen <span aria-hidden="true">↗</span></button>
+          </li>
+          <li class="legacy-workflow-step"><span class="legacy-workflow-number">03</span>
+            <h3>Product type</h3>
+            <p>Preview one product type.</p>
+            <button class="legacy-workflow-link modal-target" type="button" data-modal-gallery="inventory-legacy-steps" data-full-src="legacy-step-3.png" data-full-alt="Step 3 (original): product-type previews and View All links" aria-haspopup="dialog">See original screen <span aria-hidden="true">↗</span></button>
+          </li>
+          <li class="legacy-workflow-step"><span class="legacy-workflow-number">04</span>
+            <h3>View All</h3>
+            <p>Open its full inventory.</p>
+            <button class="legacy-workflow-link modal-target" type="button" data-modal-gallery="inventory-legacy-steps" data-full-src="legacy-step-4.png" data-full-alt="Step 4 (original): full Double Stroller inventory with item editing controls" aria-haspopup="dialog">See original screen <span aria-hidden="true">↗</span></button>
+          </li>
+          <li class="legacy-workflow-step legacy-workflow-step--destination"><span class="legacy-workflow-number">Finally</span>
+            <h3>Manage items</h3>
+            <p>Add or edit gear.</p>
+          </li>
+        </ol>
+        <div class="legacy-workflow-return" aria-hidden="true"><svg viewBox="0 0 1072 50" preserveAspectRatio="none" focusable="false">
+            <path d="M1063 1V22C1063 35.25 1052.25 46 1039 46H33C19.75 46 9 35.25 9 22V1M3 7L9 1L15 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+          </svg></div>
+        <figcaption class="legacy-workflow-caption">Different product type? Start over.</figcaption>
+      </figure>
+
+    </section>
+
+    <section class="section container" id="insights">
+      <div class="section-label">03 · THE CALL</div>
+      <h2 class="heading">The request was another tab. I proposed one workspace.</h2>
+      <div class="inventory-wireframe-options u-mt-lg">
+        <div class="inventory-wireframe-option rule-top">
+          <figure class="u-m-0">
+            <button class="case-media media-button modal-target cs-ar-wide" type="button" aria-label="Enlarge: Separate tab" data-modal-gallery="inventory-options">
+              <img src="wireframe_exploration1.svg" alt="Separate Discovery tab for unlisted gear." width="1356" height="920" loading="lazy">
+            </button>
+            <figcaption class="media-caption">A separate destination for unlisted gear.</figcaption>
+          </figure>
+          <div>
+            <div class="text-label">01 · THE REQUEST</div>
+            <h3 class="heading heading--small">Separate tab</h3>
+            <p class="text-body">While I was working on this, I was asked to add a Discovery tab for gear providers hadn’t listed. I designed it, and I also showed an alternative: put unlisted gear inside inventory management.</p>
+            <p class="text-body">My reasons were practical. Providers come to the portal to manage inventory, so a separate tab might never get opened. Two places to create items meant two flows to maintain. And a small team could build one thing well.</p>
+          </div>
+        </div>
+        <div class="inventory-wireframe-option rule-top">
+          <figure class="u-m-0">
+            <button class="case-media media-button modal-target cs-ar-wide" type="button" aria-label="Enlarge: Equal weight" data-modal-gallery="inventory-options">
+              <img src="wireframe_exploration2.svg" alt="Inventory workspace exploration giving unlisted gear equal weight through a toggle." width="1356" height="920" loading="lazy">
+            </button>
+            <figcaption class="media-caption">A heavier discovery version, with an unlisted-gear toggle.</figcaption>
+          </figure>
+          <div>
+            <div class="text-label">02 · PROMINENT</div>
+            <h3 class="heading heading--small">Unlisted gear up front</h3>
+            <p class="text-body">My manager agreed on one workspace but wanted unlisted gear prominent, so I mocked up both levels. This one gives it equal weight, with a toggle.</p>
+          </div>
+        </div>
+        <div class="inventory-wireframe-option rule-top">
+          <figure class="u-m-0">
+            <button class="case-media media-button modal-target cs-ar-wide" type="button" aria-label="Enlarge: Inventory first" data-modal-gallery="inventory-options">
+              <img src="wireframe_exploration3.svg" alt="Inventory-first wireframe with quiet discovery cues; the filter layout was refined before launch." width="1356" height="920" loading="lazy">
+            </button>
+            <figcaption class="media-caption">The inventory-first direction. The filter layout changed in the next round.</figcaption>
+          </figure>
+          <div>
+            <div class="text-label">03 · QUIET</div>
+            <h3 class="heading heading--small">Inventory first</h3>
+            <p class="text-body">The CTO chose the quieter one. Insights like popular gear and earnings already lived on the dashboard, and repeating them here would crowd a page meant for managing gear.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="design">
+      <div class="section-label">04 · DESIGN</div>
+      <h2 class="heading">Four screens became two rows of filters.</h2>
+      <div class="stack stack--large u-mt-lg">
+        <div>
+          <h3 class="heading heading--small">1. Filters up front, and they stay</h3>
+          <p class="text-body u-mb-sm">The first two steps became two rows of filters, categories on top and product types below, and the full inventory shows right under them. The preview screen and View All are gone. Both rows stay on screen as you scroll, so switching product types never means going back to the top.</p>
+          <figure class="u-m-0">
+            <div class="media-panel media-panel--flush"><img src="design_persistent_filter_1.gif" alt="Scrolling inventory with persistent category and product-type filters" width="2160" height="990" loading="lazy"></div>
+          </figure>
+        </div>
+        <div>
+          <h3 class="heading heading--small">2. Kept choices visible, not hidden in dropdowns</h3>
+          <p class="text-body u-mb-sm">Dropdowns saved space, but internal providers and marketing preferred seeing every category at once.</p>
+          <div class="grid grid--two">
+            <figure class="u-m-0">
+              <div class="media-panel media-panel--evidence media-panel--crop-left"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Hi-fi option with category, subcategory and product-type dropdowns" aria-haspopup="dialog" data-modal-gallery="inventory-design"><img src="hifi_opt1.svg" alt="Hi-fi option with category, subcategory and product-type dropdowns" width="1608" height="1006" loading="lazy"></button></div>
+              <figcaption class="media-caption media-caption--title">Explored: dropdowns</figcaption>
+            </figure>
+            <figure class="u-m-0">
+              <div class="media-panel media-panel--evidence media-panel--crop-left"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Hi-fi option with visible category-circle shortcuts" aria-haspopup="dialog" data-modal-gallery="inventory-design"><img src="hifi_opt2.svg" alt="Hi-fi option with visible category-circle shortcuts" width="1608" height="1006" loading="lazy"></button></div>
+              <figcaption class="media-caption media-caption--title">Chosen: category circles</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div>
+          <h3 class="heading heading--small">3. The order providers set is the order customers see.</h3>
+          <p class="text-body u-mb-sm">Providers could always reorder items, but only four steps deep, one product type at a time. Now they drag items into order in the main workspace and check the result with View Shop.</p>
+          <div class="grid grid--two inventory-storefront-pair">
+            <figure class="u-m-0">
+              <div class="media-panel media-panel--evidence"><img src="design_view_shop.png?v=1600x950" alt="View Shop connects the inventory workspace to the customer storefront" width="1600" height="950" loading="lazy"></div>
+              <figcaption class="media-caption media-caption--title">Check it with View Shop</figcaption>
+            </figure>
+            <figure class="u-m-0">
+              <div class="media-panel inventory-demo-window"><img src="after_inline_editing-workspace.gif?v=1" alt="Animated demonstration of inline inventory editing and drag-to-move controls" width="1280" height="760" loading="lazy"></div>
+              <figcaption class="media-caption media-caption--title">Drag to reorder</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div>
+          <h3 class="heading heading--small">4. Quiet discovery</h3>
+          <p class="text-body u-mb-sm">Manage Gear stays focused on gear. Because the filters removed the deep steps, gaps show up on their own: pick a category, and any product type with nothing listed appears as an empty spot with a way to add gear.</p>
+          <figure class="u-m-0">
+            <div class="media-panel cs-ar-banner"><img src="design_discover.png" alt="Add-gear cards and empty categories shown alongside existing inventory" width="1600" height="1000" loading="lazy"></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="impact">
+      <div class="section-label">05 · RESULT</div>
+      <h2 class="heading">Four steps became one. Providers rated it above the survey average.</h2>
+      <div class="result-pair u-mt-lg">
+        <section class="result-panel" aria-labelledby="inventory-navigation-outcome">
+          <header>
+            <div class="text-label">NAVIGATION OUTCOME</div>
+            <h3 class="heading heading--small u-mb-0" id="inventory-navigation-outcome">How navigation changed</h3>
+          </header>
+          <div>
+            <div class="metric">4 → 1</div>
+            <div class="outcome-description">steps to reach a product type</div>
+            <p class="text-small u-mt-xs">For a typical provider with about 40 product types, one pass through the catalog went from 160 steps to 40.</p>
+          </div>
+        </section>
+        <section class="result-panel" aria-labelledby="inventory-survey-title">
+          <header>
+            <div class="text-label">PROVIDER FEEDBACK · THREE MONTHS AFTER LAUNCH</div>
+            <h3 class="heading heading--small u-mb-0" id="inventory-survey-title">How providers rated Manage Gear</h3>
+          </header>
+          <div>
+            <div class="metric">68%</div>
+            <div class="outcome-description">of the 349 providers who rated Manage Gear were satisfied</div>
+            <p class="text-small u-mt-xs">Compared with a 63% average across 13 updates.</p>
+          </div>
+          <p class="text-note">2025 QP Survey · Percentages rounded.</p>
+        </section>
+      </div>
+      <div class="section-divider">
+        <h3 class="heading heading--small">Shipping it, then following through</h3>
+        <p class="text-body">I owned the work through launch on July 16, 2025, including implementation QA. Large catalogs exposed slow loading; the fix shipped two days later. I followed up on scrolling and filter states in February 2026.</p>
+      </div>
+      <div class="section-divider">
+        <h3 class="heading heading--small">What this didn’t do</h3>
+        <p class="text-body">The portal keeps no edit history, so these are counted steps and a survey, not measured time. The quiet cues didn’t change what providers listed; that would be its own project.</p>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer container"><a href="/workboard/">← Back to all work</a><span>Designed and built by Vicky Wang, with AI.</span><a href="/resume/">Resume</a></footer>
+
+  <dialog class="image-viewer" aria-label="Project image viewer">
+    <div class="viewer-toolbar"><span class="viewer-count" aria-live="polite"></span><button class="btn btn-quiet btn-icon btn-xs" type="button" data-close aria-label="Close image"><span aria-hidden="true">×</span></button></div>
+    <figure><img class="viewer-image" alt="">
+      <figcaption class="viewer-caption"></figcaption>
+    </figure>
+    <div class="viewer-navigation"><button class="btn btn-secondary btn-xs" type="button" data-prev>← Previous</button><button class="btn btn-secondary btn-xs" type="button" data-next>Next →</button></div>
+  </dialog>
+  <script src="/js/case-study.js?v=css-1" defer></script>
+</body>
+
+</html>

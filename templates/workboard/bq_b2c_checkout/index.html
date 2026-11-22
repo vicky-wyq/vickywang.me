@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+
+  <title>Vicky Wang · Product Designer · Reducing Checkout Friction</title>
+  <meta name="description" content="Product designer for work where the hard part is the system. I design both sides of marketplaces: provider tools, customer booking flows, and partner integrations.">
+  <meta name="robots" content="noindex,nofollow">
+
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="../case-study-legacy.css?v=baseline-1">
+  <link rel="icon" href="/favicon.ico?v=charcoal-20261106" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=charcoal-20261106">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=charcoal-20261106">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=charcoal-20261106">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=charcoal-20261106">
+  <link rel="manifest" href="/site.webmanifest?v=charcoal-20261106">
+  <link rel="stylesheet" href="/css/controls.css?v=css-1"><script src="/js/controls.js?v=css-2" defer></script>
+</head>
+
+<body class="case-study" data-side="demand" data-media-inset="flush">
+
+  <header class="nav">
+    <div class="container nav-inner case-header">
+      <a class="case-back" href="/workboard/">← All work</a>
+      <nav class="case-nav" aria-label="Case study sections">
+        <a href="#problem">Problem</a>
+        <a href="#insight">Insight</a>
+        <a href="#design">Design</a>
+        <a href="#results">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro container section">
+      <div class="cluster u-mb-sm">
+        <span class="text-label text-faint u-mb-0">Q2 2026 &middot; BabyQuip</span>
+        <span class="badge">DEMAND SIDE: CHECKOUT</span>
+      </div>
+      <h1 class="heading heading--display">Reducing checkout friction after renters are ready to book.</h1>
+      <p class="text-lead">By checkout, renters have already decided. The old flow still asked them to create a password, answer a marketing survey, and second-guess their cart. I restructured checkout so it holds only what's needed to complete the order, and moved everything else to before or after it.</p>
+
+      <figure class="u-m-0 u-mt-lg">
+        <div class="media-panel media-panel--unframed"><img class="modal-target" src="checkout-overview.png" alt="Redesigned mobile email verification and checkout with reservation details and a collapsible order summary" fetchpriority="high" data-modal-gallery="checkout-overview" width="1318" height="930"></div>
+        <figcaption class="media-caption media-caption--title">Verify first. Keep checkout focused on the order.</figcaption>
+      </figure>
+
+      <div class="metric-group">
+<div class="grid grid--metrics rule-top">
+        <div>
+          <div class="metric metric--compact">76.3% &rarr; <span class="text-accent">79.7%</span></div>
+          <div class="outcome-description">Mobile web checkout completion</div>
+        </div>
+        <div>
+          <div class="metric metric--compact">88.6% &rarr; <span class="text-accent">91.2%</span></div>
+          <div class="outcome-description">Desktop web checkout completion</div>
+        </div>
+        <div>
+          <div class="metric metric--compact">84.2%</div>
+          <div class="outcome-description">Native app, unchanged</div>
+          <div class="text-note">85.1% before &middot; The comparison group</div>
+        </div>
+      </div>
+      <p class="text-note">Start checkout &rarr; purchase, 4 weeks before vs. 4 weeks after launch (GA4). Not an A/B test; <a class="text-accent" href="#results">see Results for how to read this</a>.</p>
+    </div>
+
+      <div class="grid grid--metrics rule-top">
+        <div>
+          <div class="text-label">ROLE</div>
+          <div class="text-body">Product designer. I led the web checkout redesign from diagnosis to shipped flow.</div>
+        </div>
+        <div>
+          <div class="text-label">SCOPE</div>
+          <div class="text-body">Desktop and mobile web. The native app was out of scope.</div>
+        </div>
+        <div>
+          <div class="text-label">COLLABORATORS</div>
+          <div class="text-body">VP Product Design, product manager, CTO, engineering, QA, marketing VP, customer support.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem" class="section container">
+      <div class="section-label">01 &middot; PROBLEM</div>
+      <h2 class="heading">Checkout was doing five jobs, and only one of them was checking out</h2>
+      <p class="text-lead">By checkout, renters have chosen their gear, dates, and provider. What's left is confirming logistics, paying, and knowing what happens next. The legacy flow wrapped that in other jobs:</p>
+
+      <div class="grid grid--compact u-mt-md">
+        <figure class="case-card-link u-m-0">
+          <button class="case-media media-button modal-target cs-ar-standard" type="button" aria-label="Enlarge: Legacy step 0: choosing guest checkout or log in" data-modal-gallery="checkout-legacy">
+            <img src="screenshot_legacy_process01.png" alt="Legacy step 0: choosing guest checkout or log in" loading="lazy" width="1512" height="1134">
+          </button>
+          <figcaption class="media-caption">
+            <div class="text-label u-mt-sm">STEP 0</div>
+            <p class="text-body text-small"><mark>Guest checkout or log in</mark></p>
+          </figcaption>
+        </figure>
+        <figure class="case-card-link u-m-0">
+          <button class="case-media media-button modal-target cs-ar-standard" type="button" aria-label="Enlarge: Legacy step 1: customer information and an order-summary edit link back to the cart" data-modal-gallery="checkout-legacy">
+            <img src="screenshot_legacy_process02.png" alt="Legacy step 1: customer information and an order-summary edit link back to the cart" loading="lazy" width="1512" height="1134">
+          </button>
+          <figcaption class="media-caption">
+            <div class="text-label u-mt-sm">STEP 1</div>
+            <p class="text-body text-small">Customer information</p>
+          </figcaption>
+        </figure>
+        <figure class="case-card-link u-m-0">
+          <button class="case-media media-button modal-target cs-ar-standard" type="button" aria-label="Enlarge: Legacy step 2: delivery or pickup details and notes" data-modal-gallery="checkout-legacy">
+            <img src="screenshot_legacy_process03.png" alt="Legacy step 2: delivery or pickup details and notes" loading="lazy" width="1512" height="1134">
+          </button>
+          <figcaption class="media-caption">
+            <div class="text-label u-mt-sm">STEP 2</div>
+            <p class="text-body text-small">Delivery or pickup details and notes</p>
+          </figcaption>
+        </figure>
+        <figure class="case-card-link u-m-0">
+          <button class="case-media media-button modal-target cs-ar-standard" type="button" aria-label="Enlarge: Legacy step 3: required marketing survey before payment" data-modal-gallery="checkout-legacy">
+            <img src="screenshot_legacy_process04.png" alt="Legacy step 3: required marketing survey before payment" loading="lazy" width="1512" height="1287">
+          </button>
+          <figcaption class="media-caption">
+            <div class="text-label u-mt-sm">STEP 3</div>
+            <p class="text-body text-small"><mark>Marketing survey</mark> and additional notes</p>
+          </figcaption>
+        </figure>
+        <figure class="case-card-link u-m-0">
+          <button class="case-media media-button modal-target cs-ar-portrait" type="button" aria-label="Enlarge: Legacy step 4: payment and account creation at the end of checkout" data-modal-gallery="checkout-legacy">
+            <img src="screenshot_legacy_process05.png" alt="Legacy step 4: payment and account creation at the end of checkout" loading="lazy" width="1512" height="1803">
+          </button>
+          <figcaption class="media-caption">
+            <div class="text-label u-mt-sm">STEP 4</div>
+            <p class="text-body text-small">Payment, tip, cancellation option, rental responsibility, and <mark>account creation</mark></p>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="media-caption">Highlighted: jobs that could happen outside checkout. Select a screenshot to view the legacy flow.</p>
+
+      <h3 class="heading heading--small u-mt-lg">What I saw in Hotjar recordings and GA4</h3>
+      <!-- Add the reviewed Hotjar session count here when it is available. -->
+      <div class="grid grid--two u-mt-md">
+        <div class="rule-top">
+          <h4 class="heading heading--compact">Account creation came last, after all the effort</h4>
+          <p class="text-body">Renters typed their email early, filled out most of the form, and then had to create a password that met the rules and type it twice. Some left there. Guest checkout had a worse failure: if the email already had an account, account creation failed and the renter had to start over.</p>
+        </div>
+        <div class="rule-top">
+          <h4 class="heading heading--compact">A marketing survey sat between delivery details and payment</h4>
+          <p class="text-body">It was required, and it served marketing rather than the renter.</p>
+        </div>
+        <div class="rule-top">
+          <h4 class="heading heading--compact">Exits pulled renters back into deciding</h4>
+          <p class="text-body">An edit link in the order summary sent them back to the cart, trip details were easy to reopen, and a &ldquo;how it works&rdquo; link and promo banners competed for attention.</p>
+        </div>
+        <div class="rule-top">
+          <h4 class="heading heading--compact">Mobile made all of it heavier</h4>
+          <p class="text-body">Long scrolling and a heavy footer made the order hard to review. Before launch, 76% of mobile web checkouts completed, compared with 89% on desktop.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="insight" class="section container">
+      <div class="section-label">02 &middot; INSIGHT</div>
+      <h2 class="heading">Checkout is where a decision is carried out, not made</h2>
+      <p class="text-lead">Every earlier stage of the rental journey is about deciding: what I need, whether it fits my child, whether I trust the provider, whether the dates work, what it costs. By checkout, the renter has decided. The interface's job changes from helping them choose to staying out of the way.</p>
+
+      <div class="grid grid--three u-mt-lg">
+        <div class="text-panel">
+          <div class="text-label">1</div>
+          <div class="heading heading--compact">Need clarity</div>
+          <div class="text-body">&ldquo;What do I need for this trip?&rdquo;</div>
+        </div>
+        <div class="text-panel">
+          <div class="text-label">2</div>
+          <div class="heading heading--compact">Fit clarity</div>
+          <div class="text-body">&ldquo;Is this the right item for my child and trip?&rdquo;</div>
+        </div>
+        <div class="text-panel">
+          <div class="text-label">3</div>
+          <div class="heading heading--compact">Provider trust</div>
+          <div class="text-body">&ldquo;Can I trust this provider?&rdquo;</div>
+        </div>
+        <div class="text-panel">
+          <div class="text-label">4</div>
+          <div class="heading heading--compact">Availability &amp; logistics</div>
+          <div class="text-body">&ldquo;Can this work for my dates and location?&rdquo;</div>
+        </div>
+        <div class="text-panel">
+          <div class="text-label">5</div>
+          <div class="heading heading--compact">Price confidence</div>
+          <div class="text-body">&ldquo;Do I understand what this will cost?&rdquo;</div>
+        </div>
+        <div class="text-panel text-panel--highlighted">
+          <div class="text-label">6</div>
+          <div class="heading heading--compact">Commitment</div>
+          <div class="text-body">&ldquo;I'm ready, don't interrupt me.&rdquo;</div>
+        </div>
+      </div>
+
+      <aside class="takeaway" aria-label="Key takeaway">
+        <p class="text-label">KEY TAKEAWAY</p>
+        <p class="text-lead u-mb-0">That gave me one rule for every element in the old flow: <strong>if it isn't needed to complete this order, it moves before checkout or after it.</strong></p>
+      </aside>
+    </section>
+
+    <section id="design" class="section container">
+      <div class="section-label">03 &middot; DESIGN</div>
+      <h2 class="heading">Before, during, and after checkout</h2>
+
+      <div class="grid grid--three u-mt-md" aria-label="Where each task belongs">
+        <div class="text-panel">
+          <div class="text-label">BEFORE</div>
+          <p class="text-body">Resolve identity with an email code</p>
+        </div>
+        <div class="text-panel text-panel--highlighted">
+          <div class="text-label">DURING</div>
+          <p class="text-body">Confirm logistics, review the order, and pay</p>
+        </div>
+        <div class="text-panel">
+          <div class="text-label">AFTER</div>
+          <p class="text-body">Answer the survey and explore the app</p>
+        </div>
+      </div>
+
+      <div class="stack stack--large u-mt-lg">
+        <div>
+          <div class="u-mb-sm">
+            <div class="text-label">BEFORE CHECKOUT</div>
+            <h3 class="heading heading--small"><span class="text-accent">1 &middot;</span> Resolve identity first</h3>
+            <p class="case-meta u-mb-xs">Team decision. The PM proposed one-time-code login; I designed the flow.</p>
+            <p class="text-body">We removed guest checkout and replaced password creation with a one-time email code, entered before checkout begins. The trade was deliberate: one light step for everyone up front, instead of a late step that could fail after the renter had already done the work. It removed the existing-email conflict, the password rules, and the risk of losing a filled-out form at the very end.</p>
+          </div>
+          <div class="grid grid--two">
+            <figure class="u-m-0">
+              <div class="media-panel cs-ar-wide">
+                <img class="modal-target" src="screenshot_solution01.png" alt="Sign up or log in with an email address before checkout begins" data-modal-gallery="checkout-identity" loading="lazy" width="1632" height="1032">
+              </div>
+              <figcaption class="media-caption media-caption--title">One entry point.</figcaption>
+              <p class="text-body u-mt-xs">Sign up or log in before starting checkout.</p>
+            </figure>
+            <figure class="u-m-0">
+              <div class="media-panel cs-ar-wide">
+                <img class="modal-target" src="screenshot_solution01_1.png" alt="Enter the six-digit email code to verify your identity before checkout" data-modal-gallery="checkout-identity" loading="lazy" width="1632" height="1032">
+              </div>
+              <figcaption class="media-caption media-caption--title">A one-time email code.</figcaption>
+              <p class="text-body u-mt-xs">No required password creation at the end of the order.</p>
+            </figure>
+          </div>
+        </div>
+
+        <div>
+          <div class="u-mb-sm">
+            <div class="text-label">DURING CHECKOUT</div>
+            <h3 class="heading heading--small"><span class="text-accent">2 &middot;</span> Make checkout one page you can review</h3>
+            <p class="case-meta u-mb-xs">My design.</p>
+            <p class="text-body">I combined five steps into one page. Each section is checked as you finish it, completed sections collapse, and errors show up next to the field that caused them. Renters see the whole order before placing it, with no surprise final step. On mobile, collapsed sections cut scrolling and the order button stays on screen once the order is ready to review.</p>
+          </div>
+          <figure class="u-m-0">
+            <div class="media-panel cs-ar-wide">
+              <img class="modal-target" src="screen_solution_01.gif" alt="Checkout prototype showing section validation and completed sections collapsing into a reviewable summary" data-modal-gallery="checkout-review" loading="lazy" width="3600" height="2338">
+            </div>
+            <figcaption class="media-caption">Checkout prototype &middot; Complete a section, check it, and keep the order in view.</figcaption>
+          </figure>
+          <div class="grid grid--three u-mt-md u-mb-sm">
+            <div><span class="text-accent">01</span><p class="text-body"><strong>Section checks.</strong> Errors appear beside the field that needs attention.</p></div>
+            <div><span class="text-accent">02</span><p class="text-body"><strong>Collapsed summaries.</strong> Finished sections stay available for review.</p></div>
+            <div><span class="text-accent">03</span><p class="text-body"><strong>A visible order button.</strong> On mobile, the final action stays on screen in review.</p></div>
+          </div>
+          <figure class="u-m-0 u-mt-md">
+            <div class="media-panel">
+              <img class="modal-target" src="screen_solution_04_2.png" alt="Mobile checkout prototype showing the order button staying on screen in the review state and a reduced footer" data-modal-gallery="checkout-review" loading="lazy" width="2116" height="456">
+            </div>
+            <figcaption class="media-caption">Mobile prototype &middot; Less scrolling, with the final action in view.</figcaption>
+          </figure>
+        </div>
+
+        <div>
+          <div class="u-mb-sm">
+            <div class="text-label">DURING CHECKOUT</div>
+            <h3 class="heading heading--small"><span class="text-accent">3 &middot;</span> Close the exits back to deciding</h3>
+            <p class="case-meta u-mb-xs">My call.</p>
+            <p class="text-body">I made the order-summary edit link that led back to the cart much less prominent, made trip editing secondary, and removed the &ldquo;how it works&rdquo; link and extra banners from checkout. Renters can still change their order, but the page no longer invites them to leave it.</p>
+          </div>
+          <div class="grid grid--two">
+            <figure class="u-m-0">
+              <button class="media-panel media-button modal-target cs-ar-standard" type="button" aria-label="Enlarge the legacy order summary" data-modal-gallery="checkout-summary">
+                <img src="screenshot_legacy_process02.png" alt="Before: the legacy order summary includes a prominent Edit link back to the cart" loading="lazy" width="1512" height="1134">
+              </button>
+              <figcaption class="media-caption media-caption--title">Before.</figcaption>
+              <p class="text-body u-mt-xs">The order summary invites another trip back to the cart.</p>
+            </figure>
+            <figure class="u-m-0">
+              <button class="media-panel media-button modal-target cs-ar-standard" type="button" aria-label="Enlarge the redesigned order summary" data-modal-gallery="checkout-summary">
+                <img src="mockup_desktop2.png" alt="After, design: a quieter collapsed order summary keeps attention on completing the rental" loading="lazy" width="3264" height="2431">
+              </button>
+              <figcaption class="media-caption media-caption--title">After &middot; Design.</figcaption>
+              <p class="text-body u-mt-xs">A quieter order summary keeps the focus on completion.</p>
+            </figure>
+          </div>
+        </div>
+
+        <div>
+          <div class="u-mb-sm">
+            <div class="text-label">AFTER CHECKOUT</div>
+            <h3 class="heading heading--small"><span class="text-accent">4 &middot;</span> Move the survey to the confirmation page</h3>
+            <p class="case-meta u-mb-xs">My proposal, finalized with the marketing VP.</p>
+            <p class="text-body">I had flagged the survey as friction earlier, and it was removed from the app. Marketing depended on those answers, so on web I proposed moving it rather than cutting it: after purchase, on the confirmation page, where it no longer stands between a renter and their booking. I worked with the marketing VP to narrow the questions to what they actually used.</p>
+          </div>
+          <div class="grid grid--two">
+            <figure class="u-m-0">
+              <div class="media-panel cs-ar-wide">
+                <img class="modal-target" src="screenshot_solution03.png" alt="The marketing survey appears after purchase on the confirmation page" data-modal-gallery="checkout-confirmation" loading="lazy" decoding="async" width="1632" height="1032">
+              </div>
+              <figcaption class="media-caption media-caption--title">The survey moves after purchase.</figcaption>
+              <p class="text-body u-mt-xs">Marketing can still collect the answers it uses.</p>
+            </figure>
+            <figure class="u-m-0">
+              <div class="media-panel cs-ar-wide">
+                <img class="modal-target" src="screenshot_solution03_1.png" alt="Order confirmation with the survey link and app-download prompt after the booking is complete" data-modal-gallery="checkout-confirmation" loading="lazy" decoding="async" width="1632" height="1032">
+              </div>
+              <figcaption class="media-caption media-caption--title">The booking comes first.</figcaption>
+              <p class="text-body u-mt-xs">The survey and app prompt follow confirmation.</p>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="section container">
+      <span id="impact" aria-hidden="true"></span>
+      <div class="section-label">04 &middot; RESULTS</div>
+      <h2 class="heading">Checkout got smoother, and the remaining friction became visible</h2>
+
+      <h3 class="heading heading--small u-mt-lg">The gain</h3>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Funnel comparison table"><table class="data-table">
+        <caption>Start checkout &rarr; purchase</caption>
+        <thead>
+          <tr><th scope="col">Platform</th><th scope="col">Before</th><th scope="col">After</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Desktop web</th><td>88.6%</td><td class="text-accent">91.2%</td></tr>
+          <tr><th scope="row">Mobile web</th><td>76.3%</td><td class="text-accent">79.7%</td></tr>
+          <tr><th scope="row">Native app <span>(unchanged)</span></th><td>85.1%</td><td>84.2%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="text-note">GA4 &middot; 4 weeks before vs. 4 weeks after launch.</p>
+      <p class="text-lead">Checkout completion rose on both web platforms while the unchanged app stayed flat over the same summer weeks. The app provides context, but these groups were not randomized and traffic mix or seasonality cannot be ruled out.</p>
+
+
+      <div class="section-divider">
+        <p class="text-label">SOURCE CHECK · ALL USERS</p>
+        <h3 class="heading heading--small">A smoother checkout did not mean higher end-to-end conversion</h3>
+        <p class="text-body">The All Users funnel screenshots show a higher completion rate after checkout begins, alongside lower progression into checkout and lower add-to-cart-to-purchase conversion. These are aggregate rates, separate from the platform breakdown above.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Funnel comparison table"><table class="data-table u-mt-md">
+          <caption>All Users · Jun 8–Jul 5 vs. Jul 7–Aug 3, 2026</caption>
+          <thead><tr><th scope="col">Funnel measure</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Start checkout → Purchase</th><td>81.65%</td><td class="text-accent">85.17%</td><td>+3.52 pp</td></tr>
+            <tr><th scope="row">View cart → Start checkout</th><td>44.9%</td><td>41.35%</td><td>−3.55 pp</td></tr>
+            <tr><th scope="row">Add to cart → Purchase</th><td>29.77%</td><td>28.34%</td><td>−1.43 pp</td></tr>
+          </tbody>
+        </table></div>
+        <p class="text-note">GA4 before/after comparison, not an A/B test. Identity moved ahead of checkout, changing who reaches the measured starting point. Traffic mix and seasonality were not isolated. Absolute user and abandonment counts are redacted. pp = percentage points.</p>
+        <div class="grid grid--two u-mt-lg">
+          <figure class="u-m-0"><div class="media-panel cs-ar-wide"><img class="modal-target" src="ga4_before_launch.png?v=redacted-688795927994" alt="All Users funnel before launch, June 8–July 5, 2026; absolute counts redacted" data-modal-gallery="checkout-ga4" loading="lazy" width="1690" height="931"></div><figcaption class="media-caption">Before · Jun 8–Jul 5, 2026</figcaption></figure>
+          <figure class="u-m-0"><div class="media-panel cs-ar-wide"><img class="modal-target" src="ga4_after_launch.png?v=redacted-dee417039514" alt="All Users funnel after launch, July 7–August 3, 2026; absolute counts redacted" data-modal-gallery="checkout-ga4" loading="lazy" width="1686" height="933"></div><figcaption class="media-caption">After · Jul 7–Aug 3, 2026</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="rule-top u-mt-lg">
+        <h3 class="heading heading--small">The trade</h3>
+        <p class="text-body">Identity now comes before checkout, so some renters who used to drop out inside checkout now drop out just before it. Part of the gain reflects who enters checkout, not only a smoother form, and overall mobile-web purchases held about steady. The friction moved earlier, where leaving costs a renter seconds instead of a filled-out form.</p>
+      </div>
+
+      <h3 class="heading heading--small u-mt-lg">What's next</h3>
+      <p class="text-lead">The new login tracking showed exactly where the remaining friction is:</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Funnel comparison table"><table class="data-table u-mt-md">
+        <caption>Of renters who start verification&hellip;</caption>
+        <thead>
+          <tr><th scope="col">Outcome</th><th scope="col">Desktop web</th><th scope="col">Mobile web</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Finish it</th><td>90%</td><td>75%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="text-lead">About one in four mobile-web renters who start verification don't finish. Switching away from the browser to retrieve the code is one possible explanation; the funnel alone does not establish the cause. The next step is faster mobile verification: one-time-code autofill, magic links, or more prominent Google and Apple sign-in.</p>
+      <!-- Add the web survey response rate when it is available. -->
+
+      <aside class="takeaway" aria-label="Key takeaway">
+        <p class="text-label">KEY TAKEAWAY</p>
+        <p class="text-lead u-mb-0"><strong>A clearer checkout exposed the next bottleneck.</strong> Moving nonessential tasks outside checkout made the remaining friction easier to measure: verification on mobile.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer container"><a href="/workboard/">← Back to all work</a><span>Designed and built by Vicky Wang, with AI.</span><a href="/resume/">Resume</a></footer>
+
+  <dialog class="image-viewer" aria-label="Project image viewer">
+    <div class="viewer-toolbar"><span class="viewer-count" aria-live="polite"></span><button class="btn btn-quiet btn-icon btn-xs" type="button" data-close aria-label="Close image"><span aria-hidden="true">×</span></button></div>
+    <figure><img class="viewer-image" alt=""><figcaption class="viewer-caption"></figcaption></figure>
+    <div class="viewer-navigation"><button class="btn btn-secondary btn-xs" type="button" data-prev>← Previous</button><button class="btn btn-secondary btn-xs" type="button" data-next>Next →</button></div>
+  </dialog>
+  <script src="/js/case-study.js?v=css-1" defer></script>
+</body>
+
+</html>
