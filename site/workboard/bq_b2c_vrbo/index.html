@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+
+  <title>Vicky Wang · Product Designer · Vrbo Partner Booking</title>
+  <meta name="description" content="Case study: Vrbo travelers reached shopping at half the rate of other mobile visitors. I redesigned the partner entry so they keep their place and the cart stops overpromising.">
+  <meta name="robots" content="noindex,nofollow">
+
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/tokens.css?v=css-both-1">
+  <link rel="stylesheet" href="/css/case-study.css?v=stable-viewer-gutter">
+  <link rel="icon" href="/favicon.ico?v=charcoal-20261106" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=charcoal-20261106">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=charcoal-20261106">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=charcoal-20261106">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=charcoal-20261106">
+  <link rel="manifest" href="/site.webmanifest?v=charcoal-20261106">
+  <link rel="stylesheet" href="/css/controls.css?v=viewer-close-focus">
+  <script src="/js/controls.js?v=resume-return" defer></script>
+  <script src="/analytics.js" defer></script>
+</head>
+
+<body class="case-study" data-side="demand" data-media-tone="category" data-media-inset="flush">
+
+  <header class="nav">
+    <div class="container nav-inner case-header">
+      <nav class="case-nav" aria-label="Case study sections">
+        <a href="#arrival">Who arrives</a>
+        <a href="#problem">Problem</a>
+        <a href="#approach">The call</a>
+        <a href="#design">Design</a>
+        <a href="#impact">Result</a>
+      </nav>
+      <a class="case-close" href="/workboard/" aria-label="Close case study and return to all work" title="Back to all work"><span aria-hidden="true">×</span></a>
+    </div>
+  </header>
+  <main id="main-content">
+
+    <section class="page-intro container section">
+      <div class="cluster"><span class="text-label text-faint">2026 · BabyQuip · Vrbo partner booking</span><span class="badge">Demand side</span></div>
+      <h1 class="heading heading--display">Vrbo travelers lost their place on arrival, and the cart overpromised.</h1>
+      <p class="text-lead">They reached shopping at half the rate of other mobile visitors. I took over the redesign mid-project and changed what the interface promised. They now start shopping at the same rate.</p>
+      <figure class="case-hero case-hero--flush-bottom">
+        <div class="media-panel cs-ar-banner"><button class="media-trigger" type="button" aria-label="Enlarge: Vrbo entry into BabyQuip" aria-haspopup="dialog" data-modal-gallery="vrbo-context"><img src="screenshot_Vrbo_BabyQuip.svg" alt="Vrbo entry into BabyQuip" width="1607" height="623"></button></div>
+      </figure>
+      <div class="metric-group">
+        <div class="grid grid--metrics rule-top">
+          <div>
+            <div class="metric">34.2%</div>
+            <div class="outcome-description">of Vrbo mobile travelers reached shopping, up from 16.8%</div>
+          </div>
+          <div>
+            <div class="metric">4.91%</div>
+            <div class="outcome-description">reached purchase, up from 1.55%, with the checkout redesign</div>
+          </div>
+          <div>
+            <div class="text-label">MEASURED</div>
+            <p class="text-body">GA4 funnel, mobile users<br>October 2025 vs. October 2026</p>
+          </div>
+        </div>
+        <div class="grid grid--metrics rule-top">
+          <div>
+            <div class="text-label">ROLE</div>
+            <p class="text-body">Senior UX designer. Took over the redesign mid-project and carried it through QA and launch.</p>
+          </div>
+          <div>
+            <div class="text-label">SCOPE</div>
+            <p class="text-body">Partner entry · Trip details · Shopping · Path to checkout · Mobile web</p>
+          </div>
+          <div>
+            <div class="text-label">COLLABORATORS</div>
+            <p class="text-body">Design manager, CTO, outsourced engineering, QA, and growth/partnership teams</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="arrival">
+      <div class="section-label">01 · WHO ARRIVES</div>
+      <h2 class="heading">Travelers with a trip already booked, meeting BabyQuip for the first time.</h2>
+      <p class="text-lead">Vrbo travelers come in on mobile, inside Vrbo’s in-app browser, with a trip already booked. Many are meeting BabyQuip for the first time.</p>
+      <div class="grid grid--two">
+        <figure>
+          <div class="media-panel cs-ar-banner"><button class="media-trigger" type="button" aria-label="Enlarge: Direct BabyQuip journey" aria-haspopup="dialog" data-modal-gallery="vrbo-arrival"><img src="diagram_direct_journey.svg" alt="Direct BabyQuip journey: a visitor sets location, dates and time before shopping" loading="lazy"></button></div>
+          <figcaption class="media-caption">Direct BabyQuip journey: location and dates come first.</figcaption>
+        </figure>
+        <figure>
+          <div class="media-panel cs-ar-banner"><button class="media-trigger" type="button" aria-label="Enlarge: Vrbo partner journey" aria-haspopup="dialog" data-modal-gallery="vrbo-arrival"><img src="diagram_vrbo_journey.svg" alt="Vrbo partner journey: no gate, trip details carried over, landing on different pages" loading="lazy"></button></div>
+          <figcaption class="media-caption">Vrbo partner journey: no gate, trip details already carried over.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section container" id="problem">
+      <div class="section-label">02 · PROBLEM</div>
+      <h2 class="heading">They reached shopping at half the rate of other mobile visitors.</h2>
+      <p class="text-lead">GA4 showed the drop was at entry. Hotjar and our own run-throughs showed why.</p>
+      <figure class="u-m-0 u-mt-lg">
+        <div class="grid grid--media-split grid--media-split--reverse">
+          <div class="media-panel"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: GA4 Vrbo users: mobile vs web" aria-haspopup="dialog" data-modal-gallery="vrbo-problem"><img src="ga4_vrbo_web_mobile.png?v=redacted-2f9046b978f1" alt="GA4 Vrbo users: mobile vs web" loading="lazy"></button></div>
+          <div class="media-panel cs-ar-panorama"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: GA4 Vrbo traffic: mobile vs web" aria-haspopup="dialog" data-modal-gallery="vrbo-problem"><img src="ga4_vrbo_nonvrbo_mobile.png?v=redacted-ce48c5300215" alt="GA4 Vrbo traffic: mobile vs web" loading="lazy"></button></div>
+        </div>
+      </figure>
+      <div class="grid grid--two">
+        <div>
+          <figure>
+            <div class="media-panel cs-ar-wide"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Every link opened the same landing page" aria-haspopup="dialog" data-modal-gallery="vrbo-problem"><img src="screenshot_entry.png" alt="Every Vrbo link opened the same landing page" width="1029" height="687" loading="lazy"></button></div>
+          </figure>
+          <h3 class="heading heading--small">Every link opened the same page</h3>
+          <p class="text-body">Whatever a traveler had tapped on Vrbo, like cribs, they landed on the same landing page as everyone else, and lost what they were looking for.</p>
+        </div>
+        <div>
+          <figure>
+            <div class="media-panel cs-ar-wide"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Placeholder pricing before provider selection" aria-haspopup="dialog" data-modal-gallery="vrbo-problem"><img src="screenshot_pricing.png" alt="Placeholder pricing before provider selection" width="1029" height="687" loading="lazy"></button></div>
+          </figure>
+          <h3 class="heading heading--small">The cart looked confirmed too early</h3>
+          <p class="text-body">Travelers could add gear before choosing a provider, and the cart looked ready. But price, availability and delivery all depend on that provider.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="approach">
+      <div class="section-label">03 · THE CALL</div>
+      <h2 class="heading">I couldn’t change how the marketplace works, so I changed what the interface promised.</h2>
+      <p class="text-lead">I took over the redesign mid-project. Price and availability can’t be final before a provider is chosen. Travelers expected one kind of experience; the marketplace works another way.</p>
+      <div class="stack">
+        <figure>
+          <div class="media-panel"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: What the traveler expects" aria-haspopup="dialog" data-modal-gallery="vrbo-model"><img src="diagram_traveler_mindset.svg" alt="What the traveler expects: trip booked, need gear, find gear, know price, book" width="1629" height="235" loading="lazy"></button></div>
+          <figcaption class="media-caption">What the traveler expects.</figcaption>
+        </figure>
+        <figure>
+          <div class="media-panel"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: How the marketplace works" aria-haspopup="dialog" data-modal-gallery="vrbo-model"><img src="diagram_marketplace_workflow.svg" alt="How the marketplace works: price and availability are only known after a provider is selected" width="1629" height="235" loading="lazy"></button></div>
+          <figcaption class="media-caption">How the marketplace works.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section container" id="design">
+      <div class="section-label">04 · DESIGN</div>
+      <h2 class="heading">Four decisions, from arrival to checkout.</h2>
+      <div class="stack stack--large">
+        <div>
+          <h3 class="heading heading--small">1. Clarify partner context on arrival</h3>
+          <p class="text-body">Category links now open the category the traveler tapped. The routing idea came out of a discussion with my design manager; I worked out the URL structure and took it to the CTO. The plan for trip details was a full-screen confirmation modal. I replaced it with the Vrbo address carried over and a light popover to keep or change it. On arrival, the old cookie notice also stacked on top of another modal, with competing buttons. I turned it into one readable prompt with clear choices, keeping the required privacy controls.</p>
+          <div class="media-comparison">
+            <details>
+              <summary><strong>Before:</strong> Universal landing page, full-screen trip modal and stacked cookie notice.</summary>
+              <div class="media-panel cs-ar-banner"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Universal landing page, full-screen trip modal and stacked cookie notice." aria-haspopup="dialog"><img src="legacy_pre_entry.png" alt="Universal landing page, cookie wall, and full-screen Vrbo trip confirmation modal" width="1445" height="1084" loading="lazy"></button></div>
+            </details>
+            <h4 class="media-comparison-title"><strong>After:</strong> Category entry with trip details carried over</h4>
+            <div class="grid grid--three">
+              <figure>
+                <div class="media-panel media-panel--portrait cs-ar-portrait"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Category entry" aria-haspopup="dialog" data-modal-gallery="vrbo-design-arrival"><img src="design_pre_entry03.svg" alt="Category entry: the traveler lands on the category they tapped on Vrbo" width="732" height="914" loading="lazy"></button></div>
+              </figure>
+              <figure>
+                <div class="media-panel media-panel--portrait cs-ar-portrait"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Trip confirmation" aria-haspopup="dialog" data-modal-gallery="vrbo-design-arrival"><img src="design_pre_entry02.svg" alt="Trip details carried over from Vrbo in a light popover" width="731" height="914" loading="lazy"></button></div>
+              </figure>
+
+              <figure>
+                <div class="media-panel media-panel--portrait cs-ar-portrait"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Privacy prompt" aria-haspopup="dialog" data-modal-gallery="vrbo-design-arrival"><img src="design_pre_entry01.svg" alt="Privacy prompt on arrival" width="732" height="914" loading="lazy"></button></div>
+              </figure>
+            </div>
+          </div>
+          <div class="section-divider">
+            <p class="text-body"><strong>Before:</strong> once a traveler edited the address, the Vrbo address was gone, with no way back.</p>
+            <p class="text-body"><strong>After:</strong> the Vrbo property stays pinned at the top of trip search, so travelers can always switch back. When Vrbo shares the exact address it's shown in full; when it's hidden, a radius map shows only the approximate area.</p>
+            <div class="grid grid--three">
+              <figure>
+                <div class="media-panel media-panel--portrait cs-ar-portrait"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Vrbo property pinned in trip search" aria-haspopup="dialog" data-modal-gallery="vrbo-design-address"><img src="design_adress01.svg" alt="Vrbo property pinned in trip search" width="732" height="914" loading="lazy"></button></div>
+              </figure>
+              <figure>
+                <div class="media-panel media-panel--portrait cs-ar-portrait"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Approximate Vrbo property location shown on a radius map" aria-haspopup="dialog" data-modal-gallery="vrbo-design-address"><img src="design_adress02.svg" alt="Approximate Vrbo property location shown on a radius map" width="731" height="914" loading="lazy"></button></div>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="heading heading--small">2. Reduce false progress while shopping</h3>
+          <p class="text-body">Prices before a provider is chosen are only estimates, so I made them quieter, and adding gear now leads to choosing a provider instead of looking like the order was done.</p>
+          <div class="media-comparison">
+            <details>
+              <summary><strong>Before:</strong> “From” prices on item details</summary>
+              <div class="media-panel cs-ar-banner"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: “From” prices on item details" aria-haspopup="dialog"><img src="legacy_shop_placeholder_items.png" alt="Legacy item details showing “from” prices before a provider was chosen" width="1445" height="1084" loading="lazy"></button></div>
+            </details>
+            <h4 class="media-comparison-title"><strong>After:</strong> Quieter estimates and a clearer next step</h4>
+            <div class="grid grid--three">
+              <figure>
+                <div class="media-panel media-panel--portrait cs-ar-portrait"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Placeholder pricing" aria-haspopup="dialog" data-modal-gallery="vrbo-design-trip"><img src="design_shopping01.svg" alt="Shopping with provisional pricing de-emphasized" width="732" height="914" loading="lazy"></button></div>
+              </figure>
+              <figure>
+                <div class="media-panel media-panel--portrait cs-ar-portrait"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Add-to-cart transition" aria-haspopup="dialog" data-modal-gallery="vrbo-design-trip"><img src="design_shopping02.svg" alt="Add to cart leads toward choosing a provider" width="731" height="914" loading="lazy"></button></div>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="heading heading--small">3. Make provider selection the visible commitment point</h3>
+          <p class="text-body">Choosing a provider is the real commitment, so it became the main action after adding gear, and each provider got its own Select button.</p>
+          <div class="media-comparison">
+            <details>
+              <summary><strong>Before:</strong> Continue Shopping and no Select button</summary>
+              <div class="media-panel cs-ar-banner"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Continue Shopping and no Select button" aria-haspopup="dialog"><img src="legacy_provider_selection.png" alt="Legacy add-to-cart screen prioritizing Continue Shopping and a provider list without Select buttons" width="1445" height="1084" loading="lazy"></button></div>
+            </details>
+            <h4 class="media-comparison-title"><strong>After:</strong> A clear Select action for each provider</h4>
+            <div class="grid grid--three">
+              <figure>
+                <div class="media-panel media-panel--portrait cs-ar-portrait"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Earlier provider guidance" aria-haspopup="dialog" data-modal-gallery="vrbo-design-shopping"><img src="design_shopping03.svg" alt="Earlier provider guidance while shopping" width="732" height="914" loading="lazy"></button></div>
+              </figure>
+              <figure>
+                <div class="media-panel media-panel--portrait cs-ar-portrait"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Clear next-step hierarchy" aria-haspopup="dialog" data-modal-gallery="vrbo-design-shopping"><img src="design_select_provider01.svg" alt="Choosing a provider shown as the next step" width="732" height="914" loading="lazy"></button></div>
+              </figure>
+              <figure>
+                <div class="media-panel media-panel--portrait cs-ar-portrait"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Explicit provider commitment" aria-haspopup="dialog" data-modal-gallery="vrbo-design-shopping"><img src="design_select_provider02.svg" alt="Provider selection as the commitment point" width="732" height="914" loading="lazy"></button></div>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="heading heading--small">4. Remove repeated pre-checkout decisions</h3>
+          <p class="text-body">Three or four in-between screens became two, in one direction: add-ons, order review, then sign in or continue as a guest.</p>
+          <div class="media-comparison">
+            <details>
+              <summary><strong>Before:</strong> repeated branching and loops</summary>
+              <div class="media-panel media-panel--compact cs-ar-banner"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Before: repeated branching and loops" aria-haspopup="dialog" data-modal-gallery="vrbo-design-checkout"><img src="legacy_pre_checkout.png" alt="Before: repeated branching and loops" width="4665" height="1005" loading="lazy"></button></div>
+            </details>
+            <h4 class="media-comparison-title"><strong>After:</strong> One path to checkout</h4>
+            <div class="grid grid--four">
+              <figure>
+                <div class="media-panel media-panel--portrait cs-ar-portrait">
+                  <button class="media-trigger modal-target" type="button" aria-label="Enlarge: Select provider" aria-haspopup="dialog" data-modal-gallery="vrbo-checkout-steps">
+                    <img src="checkout-step-select-provider.svg" alt="The provider list with a Select button for each provider" width="670" height="1409" loading="lazy">
+                  </button>
+                </div>
+              </figure>
+              <figure>
+                <div class="media-panel media-panel--portrait cs-ar-portrait">
+                  <button class="media-trigger modal-target" type="button" aria-label="Enlarge: Add-ons" aria-haspopup="dialog" data-modal-gallery="vrbo-checkout-steps">
+                    <img src="checkout-step-add-ons.svg" alt="Optional items and a Continue to Checkout button" width="670" height="1409" loading="lazy">
+                  </button>
+                </div>
+              </figure>
+              <figure>
+                <div class="media-panel media-panel--portrait cs-ar-portrait">
+                  <button class="media-trigger modal-target" type="button" aria-label="Enlarge: Order review" aria-haspopup="dialog" data-modal-gallery="vrbo-checkout-steps">
+                    <img src="checkout-step-order-review.svg" alt="Cart items, reservation details, and the order total" width="670" height="1409" loading="lazy">
+                  </button>
+                </div>
+              </figure>
+              <figure>
+                <div class="media-panel media-panel--portrait cs-ar-portrait">
+                  <button class="media-trigger modal-target" type="button" aria-label="Enlarge: Sign in or continue as guest" aria-haspopup="dialog" data-modal-gallery="vrbo-checkout-steps">
+                    <img src="checkout-step-guest-or-sign-in.svg" alt="Guest checkout and sign-in options" width="670" height="1409" loading="lazy">
+                  </button>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-divider">
+        <h3 class="heading heading--medium">Getting it built</h3>
+        <p class="text-body">The codebase is legacy-heavy and the engineering team is outsourced, so I QA’d screen by screen and flagged most of the 23 QA issues logged for the project, all resolved. Launch still wasn’t a clean cut: we spent one to two weeks fixing bugs afterward.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="impact">
+      <div class="section-label">05 · RESULT</div>
+      <h2 class="heading">Vrbo mobile travelers now start shopping at the same rate as other mobile visitors.</h2>
+      <div class="result-pair">
+        <section class="result-panel" aria-labelledby="vrbo-shopping-outcome">
+          <header>
+            <h3 class="heading heading--small" id="vrbo-shopping-outcome">Reached shopping</h3>
+          </header>
+          <div>
+            <div class="metric">16.8% → 34.2%</div>
+            <div class="outcome-description">Vrbo mobile travelers, October 2025 vs. October 2026. Other mobile visitors stayed at about 34% both years.</div>
+            <p class="text-small">View in GA4: <button type="button" class="evidence-link modal-target" aria-haspopup="dialog" data-modal-gallery="vrbo-ga4-oct-traffic">Oct 2025<img src="ga4_10_2025_vrbo_traffic_shopping.png?v=redacted-280bcdba18ac" alt="GA4 · Vrbo mobile traffic · Oct 1–31, 2025" hidden></button> · <button type="button" class="evidence-link modal-target" aria-haspopup="dialog" data-modal-gallery="vrbo-ga4-oct-traffic">Oct 2026<img src="ga4_10_2026_vrbo_traffic_shopping.png?v=redacted-c0859820f287" alt="GA4 · Vrbo mobile traffic · Oct 1–31, 2026" hidden></button></p>
+          </div>
+        </section>
+        <section class="result-panel" aria-labelledby="vrbo-purchase-outcome">
+          <header>
+            <h3 class="heading heading--small" id="vrbo-purchase-outcome">Reached purchase</h3>
+          </header>
+          <div>
+            <div class="metric">1.6% → 4.9%</div>
+            <div class="outcome-description">Same period. Includes the separate checkout redesign, so this is a combined result.</div>
+            <p class="text-small">View in GA4: <button type="button" class="evidence-link modal-target" aria-haspopup="dialog" data-modal-gallery="vrbo-ga4-oct-purchase">Oct 2025<img src="ga4_10_2025_vrbo_traffic_purchase.png?v=redacted-40a5bf8d21a2" alt="GA4 · Vrbo mobile purchases · Oct 1–31, 2025" hidden></button> · <button type="button" class="evidence-link modal-target" aria-haspopup="dialog" data-modal-gallery="vrbo-ga4-oct-purchase">Oct 2026<img src="ga4_10_2026_vrbo_traffic_purchase.png?v=redacted-40c1b729f9f5" alt="GA4 · Vrbo mobile purchases · Oct 1–31, 2026" hidden></button></p>
+          </div>
+        </section>
+      </div>
+      <div>
+        <p class="text-small">Mobile, which used to trail Vrbo web, now leads it: 34.2% vs. 26.8%. View in GA4: <button type="button" class="evidence-link modal-target" aria-haspopup="dialog" data-modal-gallery="vrbo-ga4-oct-mobile-vs-web">Oct 2025<img src="ga4_10_2025_vrbo_traffic_mobile_vs_web.png?v=redacted-120948c3eefd" alt="GA4 · Vrbo web vs. Vrbo mobile · Oct 1–31, 2025" hidden></button> · <button type="button" class="evidence-link modal-target" aria-haspopup="dialog" data-modal-gallery="vrbo-ga4-oct-mobile-vs-web">Oct 2026<img src="ga4_10_2026_vrbo_traffic_mobile_vs_web.png?v=redacted-639e622c870f" alt="GA4 · Vrbo web vs. Vrbo mobile · Oct 1–31, 2026" hidden></button></p>
+        <p class="text-small">Right after launch, the same step went from 22.6% to 36.1% in matched 30-day windows (<button type="button" class="evidence-link modal-target" data-modal-gallery="vrbo-ga4-launch">before<img src="ga4_before_launch.png?v=redacted-fba71389dd15" alt="GA4 · Pre-redesign baseline · Mar 25–Apr 24, 2026" hidden></button>, <button type="button" class="evidence-link modal-target" data-modal-gallery="vrbo-ga4-launch">after<img src="ga4_after_launch.png?v=redacted-cc8b3b5e25c1" alt="GA4 · Post-launch, after the fixes · May 17–Jun 15, 2026" hidden></button>), measured after the fixes.</p>
+      </div>
+      <p class="text-note">GA4 funnel, mobile users. October 2025 was early in the partnership rollout, and GA4 now models some data.</p>
+      <div class="section-divider">
+        <h3 class="heading heading--small">Beyond the numbers</h3>
+        <p class="text-body">The item filters and the simpler steps after choosing a provider were reused across babyquip.com and in the Airbnb integration.</p>
+      </div>
+      <div class="section-divider">
+        <h3 class="heading heading--small">What is left</h3>
+        <ul class="text-list">
+          <li>Shoppers don’t add more to the cart than before: shopping → add to cart stayed flat at about 40%. The redesign got more travelers into shopping; it didn’t change what happens once they are there.</li>
+          <li>Travelers can still browse gear before a provider is confirmed. Fixing that needs a model change: gear choices should narrow which providers can fulfill the request, not build a cart that looks confirmed.</li>
+        </ul>
+        <div class="grid grid--two">
+          <figure>
+            <div class="media-panel cs-ar-standard"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Start with gear or providers" aria-haspopup="dialog" data-modal-gallery="vrbo-future"><img src="design_dual-entry_model.svg" alt="Concept: start with gear or with providers" width="1268" height="951" loading="lazy"></button></div>
+            <figcaption class="media-caption">Concept: start with gear or providers</figcaption>
+          </figure>
+          <figure>
+            <div class="media-panel cs-ar-standard"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Match gear needs to eligible providers" aria-haspopup="dialog" data-modal-gallery="vrbo-future"><img src="design_fulfillment_aware_discovery.svg" alt="Concept: gear choices narrow which providers can fulfill the request" width="1268" height="951" loading="lazy"></button></div>
+            <figcaption class="media-caption">Concept: gear choices narrow the providers</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer container"><a href="/workboard/">← Back to all work</a><span>Designed and built by Vicky Wang, with AI.</span><a href="/resume/?from=workboard">Resume</a></footer>
+
+  <dialog class="image-viewer" aria-label="Project image viewer">
+    <div class="viewer-toolbar"><span class="viewer-count" aria-live="polite"></span><button class="btn btn-quiet btn-icon btn-xs" type="button" data-close aria-label="Close image"><span aria-hidden="true">×</span></button></div>
+    <figure><img class="viewer-image" alt="">
+      <figcaption class="viewer-caption"></figcaption>
+    </figure>
+    <div class="viewer-navigation"><button class="btn btn-secondary btn-xs" type="button" data-prev>← Previous</button><button class="btn btn-secondary btn-xs" type="button" data-next>Next →</button></div>
+  </dialog>
+  <script src="/js/case-study.js?v=shared-gallery-opener" defer></script>
+</body>
+
+</html>

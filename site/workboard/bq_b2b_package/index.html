@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+
+  <title>Vicky Wang · Product Designer · A Shared Package System</title>
+  <meta name="description" content="Case study: I turned provider-created bundles into a package system BabyQuip could define, track and grow, without erasing providers' custom work.">
+  <meta name="robots" content="noindex,nofollow">
+
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/tokens.css?v=css-both-1">
+  <link rel="stylesheet" href="/css/case-study.css?v=stable-viewer-gutter">
+  <link rel="icon" href="/favicon.ico?v=charcoal-20261106" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=charcoal-20261106">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=charcoal-20261106">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=charcoal-20261106">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=charcoal-20261106">
+  <link rel="manifest" href="/site.webmanifest?v=charcoal-20261106">
+  <link rel="stylesheet" href="/css/controls.css?v=viewer-close-focus">
+  <script src="/js/controls.js?v=resume-return" defer></script>
+  <script src="/analytics.js" defer></script>
+</head>
+
+<body class="case-study" data-side="supply" data-media-inset="flush">
+  <!-- Internal tracking percentages are opportunity snapshots; the source does not specify their reporting window or claim post-launch conversion lift. -->
+
+  <header class="nav">
+    <div class="container nav-inner case-header">
+      <nav class="case-nav" aria-label="Case study sections">
+        <a href="#problem">Problem</a>
+        <a href="#model">The model</a>
+        <a href="#design">Design</a>
+        <a href="#impact">Outcome</a>
+      </nav>
+      <a class="case-close" href="/workboard/" aria-label="Close case study and return to all work" title="Back to all work"><span aria-hidden="true">×</span></a>
+    </div>
+  </header>
+  <main id="main-content">
+
+    <section class="page-intro container section">
+      <div class="cluster"><span class="text-label text-faint">Q2 2026 · BabyQuip · Package system</span><span class="badge">Supply side</span></div>
+      <h1 class="heading heading--display">Packages needed a shared definition before shoppers could discover them.</h1>
+      <p class="text-lead">I turned provider-created bundles into a package system BabyQuip could define and track. Standard templates made adoption easier, matching legacy packages migrated, and custom packages stayed available.</p>
+      <figure class="case-hero">
+        <div class="media-panel"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Manage Packages workspace" aria-haspopup="dialog" data-modal-gallery="package-overview"><img src="package-workspace.png" alt="Manage Packages workspace with BabyQuip and custom package filters, an introduction banner, and existing package cards" width="1318" height="930" fetchpriority="high"></button></div>
+      </figure>
+      <div class="metric-group">
+        <div class="grid grid--metrics rule-top">
+          <div>
+            <div class="metric">~59%</div>
+            <div class="outcome-description">gap between package-compatible orders and standard-package bookings</div>
+          </div>
+          <div>
+            <div class="metric">~28%</div>
+            <div class="outcome-description">of active providers offered at least one standard package</div>
+          </div>
+          <div>
+            <div class="text-label">THE MODEL SHIFT</div>
+            <p class="text-body">Platform-defined templates<br>Provider-dependent fulfillment<br>Custom packages preserved</p>
+          </div>
+        </div>
+        <p class="text-note">Internal tracking snapshot; its reporting window is not specified. These figures describe the opportunity and adoption, not measured redesign lift.</p>
+        <div class="grid grid--metrics rule-top">
+          <div>
+            <div class="text-label">ROLE</div>
+            <p class="text-body">Product UX designer · provider package-system redesign</p>
+          </div>
+          <div>
+            <div class="text-label">SCOPE</div>
+            <p class="text-body">Package definitions · Provider adoption · Dedicated workspace · Legacy migration</p>
+          </div>
+          <div>
+            <div class="text-label">COLLABORATORS</div>
+            <p class="text-body">Product design, CTO, engineering, QA, data, and provider operations</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="problem">
+      <div class="section-label">01 · PROBLEM</div>
+      <h2 class="heading">A package could mean almost anything.</h2>
+      <p class="text-lead">Providers had been creating packages for years. Each could have a different name, mix of items, quantity, and pricing logic. During migration, we even found packages containing only one item. Without a shared definition, the platform could not reliably group, compare, or promote them.</p>
+      <p class="text-body">This became a problem as BabyQuip moved toward gear-first shopping. Customers could browse gear before choosing a provider, but packages still existed inside individual provider shops. The platform needed a consistent object it could reference earlier in the journey.</p>
+      <div class="grid grid--two">
+        <div class="rule-top">
+          <div class="text-label">BEFORE · PROVIDER-FIRST PACKAGES</div>
+          <h3 class="heading heading--small">Discover packages inside a provider’s shop</h3>
+          <ol class="text-list"><li>Land on BabyQuip</li><li>Browse individual gear</li><li>Select a provider</li><li><strong>See that provider’s packages</strong></li><li>Add gear and check out</li></ol>
+        </div>
+        <div class="rule-top">
+          <div class="text-label">ENABLED BY STANDARD DEFINITIONS</div>
+          <h3 class="heading heading--small">Introduce packages while browsing gear</h3>
+          <ol class="text-list"><li>Land on BabyQuip</li><li><strong>Explore standard packages alongside gear</strong></li><li>Select a provider</li><li>Confirm package and provider details</li><li>Add gear and check out</li></ol>
+        </div>
+      </div>
+      <h3 class="heading heading--small">Standardization alone would not be enough</h3>
+      <div class="grid grid--three">
+        <div class="rule-top">
+          <h3 class="heading heading--small">Providers needed a guided path</h3>
+          <p class="text-body">Packages were buried in inventory, and creation began with a blank page. There was no clear way to grow consistent adoption.</p>
+        </div>
+        <div class="rule-top">
+          <h3 class="heading heading--small">Existing work had to survive</h3>
+          <p class="text-body">Providers already had custom bundles. A new model could not force everyone to rebuild or remove their flexibility.</p>
+        </div>
+        <div class="rule-top">
+          <h3 class="heading heading--small">Visibility depended on coverage</h3>
+          <p class="text-body">A package could only be fulfilled when a provider had adopted it with the required gear. Early promotion could outpace real availability.</p>
+        </div>
+      </div>
+      <div class="section-divider">
+        <div class="text-label">WHAT THE DATA ESTABLISHED</div>
+        <p class="text-lead"><strong>Compatible item combinations showed an opportunity, not proof of package intent or conversion lift.</strong> The adoption snapshot made the supply-side constraint visible: only about 28% of active providers offered a standard package.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="model">
+      <div class="section-label">02 · THE MODEL</div>
+      <h2 class="heading">BabyQuip defines the package. Providers fulfill it.</h2>
+      <p class="text-lead">Separating a package’s definition from its fulfillment made it possible to treat packages consistently across the marketplace. BabyQuip could own the name and required gear categories; each provider could select the inventory that fulfilled them.</p>
+      <div class="grid grid--three">
+        <div class="rule-top">
+          <div class="text-label">01 · DEFINE</div>
+          <h3 class="heading heading--small">A shared template</h3>
+          <p class="text-body">A consistent package name and required combination of gear categories.</p>
+        </div>
+        <div class="rule-top">
+          <div class="text-label">02 · ADOPT</div>
+          <h3 class="heading heading--small">Provider inventory</h3>
+          <p class="text-body">Providers choose packages they can support and the gear used to fulfill them.</p>
+        </div>
+        <div class="rule-top">
+          <div class="text-label">03 · TRACK</div>
+          <h3 class="heading heading--small">Marketplace coverage</h3>
+          <p class="text-body">The platform can track adoption and identify gaps by package type and market.</p>
+        </div>
+      </div>
+      <p class="text-body">Custom packages remained a second path for combinations outside the standard model. The goal was a shared foundation with room for provider judgment.</p>
+    </section>
+
+    <section class="section container" id="design">
+      <div class="section-label">03 · DESIGN</div>
+      <h2 class="heading">Make standard adoption the easy path, without erasing custom work.</h2>
+      <div class="stack stack--large">
+
+        <div>
+          <h3 class="heading heading--small">1. Keep standard and custom packages distinct</h3>
+          <p class="text-body">Standard packages use BabyQuip’s shared name and required gear categories, with provider-selected items. Custom packages keep a provider-defined structure for combinations the templates do not cover.</p>
+          <div class="grid grid--two">
+          <figure>
+            <div class="media-panel cs-ar-wide"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Standard: a shared structure, fulfilled with provider inventory" aria-haspopup="dialog" data-modal-gallery="package-design"><img src="standard-package.svg" alt="Standard package editor showing required beach-gear categories and selected inventory" width="910" height="545" loading="lazy"></button></div>
+            <figcaption class="media-caption">Standard: a shared structure, fulfilled with provider inventory</figcaption>
+          </figure>
+          <figure>
+            <div class="media-panel cs-ar-wide"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Custom: a flexible provider-defined combination" aria-haspopup="dialog" data-modal-gallery="package-design"><img src="custom-package.svg" alt="Custom package editor with provider-defined item choices" width="735" height="545" loading="lazy"></button></div>
+            <figcaption class="media-caption">Custom: a flexible provider-defined combination</figcaption>
+          </figure>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="heading heading--small">2. Give packages their own workspace</h3>
+          <p class="text-body">Packages moved out of the general inventory-category list into a dedicated area. Providers can review all packages together, filter standard or custom packages, and take standard adoption as the primary path.</p>
+          <div class="grid grid--two">
+          <figure>
+            <div class="media-panel cs-ar-wide"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Before: packages looked like another inventory category" aria-haspopup="dialog" data-modal-gallery="package-design"><img src="package-workspace-before.svg" alt="Legacy Manage Gear view with Packages in the gear-category row" width="935" height="560" loading="lazy"></button></div>
+            <figcaption class="media-caption">Before: packages looked like another inventory category</figcaption>
+          </figure>
+          <figure>
+            <div class="media-panel cs-ar-wide"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: After: a dedicated Manage Packages workspace" aria-haspopup="dialog" data-modal-gallery="package-design"><img src="package-workspace-after.svg" alt="Dedicated Manage Packages workspace with All Packages, BQ Packages, and Custom Packages filters" width="935" height="565" loading="lazy"></button></div>
+            <figcaption class="media-caption">After: a dedicated Manage Packages workspace</figcaption>
+          </figure>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="heading heading--small">3. Show which packages their inventory can support</h3>
+          <p class="text-body">Providers browse pre-built packages and see the required gear. Ready-to-create states and missing-item states turn a blank-page task into a concrete choice: which BabyQuip package can I support, and what would I need to add?</p>
+          <figure>
+            <div class="media-panel cs-ar-wide"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Required items and missing inventory appear before creation" aria-haspopup="dialog" data-modal-gallery="package-design"><img src="package-template-library.svg" alt="Standard package library showing ready-to-create templates and templates with missing inventory" width="1265" height="790" loading="lazy"></button></div>
+            <figcaption class="media-caption">Required items and missing inventory appear before creation</figcaption>
+          </figure>
+        </div>
+
+        <div>
+          <h3 class="heading heading--small">4. Migrate matching packages and preserve the rest</h3>
+          <p class="text-body">A legacy package matching the required product categories mapped to the corresponding standard package. A package that did not match stayed custom. Providers kept their work instead of starting again.</p>
+          <div class="grid grid--two">
+            <div class="rule-top">
+              <div class="text-label">MATCHES A STANDARD DEFINITION</div>
+              <p class="text-body">Convert it to the standard package, mapping existing provider work into the shared model.</p>
+            </div>
+            <div class="rule-top">
+              <div class="text-label">DOES NOT MATCH</div>
+              <p class="text-body">Keep it as a custom package, preserving the combination and provider flexibility.</p>
+            </div>
+          </div>
+          <figure>
+            <div class="media-panel cs-ar-wide"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Existing packages remain available in the new workspace" aria-haspopup="dialog" data-modal-gallery="package-design"><img src="package-migration-banner.svg" alt="Announcement banner introducing BabyQuip Packages above migrated and custom package cards" width="875" height="540" loading="lazy"></button></div>
+            <figcaption class="media-caption">Existing packages remain available in the new workspace</figcaption>
+          </figure>
+        </div>
+
+        <div>
+          <h3 class="heading heading--small">5. Enable earlier discovery without promising availability</h3>
+          <p class="text-body">Shared definitions let the team represent packages before a shopper selects a provider. Exposure stayed lightweight: the package category could introduce the option while fulfillment still depended on provider participation and local inventory.</p>
+          <figure>
+            <div class="media-panel cs-ar-wide"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Packages before provider selection" aria-haspopup="dialog" data-modal-gallery="package-design"><img src="packages-in-shopping.svg" alt="Shopping category row with Packages visible before provider selection" width="1270" height="775" loading="lazy"></button></div>
+            <figcaption class="media-caption">Packages before provider selection</figcaption>
+          </figure>
+          <p class="text-note">Consumer-facing implementation shown for context. My focus in this case study is the provider package system, adoption, and migration.</p>
+        </div>
+
+      </div>
+      <div class="section-divider">
+        <div class="text-label">SUPPLY COVERAGE SET THE LIMIT</div>
+        <p class="text-lead">A standard definition does not make a package available. Reliable merchandising still depends on providers adopting it with the right inventory in the customer’s market.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="impact">
+      <div class="section-label">04 · OUTCOME</div>
+      <h2 class="heading">A package system the platform could define, track, and grow.</h2>
+      <p class="text-lead">The result was a shared package model and a provider workflow for adopting it. The project created the foundation for better coverage and future merchandising; it did not establish a post-launch conversion lift.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Package system before and after"><table class="data-table">
+        <caption>What the system changed</caption>
+        <thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <tbody>
+          <tr><td>Every provider defined packages independently.</td><td>Standard definitions coexist with custom packages.</td></tr>
+          <tr><td>Packages were buried in general inventory.</td><td>A dedicated package workspace supports review and adoption.</td></tr>
+          <tr><td>Existing packages had no shared mapping.</td><td>Matching packages migrate; other combinations stay custom.</td></tr>
+          <tr><td>Adoption was difficult to compare.</td><td>Shared package types make coverage trackable.</td></tr>
+          <tr><td>Packages appeared inside individual provider shops.</td><td>The platform can reference standard packages earlier in shopping.</td></tr>
+        </tbody>
+      </table></div>
+      <h3 class="heading heading--small">Grow supply where the opportunity already exists</h3>
+      <p class="text-body">The next step is market-level adoption: help providers understand which templates their gear supports and what is missing. Stronger availability logic and coverage can then support seasonal campaigns, recommendations, and more confident merchandising.</p>
+      <div class="section-divider">
+        <div class="text-label">THE DESIGN JUDGMENT</div>
+        <p class="text-lead"><strong>Make the provider-side model reliable before making packages more prominent to shoppers.</strong> Standardize the shared definition, preserve provider flexibility, and let real supply coverage determine how far merchandising can go.</p>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer container"><a href="/workboard/">← Back to all work</a><span>Designed and built by Vicky Wang, with AI.</span><a href="/resume/?from=workboard">Resume</a></footer>
+
+  <dialog class="image-viewer" aria-label="Project image viewer">
+    <div class="viewer-toolbar"><span class="viewer-count" aria-live="polite"></span><button class="btn btn-quiet btn-icon btn-xs" type="button" data-close aria-label="Close image"><span aria-hidden="true">×</span></button></div>
+    <figure><img class="viewer-image" alt="">
+      <figcaption class="viewer-caption"></figcaption>
+    </figure>
+    <div class="viewer-navigation"><button class="btn btn-secondary btn-xs" type="button" data-prev>← Previous</button><button class="btn btn-secondary btn-xs" type="button" data-next>Next →</button></div>
+  </dialog>
+  <script src="/js/case-study.js?v=shared-gallery-opener" defer></script>
+</body>
+
+</html>

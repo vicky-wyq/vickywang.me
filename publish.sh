@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Build the site and publish html/ to S3, then refresh CloudFront.
+# Publish site/ (the site itself, plain HTML) to S3, then refresh CloudFront.
 #
-#   ./publish.sh        Preview: build, then list what WOULD upload. Nothing changes.
+#   ./publish.sh        Preview: list what WOULD upload. Nothing changes.
 #   ./publish.sh --go   Build, upload changed files, and invalidate CloudFront.
 #
 # Needs BUCKET in .environment.sh (for example s3://vickywang.me).
@@ -18,9 +18,13 @@ DOMAIN="vickywang.me"
 PUBLISHED_CASES=(
   bq_b2c_vrbo
   bq_b2b_inventory_management
+  bq_b2c_checkout
+  bq_b2b_package
+  bq_b2b_provider_app
+  byp_provider_platform
 )
 
-# Allowlist: only these paths are published. Everything else in html/ stays local.
+# Allowlist: only these paths are published. Everything else in site/ stays local.
 FILTERS=(
   --exclude "*"
   --include "index.html"
@@ -40,28 +44,25 @@ FILTERS=(
   --include "thumbnails/*"
   --include "workboard/index.html"    # new hub (noindex)
   --include "workboard/case-study-legacy.css"  # frozen; remove when all cases are migrated
-  --include "design_system/*"          # design system page and its assets
 )
 for case_name in "${PUBLISHED_CASES[@]}"; do
   FILTERS+=(--include "workboard/$case_name/*")
 done
 FILTERS+=(--exclude "*.md" --exclude "*.DS_Store")
 
-echo "Building..."
-npm run build --silent > /dev/null
 
 if [[ "${1:-}" != "--go" ]]; then
   echo
   echo "PREVIEW ONLY. Nothing was uploaded. Files that would upload to $BUCKET:"
   echo
-  aws s3 sync html/ "$BUCKET" "${FILTERS[@]}" --dryrun | sed 's/^(dryrun) upload: html\//  /; s/ to s3:.*$//'
+  aws s3 sync site/ "$BUCKET" "${FILTERS[@]}" --dryrun | sed 's/^(dryrun) upload: site\//  /; s/ to s3:.*$//'
   echo
   echo "If the list looks right, run: ./publish.sh --go"
   exit 0
 fi
 
 echo "Uploading changed files to $BUCKET..."
-aws s3 sync html/ "$BUCKET" "${FILTERS[@]}" --acl public-read
+aws s3 sync site/ "$BUCKET" "${FILTERS[@]}" --acl public-read
 
 if [[ -z "${DISTRIBUTION_ID:-}" ]]; then
   QUERY='DistributionList.Items[?contains(Aliases.Items || `[]`, `"'"$DOMAIN"'"`)].Id | [0]'

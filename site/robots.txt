@@ -1,0 +1,12 @@
+User-agent: Claude-User
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+User-agent: GPTBot
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://vickywang.me/sitemap.xml

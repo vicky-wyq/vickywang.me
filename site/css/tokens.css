@@ -1,0 +1,223 @@
+/* Shared Workboard foundations. Change semantic roles here; keep page geometry in page styles. */
+:root {
+  --window-supply: #e4e9e0;
+  --window-supply-border: #d8ded4;
+  --line-neutral: #dedede;
+  --gap-layout: 44px;
+  --gap-projects: 38px;
+  --inset-card: 28px;
+  color-scheme: light;
+  --black: #101010;
+  --charcoal-950: #161616;
+  --charcoal-900: #202020;
+  --charcoal-800: #303030;
+  --charcoal-700: #484848;
+  --bronze: #7a5b43;
+  --bronze-hover: #624733;
+  --bronze-active: #4c3525;
+  --bronze-soft: #f7f1eb;
+  --bronze-border: #e3d3c5;
+  --bronze-on-dark: #dec0a5;
+  --bronze-on-dark-hover: #f0ddcc;
+  --bg: #fcfbf8;
+  --surface: #ffffff;
+  --surface-muted: color-mix(in srgb, var(--bronze-soft) 60%, var(--surface));
+  --text: var(--ink);
+  --text-muted: var(--muted);
+  --text-faint: var(--muted);
+  --heading: var(--ink);
+  --heading-emphasis: var(--color-both);
+  --border: var(--line);
+  --supply-color: var(--color-supply);
+  --supply-hover: #20513f;
+  --supply-bg: var(--media-supply);
+  --demand-color: var(--color-demand);
+  --demand-hover: #713429;
+  --demand-bg: var(--media-demand);
+  --saas-color: #526579;
+  --saas-hover: #3b4d60;
+  --media-bg: var(--supply-bg);
+  --saas-bg: var(--media-both);
+  --card-radius: 22px;
+  --card-image-padding: var(--space-6);
+  --card-hover-scale: 1.025;
+  --card-image-transition: 500ms cubic-bezier(.2, .7, .2, 1);
+  --accent: var(--bronze);
+  --accent-hover: var(--bronze-hover);
+  --accent-active: var(--bronze-active);
+  --accent-border: var(--bronze-border);
+  --accent-bg: var(--bronze-soft);
+  --disabled-bg: color-mix(in srgb, var(--border) 15%, var(--surface));
+  --disabled-text: color-mix(in srgb, var(--text-faint) 60%, var(--surface));
+  --disabled-border: color-mix(in srgb, var(--border) 55%, var(--surface));
+  --action-primary: var(--black);
+  --action-primary-hover: var(--charcoal-800);
+  --action-primary-active: #000000;
+  --on-action-primary: var(--surface);
+  --action-secondary-hover: #f0f0ee;
+  --action-secondary-active: #e5e5e2;
+  --inverse-surface: var(--black);
+  --inverse-media: #000000;
+  --inverse-text: #fafafa;
+  --inverse-muted: #cccccc;
+  --inverse-faint: #b3b3b3;
+  --inverse-border: var(--charcoal-700);
+  --inverse-accent: var(--bronze-on-dark);
+  --inverse-accent-hover: var(--bronze-on-dark-hover);
+  --inverse-accent-bg: var(--charcoal-800);
+  --weight-body: 400;
+  --weight-label: 500;
+  --weight-heading: 600;
+  --weight-control: 600;
+  --sans: var(--font-sans);
+  --font-family-quote: Georgia, "Times New Roman", serif;
+  --font-size-2xs: 10px;
+  --font-size-xs: 11px;
+  --font-size-sm: var(--text-small);
+  --font-size-caption: var(--text-small);
+  --font-size-control-sm: var(--text-body);
+  --font-size-card-body: 14.5px;
+  --font-size-body: var(--text-lead);
+  --font-size-body-lg: var(--text-lead);
+  --font-size-subheading: 17px;
+  --font-size-lead: 18px;
+  --font-size-intro: 20px;
+  --font-size-title-sm: 21px;
+  --font-size-title: var(--text-title);
+  --font-size-title-mobile: 27px;
+  --font-size-title-lg: 32px;
+  --font-size-hero: clamp(32px, 5.4vw, 56px);
+  --font-size-outcome: clamp(28px, 3.5vw, 44px);
+  --font-size-heading: clamp(28px, 3vw, 40px);
+  --font-size-display: clamp(36px, 4.5vw, 60px);
+  --font-size-heading-medium: clamp(26px, 2.8vw, 34px);
+  --font-size-metric: clamp(40px, 5vw, 60px);
+  --font-size-metric-compact: clamp(27px, 3vw, 38px);
+  --leading-display: 1.08;
+  --leading-metric: 1.1;
+  --leading-hero: 1.14;
+  --leading-heading: 1.2;
+  --leading-control: 1.25;
+  --leading-title: 1.3;
+  --leading-card-title: 1.35;
+  --leading-subheading: 1.4;
+  --leading-compact: 1.5;
+  --leading-summary: 1.55;
+  --leading-label: 1.6;
+  --leading-body: 1.7;
+  --leading-editorial: 1.8;
+  --tracking-brand: -0.01em;
+  --tracking-title: -0.02em;
+  --tracking-heading: -.035em;
+  --tracking-metric-compact: -.04em;
+  --tracking-metric: -.05em;
+  --tracking-caption: 0.02em;
+  --tracking-label: 0.08em;
+  --tracking-kicker: .09em;
+  --tracking-eyebrow: 0.12em;
+  --tracking-normal: normal;
+  --font-label: var(--weight-body) var(--font-size-control-sm)/var(--leading-label) var(--sans);
+  --font-caption: var(--weight-label) var(--font-size-caption)/var(--leading-compact) var(--sans);
+  --font-heading: var(--weight-heading) var(--font-size-heading)/var(--leading-heading) var(--sans);
+  --font-metric: var(--weight-label) var(--font-size-metric)/var(--leading-metric) var(--sans);
+  --font-badge: var(--weight-body) var(--font-size-caption)/var(--leading-label) var(--sans);
+  --font-control: var(--weight-control) var(--font-size-body-lg)/var(--leading-control) var(--sans);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --section-space: 64px;
+  --hero-space: var(--space-20);
+  --layout-gap: 44px;
+  --card-gap: 38px;
+  --content-gap: var(--space-4);
+  --outcome-gap: var(--space-2);
+  --action-gap: var(--space-4);
+  --action-space: var(--space-6);
+  --card-padding: 28px;
+  --featured-padding: var(--space-12);
+  --nav-padding: var(--space-6);
+  --container-width: 1360px;
+  --reading-width: 760px;
+  --control-height: 48px;
+  --control-height-sm: 44px;
+  --control-height-xs: 34px;
+  --focus-ring: 3px solid var(--accent);
+  --transition: 150ms ease;
+  --radius: 22px;
+  --radius-lg: 14px;
+  --gutter: clamp(24px, 6vw, 72px);
+  --text-label: 12px;
+  --text-small: 12px;
+  --text-body: 14px;
+  --text-lead: 16px;
+  --text-title: 22px;
+  --text-heading: 28px;
+  --text-display: 36px;
+  --text-hero: clamp(35px, 3.1vw, 53px);
+  --ink: #222320;
+  --muted: #64625b;
+  --line: #e3ded5;
+  --green: #365a47;
+  --media-supply: #f2f4ef;
+  --media-demand: #f7f3ee;
+  --media-both: #f4f2ed;
+  --surface-ai: #f3f1f5;
+  --surface-contact: #f0f5f6;
+  --window-demand: #eee2da;
+  --window-demand-border: #dfcfc4;
+  --window-demand-dot: #a77b65;
+  --font-sans: "General Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-supply: #2c6a57;
+  --color-demand: #914638;
+  --color-both: #8e5e3d;
+  --color-both-hover: #70482e;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --section-space: var(--space-12);
+    --hero-space: var(--space-16);
+    --featured-padding: var(--space-8);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --section-space: var(--space-8);
+    --hero-space: var(--space-12);
+    --layout-gap: var(--space-6);
+    --card-gap: var(--space-8);
+    --card-padding: var(--space-6);
+    --featured-padding: var(--space-6);
+    --nav-padding: var(--space-4);
+    --card-radius: 18px;
+    --card-image-padding: var(--space-4);
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --text-hero: 57px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1199px) {
+  :root {
+    --text-hero: 50px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --text-hero: clamp(37px, 9.5vw, 58px);
+  }
+}
