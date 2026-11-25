@@ -16,20 +16,18 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/css/tokens.css?v=css-both-1" />
-  <link rel="stylesheet" href="/css/landing.css?v=static-draft-cards" />
+  <link rel="stylesheet" href="/site.css?v=8" />
   <link rel="icon" href="/favicon.ico?v=charcoal-20261106" sizes="16x16 32x32 48x48 64x64" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=charcoal-20261106" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=charcoal-20261106" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=charcoal-20261106" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=charcoal-20261106" />
   <link rel="manifest" href="/site.webmanifest?v=charcoal-20261106" />
-  <link rel="stylesheet" href="/css/controls.css?v=viewer-close-focus" />
   <script src="/js/controls.js?v=resume-return" defer></script>
-<script src="/analytics.js" defer></script>
+<script src="/analytics.js?v=production-hosts" defer></script>
 </head>
 
-<body>
+<body class="landing">
   <main class="wrap">
     <section class="board" id="work" aria-label="Selected work">
       <div class="center-lane">
@@ -45,17 +43,16 @@
           </div>
           <h1><span class="intro-copy-line">I design products</span> <span class="intro-copy-line">where the hard part</span> <span class="intro-copy-line">is <span class="intro-emphasis">the system.</span></span></h1>
           <div class="intro-actions">
-            <a class="btn btn-secondary hero-resume" href="/resume/?from=workboard">View resume <span aria-hidden="true">↗</span></a>
+            <a class="text-action hero-resume" href="/resume/?from=workboard">View resume <span aria-hidden="true">→</span></a>
             <p class="intro-current-role">Currently Senior UX Designer at BabyQuip.</p>
           </div>
         </section>
         <section class="shared-work" aria-label="Work spanning both sides">
           <div class="small-cards">
-            <button class="card small ai" id="open-ai" aria-haspopup="dialog">
+            <button class="card small ai" id="open-ai" type="button" aria-haspopup="dialog" aria-controls="ai-dialog">
               <p class="meta">DESIGN + AI</p>
               <h3>AI makes options. I decide what stays.</h3>
-              <span class="text-link">See how I split the work
-                <span aria-hidden="true">→</span></span>
+              <span class="ai-open-label">See how I split the work <span aria-hidden="true">→</span></span>
             </button>
           </div>
           <section class="contact contact-workroom contact-grid-card" aria-labelledby="about-heading">
@@ -71,15 +68,13 @@
                   marketplace: providers, renters, partners, and the flows
                   between them.
                 </p>
+                <div class="about-earlier">
+                  <p class="about-label">Earlier · 2021–24</p>
+                  <p><strong>BookYourPet</strong> · End-to-end product design across supply and demand for a pet service booking marketplace.</p>
+                </div>
               </div>
             </div>
           </section>
-          <article class="card small byp">
-            <p class="meta project-meta">PET SERVICE BOOKING <span class="side-chip side-chip--both">Supply + demand</span></p>
-            <h3>Set up less. Start sooner.</h3>
-
-            <p>BookYourPet, 2021–24. Sole designer.</p>
-          </article>
           <section class="contact contact-workroom contact-grid-card" id="contact" aria-labelledby="contact-heading">
             <div class="contact-content">
               <h2 id="contact-heading">
@@ -88,7 +83,7 @@
 
               <div class="contact-links">
                 <button class="contact-primary" id="copy-email" type="button" data-email="vickyw.design@gmail.com">
-                  Copy email</button><a class="text-action" href="https://www.linkedin.com/in/vicky-wyq/">LinkedIn <span aria-hidden="true">↗</span></a><a class="text-action" href="https://github.com/vicky-wyq">GitHub <span aria-hidden="true">↗</span></a><a class="text-action" href="/resume/?from=workboard">Resume <span aria-hidden="true">↗</span></a>
+                  Copy email</button><a class="text-action" href="https://www.linkedin.com/in/vicky-wyq/">LinkedIn <span aria-hidden="true">↗</span></a><a class="text-action" href="https://github.com/vicky-wyq">GitHub <span aria-hidden="true">↗</span></a><a class="text-action" href="/resume/?from=workboard">Resume <span aria-hidden="true">→</span></a>
               </div>
               <span id="copy-email-status" role="status" aria-live="polite"></span>
             </div>
@@ -104,6 +99,7 @@
             <div class="result">
               <strong>4 <span>→</span> 1</strong><span>steps to reach a product type</span>
             </div>
+            <span class="case-link-label">Read case study <span aria-hidden="true">→</span></span>
           </div>
           <div class="media">
             <picture class="inventory-window">
@@ -151,13 +147,14 @@
 
             <h3>Arrive from Vrbo. Keep your place.</h3>
             <div class="result">
-              <strong>+60%</strong><span>entry-to-shopping progression</span>
+              <strong>16.8% <span>→</span> 34.2%</strong><span>Vrbo mobile travelers reaching shopping</span>
             </div>
+            <span class="case-link-label">Read case study <span aria-hidden="true">→</span></span>
           </div>
           <div class="media">
             <picture class="mobile-screen mobile-screen--demand">
               <source media="(prefers-reduced-motion: reduce)" srcset="/images/landing/vrbo-screen-phone-poster.png?v=12686a0c79" />
-              <img src="/images/landing/vrbo-screen-phone.gif?v=ce3eb0adac" alt="Animated Vrbo partner shopping prototype showing the mobile booking experience" width="440" height="958" />
+              <img src="/images/landing/vrbo-screen-phone.gif" alt="Animated Vrbo partner shopping prototype showing the mobile booking experience" width="440" height="958" />
             </picture>
           </div>
         </a>

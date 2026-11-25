@@ -1,0 +1,513 @@
+@font-face {
+  font-family: Montserrat;
+  src: url("assets/montserrat-500.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Montserrat;
+  src: url("assets/montserrat-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Montserrat;
+  src: url("assets/montserrat-600.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+/* Shared BabyQuip colors. */
+:root {
+  --canvas: #eef1f4;
+  --surface: #fff;
+  --text: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --brand: #029db1;
+  --brand-subtle: #f4fcfc;
+  --success: #218838;
+  --coral: #f2827f;
+  --coral-subtle: #fdf6f6;
+  --placeholder: #d1d1d1;
+}
+/* Email typography. Sizes and line heights use rem.
+   1rem follows the browser default, normally 16px. */
+html {
+  font-family: Montserrat, sans-serif;
+  font-size: 100%;
+  font-weight: 400;
+}
+body {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.preview :is(h1, h2, h3),
+.type-title,
+.type-subtitle {
+  font-weight: 600;
+}
+
+.preview :is(h1, h2),
+.type-title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.total {
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+}
+
+/* Medium text in the email and its matching font sample. */
+.field > p:last-child,
+.date > span:first-child,
+.line-item > .row > p:first-child,
+.provider > div > p:first-child,
+.type-medium {
+  font-weight: 500;
+}
+
+.small,
+.badge,
+.quantity {
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+}
+
+/* Footer typography. */
+footer {
+  font-size: 0.6875rem;
+  line-height: 0.875rem;
+}
+.address p:not(:first-child) {
+  font-size: 0.5rem;
+  line-height: normal;
+}
+
+/* Preview guide labels and specs. Samples share the email rules. */
+.test-toolbar h2 {
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+.font-foundation dt {
+  font-weight: 600;
+}
+.guide-spec,
+.guide-key {
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  color: var(--muted);
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  display: grid;
+  grid-template-columns: 288px 694px;
+  justify-content: center;
+  align-items: start;
+  padding: 0 24px;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+.test-toolbar {
+  position: sticky;
+  top: 32px;
+  margin-top: 32px;
+  padding: 24px;
+  background: var(--surface);
+  border-radius: 12px;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+}
+
+.preview {
+  width: 694px;
+  max-width: 100%;
+  margin: auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.email-shell {
+  padding: 32px;
+  background: var(--surface);
+  border-radius: 12px;
+}
+.brand {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 2px 28px;
+}
+.brand img {
+  transform: scaleY(-1);
+  display: block;
+}
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.card {
+  padding: 24px 32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface);
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+h3 {
+  padding: 6px 0;
+}
+.hero {
+  gap: 20px;
+}
+.intro {
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--brand-subtle);
+  align-self: flex-start;
+}
+.button {
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.primary {
+  color: var(--surface);
+  background: var(--brand);
+}
+.secondary {
+  border: 1px solid var(--brand);
+  background: var(--surface);
+}
+.muted,
+.small,
+.badge {
+  color: var(--muted);
+}
+.schedule {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.schedule > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.date {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.divider {
+  height: 8px;
+  flex-shrink: 0;
+  background: url("assets/divider.svg") center / 100% 8px no-repeat;
+}
+.schedule-divider {
+  background-image: url("assets/schedule-divider.svg");
+}
+.help-divider {
+  background-image: url("assets/help-divider.svg");
+}
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.placeholder {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: var(--placeholder);
+  border: 1px solid var(--canvas);
+  border-radius: 12px;
+  position: relative;
+}
+.quantity {
+  position: absolute;
+  right: -6px;
+  top: -6px;
+  border-radius: 100%;
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  background: var(--canvas);
+}
+.item-content {
+  flex: 1;
+  min-width: 0;
+}
+.line-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: start;
+}
+.line-item > .row {
+  display: contents;
+}
+.line-item > .row > p:first-child,
+.line-item > p {
+  grid-column: 1;
+  overflow-wrap: anywhere;
+}
+.line-item > .row > p:last-child {
+  grid-column: 2;
+  grid-row: 1;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.row > p:last-child {
+  white-space: nowrap;
+}
+.badge-wrap {
+  padding: 8px 0;
+}
+.badge {
+  display: inline-block;
+  width: 151px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--canvas);
+  text-align: center;
+}
+.fees {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.success {
+  color: var(--success);
+}
+.provider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.provider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.provider > img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+.phone {
+  margin-top: 8px;
+  text-decoration: underline;
+}
+.message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.message img {
+  display: block;
+}
+.customer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.customer p {
+  overflow-wrap: anywhere;
+}
+.account {
+  background: var(--brand-subtle);
+}
+.account-action {
+  padding-top: 12px;
+}
+.help {
+  background: var(--coral-subtle);
+  gap: 16px;
+}
+.help .card-header {
+  padding: 6px 0;
+  min-height: 36px;
+}
+.help-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.learn {
+  color: var(--coral);
+  text-decoration: underline;
+}
+footer {
+  text-align: center;
+  padding: 8px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+}
+footer > p {
+  color: var(--text);
+}
+.address {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+@media (max-width: 1030px) {
+  body {
+    grid-template-columns: minmax(0, 694px);
+    gap: 16px;
+    padding: 0 16px;
+  }
+  .test-toolbar {
+    position: static;
+    margin-top: 16px;
+    padding: 16px;
+    max-height: none;
+  }
+  .preview {
+    padding: 0 0 16px;
+    gap: 24px;
+  }
+  .email-shell {
+    padding: 16px;
+  }
+  .card {
+    padding: 20px;
+  }
+  .brand {
+    padding-left: 12px;
+  }
+  .provider-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .customer {
+    grid-template-columns: 1fr;
+  }
+  footer {
+    padding: 8px 12px;
+  }
+}
+@media (max-width: 480px) {
+  body {
+    padding-inline: 12px;
+  }
+  .email-shell {
+    padding: 12px;
+  }
+  .card {
+    padding: 16px;
+    overflow-wrap: anywhere;
+  }
+  .date {
+    flex-wrap: wrap;
+  }
+  .badge,
+  .message {
+    max-width: 100%;
+  }
+  .message {
+    white-space: normal;
+  }
+}
+@media print {
+  body {
+    display: block;
+    padding: 0;
+  }
+  .test-toolbar {
+    display: none;
+  }
+  .preview {
+    padding: 0;
+  }
+  .card {
+    break-inside: avoid;
+  }
+}
+
+.guide-key {
+  margin-top: 16px;
+}
+.font-foundation {
+  margin: 4px 0 0;
+}
+.font-foundation > div {
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+}
+.font-foundation dd {
+  margin: 0;
+}
+.font-foundation .guide-example {
+  margin-top: 8px;
+  padding: 6px 10px;
+  background: #fafafa;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.secondary,
+.edit,
+.eyebrow span,
+footer > p span {
+  color: var(--brand);
+}

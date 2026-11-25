@@ -29,7 +29,7 @@ FILTERS=(
   --exclude "*"
   --include "index.html"
   --include "analytics.js"
-  --include "css/*"                    # shared stylesheets
+  --include "site.css"                 # the one stylesheet
   --include "js/*"                     # shared scripts
   --include "images/landing/*"         # landing card images (/ and /workboard/)
   --include "resume/*"
@@ -43,7 +43,6 @@ FILTERS=(
   --include "project_images/*"      # landing card images
   --include "thumbnails/*"
   --include "workboard/index.html"    # new hub (noindex)
-  --include "workboard/case-study-legacy.css"  # frozen; remove when all cases are migrated
 )
 for case_name in "${PUBLISHED_CASES[@]}"; do
   FILTERS+=(--include "workboard/$case_name/*")

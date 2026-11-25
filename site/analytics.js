@@ -1,5 +1,6 @@
-// Shared PostHog initialization for every built page.
-! function(t, e) {
+// Load PostHog only on the live site.
+if (['vickywang.me', 'www.vickywang.me'].includes(window.location.hostname)) {
+    ! function(t, e) {
       var o, n, p, r;
       e.__SV || (window.posthog = e, e._i = [], e.init = function(i, s, a) {
         function g(t, e) {
@@ -20,4 +21,5 @@
     }(document, window.posthog || []);
     posthog.init('phc_YFfkBPuCDNKqDW2MiN26UiK6ooMATaOfqxm59vE2QP5', {
       api_host: 'https://app.posthog.com'
-    })
+    });
+}

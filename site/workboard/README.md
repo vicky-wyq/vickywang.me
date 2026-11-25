@@ -4,32 +4,26 @@ For `/` versus `/workboard/`, read the repository [Landing page contract](../../
 
 ## Files
 
-Shared styles and scripts live in `site/css/` and `site/js/`; see the
-table in the repository README.
-
-- `css/tokens.css`: shared foundations and semantic roles. First stylesheet on migrated pages.
-- `css/landing.css`: landing columns, project cards, prototype frames, contact card and responsive behavior.
-- `css/case-study.css`: editorial components and the new case-study treatment. Inventory is the first migrated page.
-- `js/case-study.js`: image gallery, keyboard controls and section navigation.
-- `workboard/case-study-legacy.css`: frozen Workroom baseline for the other five copied studies. Remove when all studies are migrated; do not extend it.
+All styles are in `site/site.css`: tokens first, then controls, landing and case study.
+See the repository README. `js/case-study.js` handles the image gallery, keyboard controls
+and section navigation.
 
 ## Changing the design
 
-Edit shared roles in `tokens.css` first: `--ink`, `--muted`, `--bg`, `--media-supply`, `--media-demand`, `--media-both`, `--surface-ai`, `--surface-contact`, and `--color-supply/demand/both`.
+Edit the COLOR block in TOKENS at the top of `site.css` first. See **Color rules** in the
+repository README.
 
-The compact type scale uses `--text-*`. Editorial `--font-size-*` names are compatibility aliases or dedicated long-form sizes; case prose intentionally uses a larger size than landing descriptions.
+Do not append competing overrides to the end of the file. Edit the relevant component and
+its responsive rules. Landing card positions live only in the PAGE LAYOUT block of LANDING PAGES; do not
+add grid-row, grid-column or order to individual cards elsewhere.
 
-Use `--gap-projects`, `--gap-layout` and `--inset-card` for landing spacing. Case layouts use the shared `--space-*` scale and `--reading-width`. Keep image aspect ratios, crop dimensions and breakpoint conditions in the component stylesheet: they are geometry, not theme tokens.
+## New case studies
 
-Do not append competing overrides to the end of a file. Edit the relevant component and its responsive rules. Keep the three landing lanes independent at desktop widths; mobile flattens the wrappers with `display: contents` to preserve priority order.
-
-## First case: Inventory
-
-Review `/workboard/bq_b2b_inventory_management/` before migrating the remaining studies. Its original case-study text and media remain intact, with shared typography, supply colors, rounded media surfaces and audience chip.
-
-For each later migration, replace the legacy stylesheet link with `/css/tokens.css` followed by `/css/case-study.css`. Check its `data-side` theme, media galleries, diagrams, tables, page anchors, mobile layout and back links. Do not include `landing.css` on case pages.
-
-These pages are served and published as-is; there is no build step.
+Start from an existing case study (Checkout or VRBO). Load only `/site.css`, give
+`<body>` the classes `case-study` and a `data-side` (`supply`, `demand` or `both`), and use
+the shared components. Vertical spacing comes from the spacing system in the case-study
+section; do not add margin classes. These pages are served and published as-is; there is
+no build step.
 
 ## Shared landing images
 

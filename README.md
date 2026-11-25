@@ -58,22 +58,36 @@ All final card images live in **`site/images/landing/`** and are served from
 
 ### Styling and editing workflow
 
-- All shared styles live in `site/css/` (served at `/css/`), scripts in
-  `site/js/` (served at `/js/`). There is one copy of each file:
+- All styles live in one file, `site/site.css` (served at `/site.css`), loaded
+  by every page except the worklog (which has its own CSS). Its sections, in order:
 
-  | File | Used by |
-  | --- | --- |
-  | `css/tokens.css` | `/`, `/workboard/`, migrated case studies |
-  | `css/controls.css`, `js/controls.js` | every page, including resume (controls, close buttons, keyboard vs pointer focus) |
-  | `css/landing.css`, `js/landing.js` | `/` and `/workboard/`. Public-only rules are scoped to `body.public-landing` inside it (static cards, no hover) |
-  | `css/case-study.css`, `js/case-study.js` | case studies and resume (shared components, then one labeled block per case) |
+  - **TOKENS**: every color, type size, spacing and radius. Edit here first.
+  - **BUTTONS & FOCUS**: buttons, close (x) buttons, keyboard focus (every page).
+  - **LANDING PAGES**: `/` and `/workboard/`. Only applies inside `<body class="landing">`;
+    public-only rules use `body.public-landing` (static cards, no hover). Card positions
+    live only in its **PAGE LAYOUT** block: three independent columns on desktop, intro
+    on top plus two columns on tablet, one ordered column on phone.
+  - **CASE STUDIES & RESUME**: only applies inside `<body class="case-study">`; side colors
+    come from `data-side` on `<body>`.
 
-- Resume uses the case-study system (`css/tokens.css` + `css/case-study.css`), with no
-  page-specific stylesheet. The PDF script reads its colors from `css/tokens.css`.
-- `site/workboard/case-study-legacy.css` is frozen for unmigrated studies.
-- Do not recreate `site/landing/` or per-folder copies of these files.
+  Each part is wrapped in `@scope`, with one `@media` block per width at its end. Scripts are in `site/js/`:
+  `controls.js` (every page), `landing.js` (landings), `case-study.js` (case studies).
+- **Color rules** (the COLOR block at the top of `site.css` is the only place colors live):
+  - Neutrals are shared by the whole site: `--ink`, `--ink-muted`, `--line`, `--bg`,
+    `--surface`, `--shadow`, `--shadow-strong`, `--backdrop`. Use `--ink-muted` for every
+    secondary gray; do not add new grays.
+  - Three sides, each with `color`, `-hover`, `-bg`, `-bg-deep`: `--supply` (green),
+    `--demand` (red-brown), `--both` (brown, BookYourPet).
+  - Landing: demand-column cards use `--demand-*`, supply-column cards use `--supply-*`.
+    Cards that belong to no side use `--card-ai`, `--card-about`, `--card-contact`.
+  - Case studies and resume: `<body data-side="supply|demand|both">` sets `--accent`,
+    `--accent-hover`, `--accent-bg`; components only use `--accent*`. The resume is `both`.
+  - Never write hex values in rules. A new color must fit one of these groups.
+- Resume uses the case-study section with no page-specific CSS. The PDF script reads
+  its colors from the tokens in `site.css`.
+- Do not recreate `site/landing/` or per-folder copies of `site.css`.
 - Each component is defined once. Responsive changes go in the existing breakpoint
-  block at the end of the file; do not add new duplicate rules or new `@media` blocks
+  block at the end of that section; do not add new duplicate rules or new `@media` blocks
   for a breakpoint that already exists.
 - Bump the `?v=` query on every page that loads a file when you change it.
 - Preview with `npm start`; it serves `site/` directly.
