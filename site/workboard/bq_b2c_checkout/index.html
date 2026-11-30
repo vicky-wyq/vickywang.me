@@ -8,7 +8,7 @@
   <meta name="color-scheme" content="light">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
 
-  <title>Vicky Wang · Product Designer · Keeping Only What Belongs in Checkout</title>
+  <title>Vicky Wang · Product Designer · Fewer questions before payment. More renters finish checkout.</title>
   <meta name="description" content="Case study: I redesigned BabyQuip’s web checkout around completing the order. More renters finished once they started, but fewer made it into checkout.">
   <meta name="robots" content="noindex,nofollow">
 
@@ -16,14 +16,14 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/site.css?v=21">
+  <link rel="stylesheet" href="/site.css?v=33">
   <link rel="icon" href="/favicon.ico?v=charcoal-20261106" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=charcoal-20261106">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=charcoal-20261106">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=charcoal-20261106">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=charcoal-20261106">
   <link rel="manifest" href="/site.webmanifest?v=charcoal-20261106">
-  <script src="/js/controls.js?v=resume-return" defer></script>
+  <script src="/js/controls.js?v=copy-feedback" defer></script>
   <script src="/analytics.js?v=production-hosts" defer></script>
 </head>
 
@@ -47,8 +47,8 @@
     <section class="page-intro container section grid vrbo-intro">
       <div class="vrbo-intro-copy">
         <div class="cluster"><span class="text-label text-faint">2026 · BabyQuip · Checkout</span></div>
-        <h1 class="heading heading--display">Keeping only what belongs in checkout</h1>
-        <p class="text-lead">Renters who reached checkout were ready to book, but the form asked for more than the order needed. I kept what completes the order and moved the rest before or after it. Completion rose, and the biggest drop was still before checkout, where my early review had found it.</p>
+        <h1 class="heading heading--display">Fewer questions before payment. More renters finish checkout.</h1>
+        <p class="text-body">Renters who reached checkout were ready to book, but the form asked for more than the order needed. I kept what completes the order and moved the rest before or after it. Completion rose, and the biggest drop was still before checkout, where my early review had found it.</p>
         <div class="metric-group">
           <div class="grid--metrics">
             <div>
@@ -79,10 +79,10 @@
             </div>
           </div>
           <ol class="project-timeline text-small" aria-label="Project timeline" role="list">
-            <li><strong>First checkout review</strong><time datetime="2024-10">Oct 2024</time></li>
-            <li><strong>My Hotjar and GA4 review</strong><span>Before prioritization</span></li>
+            <li><strong>Tested checkout</strong><time datetime="2024-10">Oct 2024</time></li>
+            <li><strong>Hotjar + GA4 review</strong><span>By <time datetime="2026-05">May 2026</time></span></li>
             <li><strong>Launched</strong><time datetime="2026-07">Jul 2026</time></li>
-            <li><strong>Measured</strong><span>Jun–Nov 2026</span></li>
+            <li><strong>Measured</strong><span>Through <time datetime="2026-11">Nov 2026</time></span></li>
           </ol>
         </div>
       </div>
@@ -95,55 +95,96 @@
 
     <section class="section container" id="start">
       <div class="section-label">START</div>
-      <h2 class="heading">I noticed the extra steps before checkout became a project</h2>
-      <p class="text-lead">When I joined BabyQuip, I tested checkout and found it asked for more than the order needed. It required the type of place renters were staying, which providers rarely used. It asked for every child’s gender and age down to the month, which only mattered for toy rentals. A required “How did you hear about us?” question sat right before payment.</p>
-      <p class="text-body">I flagged these to my manager. The marketing VP agreed the survey should come out of checkout.</p>
-      <p class="text-body">Later, I reviewed the mobile experience on my own in GA4 and Hotjar. I watched more than 30 recordings of incomplete checkouts until the patterns repeated, then shared the findings with my manager. The review revealed problems inside checkout and showed that the biggest drop came earlier, between viewing the cart and starting checkout.</p>
-      <p class="text-body">When a new PM made checkout a priority, those findings became the starting point. This project covers checkout itself. The team took on the earlier drop separately.</p>
+      <div class="grid grid--media-split">
+        <div>
+          <h2 class="heading">I noticed the extra steps before checkout became a project</h2>
+          <p class="text-body">When I joined BabyQuip, I tested checkout and found it asked for more than the order needed. It required the type of place renters were staying, which providers rarely used. It asked for every child’s gender and age down to the month, which only mattered for toy rentals. A required “How did you hear about us?” question sat right before payment.</p>
+          <p class="text-body">I flagged these to my manager. The marketing VP agreed the survey should come out of checkout.</p>
+
+        </div>
+        <figure>
+          <div class="media-panel cs-ar-portrait">
+            <button class="media-trigger modal-target" type="button" aria-label="Enlarge: Child details and marketing question in the old checkout" aria-haspopup="dialog">
+              <img src="legacy_etra_questions.png" alt="The old checkout asked for child details and a required marketing question before payment" width="1630" height="1222" loading="lazy">
+            </button>
+          </div>
+
+        </figure>
+      </div>
     </section>
 
     <section class="section container" id="problem">
       <div class="section-label">PROBLEM</div>
-      <h2 class="heading">Mobile checkout asked too much before payment.</h2>
-      <p class="text-lead">I focused my review on mobile web, where the gap was largest. Before launch, 76.7% of mobile web renters who reached checkout booked, compared with 90.1% on desktop.</p>
+      <h2 class="heading">Renters ready to book were dropping out of checkout, most of them on mobile.</h2>
+      <p class="text-body">Checkout asked for more than the order needed, and made it easy to leave.</p>
 
-      <div class="grid grid--two">
-        <div class="rule-top">
-          <h3 class="heading heading--small">Mobile friction</h3>
-          <p class="text-body">Stacked sections, a sidebar, and the full site footer made the page long. In recordings, renters scrolled back and forth, lost their place, or tapped a footer link and left.</p>
+      <section class="section-divider" aria-labelledby="checkout-problem-ga4">
+        <h3 class="heading heading--medium" id="checkout-problem-ga4">1 · Where renters dropped off (GA4)</h3>
+        <div class="grid grid--media-split">
+          <div>
+            <p class="text-note">GA4 funnel by platform · Q1 2026 (Jan 1–Mar 31)</p>
+            <ol class="text-list">
+              <li><strong>Most renters shopped on mobile web.</strong><br>About 2.2× as many renters added to cart on mobile web as on desktop.</li>
+              <li><strong>Mobile web lost more renters inside checkout.</strong><br>69.5% of mobile web renters who started checkout booked, compared with 91.8% on desktop.</li>
+              <li><strong>The biggest drop came even earlier, before checkout.</strong><br>Only about one in three mobile web renters who added to cart went on to start checkout. This project focused on checkout itself.</li>
+            </ol>
+          </div>
+          <figure>
+            <div class="media-panel cs-ar-standard">
+              <button class="media-trigger modal-target" type="button" aria-label="Enlarge: GA4 funnel by platform for Q1 2026" aria-haspopup="dialog">
+                <img src="ga4_across_platform_q1_narrow.png" alt="GA4 funnel comparing checkout activity across platforms from January 1 to March 31, 2026" width="1654" height="1306" loading="lazy">
+              </button>
+            </div>
+          </figure>
         </div>
-        <div class="rule-top">
-          <h3 class="heading heading--small">Error interruptions</h3>
-          <p class="text-body">Account creation came at the end, with two password fields, strict rules, and no clear indication of which email it used. Some renters retyped passwords until they gave up. Existing account emails failed with an unclear error, and the cancellation protection modal was tall enough that its close button scrolled out of view.</p>
-        </div>
-        <div class="rule-top">
-          <h3 class="heading heading--small">Distractions before payment</h3>
-          <p class="text-body">Child details and the required marketing question sat right before payment.</p>
-        </div>
-        <div class="rule-top">
-          <h3 class="heading heading--small">No clear completion focus</h3>
-          <p class="text-body">The header kept the menu, account, and cart. Three policy links opened other pages. “Edit” beside the order summary looked like an inline edit but sent renters back to the cart. Declining cancellation protection turned red, like an error.</p>
-        </div>
-      </div>
+      </section>
 
-      <div class="grid grid--four">
-        <figure>
-          <div class="media-panel cs-ar-standard"><img src="checkout-hotjar-placeholder.svg" alt="Hotjar still placeholder" width="640" height="480" loading="lazy"></div>
-          <figcaption class="media-caption">Password mismatch</figcaption>
-        </figure>
-        <figure>
-          <div class="media-panel cs-ar-standard"><img src="checkout-hotjar-placeholder.svg" alt="Hotjar still placeholder" width="640" height="480" loading="lazy"></div>
-          <figcaption class="media-caption">Log-in prompt</figcaption>
-        </figure>
-        <figure>
-          <div class="media-panel cs-ar-standard"><img src="checkout-hotjar-placeholder.svg" alt="Hotjar still placeholder" width="640" height="480" loading="lazy"></div>
-          <figcaption class="media-caption">Error at the top of the page</figcaption>
-        </figure>
-        <figure>
-          <div class="media-panel cs-ar-standard"><img src="checkout-hotjar-placeholder.svg" alt="Hotjar still placeholder" width="640" height="480" loading="lazy"></div>
-          <figcaption class="media-caption">Tall modal with a close button out of view</figcaption>
-        </figure>
-      </div>
+      <section class="section-divider" aria-labelledby="checkout-problem-hotjar">
+        <h3 class="heading heading--medium" id="checkout-problem-hotjar">2 · Why renters dropped off (Hotjar)</h3>
+        <div class="grid grid--three">
+          <div>
+            <h4 class="heading heading--small">Long pages, easy exits.</h4>
+            <figure>
+              <div class="media-panel cs-ar-wide">
+                <button class="media-trigger modal-target" type="button" aria-label="Enlarge: Mobile checkout scroll heatmap" aria-haspopup="dialog" data-modal-gallery="checkout-hotjar">
+                  <img src="hotjar_01.png" alt="Hotjar scroll heatmap of the old mobile checkout" width="2473" height="1546" loading="lazy">
+                </button>
+              </div>
+              <figcaption class="media-caption">Scroll heatmap of the old mobile checkout</figcaption>
+            </figure>
+            <p class="text-body">On mobile, the form, the reservation details, the order summary and the full site footer stacked into one long page. Attention faded before renters reached the order total. In recordings, they scrolled back and forth, lost their place, or tapped a footer link and left.</p>
+          </div>
+          <div>
+            <h4 class="heading heading--small">Errors at the last step.</h4>
+            <figure>
+              <div class="media-panel cs-ar-wide">
+                <button class="media-trigger modal-target" type="button" aria-label="Enlarge: Errors in the old checkout" aria-haspopup="dialog" data-modal-gallery="checkout-hotjar">
+                  <img src="hotjar_02.png" alt="Error states in the old checkout" width="2473" height="1546" loading="lazy">
+                </button>
+              </div>
+              <figcaption class="media-caption">Error states in the old checkout</figcaption>
+            </figure>
+            <ul class="text-list">
+              <li>Account creation came at the very end, with two password fields and strict rules, and it wasn’t clear which email it used. Renters retyped until they gave up.</li>
+              <li>A “Please login first” banner appeared, sometimes for renters who were already signed in. The cancellation protection modal was so tall its close button scrolled out of view.</li>
+              <li>Payment errors showed at the top of the page, far from the field that caused them.</li>
+              <li>Declining cancellation protection turned red with a warning, like an error.</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="heading heading--small">No clear way to finish.</h4>
+            <figure>
+              <div class="media-panel cs-ar-wide">
+                <button class="media-trigger modal-target" type="button" aria-label="Enlarge: Competing choices in the old checkout" aria-haspopup="dialog" data-modal-gallery="checkout-hotjar">
+                  <img src="hotjar_03.png" alt="Competing choices in the old checkout" width="2473" height="1546" loading="lazy">
+                </button>
+              </div>
+              <figcaption class="media-caption">Competing choices in the old checkout</figcaption>
+            </figure>
+            <p class="text-body">Checkout kept offering other paths. Breadcrumbs led back to the provider’s shop, and delivery could still be switched to self-pickup. The last step asked about an account and who was responsible for the rental, and trust and safety content linked out of checkout. The header kept the menu, account and cart, and “Edit” beside the order summary sent renters back to the cart.</p>
+          </div>
+        </div>
+      </section>
     </section>
 
     <section class="section container" id="rule">
@@ -164,37 +205,35 @@
             <p class="text-body">I designed the flow for web and app, including a way for renters with code-only accounts to set a password later without an old one.</p>
           </div>
           <figure class="media-panel cs-ar-portrait">
-            <img src="checkout-otp-placeholder.svg" alt="Placeholder for the one-time code sign-in screenshot" width="400" height="500" loading="lazy">
+            <button class="media-trigger modal-target" type="button" aria-label="Enlarge: One-time code sign-in" aria-haspopup="dialog">
+              <img src="mockup_otp.svg" alt="BabyQuip sign-in screen asking the renter to enter a one-time email code" width="890" height="1113" loading="lazy">
+            </button>
           </figure>
         </div>
 
         <div>
-          <h3 class="heading heading--small">During checkout · One page, one main button</h3>
-          <ul class="text-list">
-            <li><strong>Sections fold as you finish.</strong> Each completed section collapses into a short summary you can edit in place. The page gets shorter as you go.</li>
-            <li><strong>The button turns on when the order is ready.</strong> Once renters choose whether to add cancellation protection, Complete Reservation becomes active. On mobile it then sticks to the bottom with the total, which expands to show the breakdown. We kept it out of the way until then because early taps would only trigger errors.</li>
-            <li><strong>Fields that work for the provider.</strong> Property type became three simple options. One vague notes box became two fields: Delivery details, shown to the provider under the address, and Gear preferences, shown as customer notes. Gear preferences replaced the child-detail fields.</li>
-            <li><strong>Fewer exits.</strong> The header is just the logo, and the Edit link back to the cart is gone. The order summary shows totals and fees, with items available on demand. Renters can quickly review reservation details and edit them in place. The footer is one legal line. Policy links open small modals that are easy to close.</li>
-            <li><strong>Clearer choices.</strong> I shortened the cancellation protection copy and made declining it look like a normal choice. Renters choose who is responsible for the rental and can read the terms in place or email them to that person.</li>
-          </ul>
-          <figure>
-            <div class="media-panel cs-ar-wide"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Checkout prototype" aria-haspopup="dialog" data-modal-gallery="checkout-review"><img src="screen_solution_01.gif" alt="Checkout prototype: finished sections collapse into a reviewable summary" width="3600" height="2338" loading="lazy"></button></div>
-            <figcaption class="media-caption">Finished sections collapse into a summary you can edit in place.</figcaption>
-          </figure>
-          <figure>
-            <div class="media-panel"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Mobile checkout prototype" aria-haspopup="dialog" data-modal-gallery="checkout-review"><img src="screen_solution_04_2.png" alt="Mobile checkout with the order button kept in view and a reduced footer" width="2116" height="456" loading="lazy"></button></div>
-            <figcaption class="media-caption">On mobile, the active order button and total stay in view.</figcaption>
-          </figure>
           <div class="grid grid--two">
+            <div>
+              <h3 class="heading heading--small">During checkout · One page, one main button</h3>
+              <ul class="text-list">
+                <li><strong>Sections fold as you finish.</strong> Each completed section collapses into a short summary you can edit in place. The page gets shorter as you go.</li>
+                <li><strong>The button turns on when the order is ready.</strong> Once renters choose whether to add cancellation protection, Complete Reservation becomes active. On mobile it then sticks to the bottom with the total, which expands to show the breakdown. We kept it out of the way until then because early taps would only trigger errors.</li>
+                <li><strong>Fields that work for the provider.</strong> Property type became three simple options. One vague notes box became two fields: Delivery details, shown to the provider under the address, and Gear preferences, shown as customer notes. Gear preferences replaced the child-detail fields.</li>
+                <li><strong>Fewer exits.</strong> The header is just the logo, and the Edit link back to the cart is gone. The order summary shows totals and fees, with items available on demand. Renters can quickly review reservation details and edit them in place. The footer is one legal line. Policy links open small modals that are easy to close.</li>
+                <li><strong>Clearer choices.</strong> I shortened the cancellation protection copy and made declining it look like a normal choice. Renters choose who is responsible for the rental and can read the terms in place or email them to that person.</li>
+                <li>On mobile, the active order button and total stay in view.</li>
+              </ul>
+            </div>
             <figure>
-              <div class="media-panel cs-ar-standard"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Before, legacy order summary" aria-haspopup="dialog" data-modal-gallery="checkout-summary"><img src="screenshot_legacy_process02.png" alt="Before: the order summary's Edit link sends renters back to the cart" width="1512" height="1134" loading="lazy"></button></div>
-              <figcaption class="media-caption">Before: exits back to the cart and site</figcaption>
-            </figure>
-            <figure>
-              <div class="media-panel cs-ar-standard"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: After, focused checkout" aria-haspopup="dialog" data-modal-gallery="checkout-summary"><img src="mockup_desktop2.png" alt="After: logo-only header and a quieter order summary keep attention on completing the order" width="3264" height="2431" loading="lazy"></button></div>
-              <figcaption class="media-caption">After: logo-only header, no cart edit</figcaption>
+              <div class="media-panel cs-ar-portrait">
+                <button class="media-trigger modal-target" type="button" aria-label="Enlarge: Redesigned checkout form" aria-haspopup="dialog" data-modal-gallery="checkout-review">
+                  <img src="mockup_checkout_form.svg" alt="Mockup of the redesigned one-page checkout form" width="1942" height="2427" loading="lazy">
+                </button>
+              </div>
             </figure>
           </div>
+
+
         </div>
 
         <div>
@@ -202,11 +241,11 @@
           <p class="text-body">I proposed moving the survey out of checkout early on. The marketing VP owns the questions, and the team owns the flow. The survey now appears right after booking under “Your reservation has been confirmed.” Renters can answer, tap Finish to skip, or go straight to their reservation. Every path ends on the confirmation.</p>
           <div class="grid grid--two">
             <figure>
-              <div class="media-panel cs-ar-wide"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Marketing question after purchase" aria-haspopup="dialog" data-modal-gallery="checkout-confirmation"><img src="screenshot_solution03.png" alt="The marketing question appears after the reservation is confirmed" width="1632" height="1032" loading="lazy"></button></div>
+              <div class="media-panel cs-ar-wide"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Marketing question after purchase" aria-haspopup="dialog" data-modal-gallery="checkout-confirmation"><img src="post_checkout_01.svg" alt="The marketing question appears after the reservation is confirmed" width="2191" height="1369" loading="lazy"></button></div>
               <figcaption class="media-caption">The question comes after the reservation</figcaption>
             </figure>
             <figure>
-              <div class="media-panel cs-ar-wide"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Confirmation page" aria-haspopup="dialog" data-modal-gallery="checkout-confirmation"><img src="screenshot_solution03_1.png" alt="Every path lands on the reservation confirmation page" width="1632" height="1032" loading="lazy"></button></div>
+              <div class="media-panel cs-ar-wide"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: Confirmation page" aria-haspopup="dialog" data-modal-gallery="checkout-confirmation"><img src="post_checkout_02.svg" alt="Every path lands on the reservation confirmation page" width="2191" height="1369" loading="lazy"></button></div>
               <figcaption class="media-caption">Every path lands on confirmation</figcaption>
             </figure>
           </div>
@@ -233,42 +272,40 @@
         </div>
         <figcaption class="media-caption">
           30 days
-          <button type="button" class="evidence-link modal-target" aria-label="View GA4 screenshot from before launch" aria-haspopup="dialog" data-modal-gallery="checkout-ga4-launch">before<img src="ga4_before_launch_0606_0706_2026.png" alt="GA4 checkout funnel, Jun 6–Jul 6, 2026" hidden></button>
+          <button type="button" class="evidence-link modal-target" aria-label="View GA4 screenshot from before launch" aria-haspopup="dialog" data-modal-gallery="checkout-ga4-launch">before<img src="ga4_before_launch_mobile_web.png" alt="GA4 mobile web checkout funnel before the July 2026 launch" hidden></button>
           vs.
-          <button type="button" class="evidence-link modal-target" aria-label="View GA4 screenshot from after launch" aria-haspopup="dialog" data-modal-gallery="checkout-ga4-launch">after<img src="ga4_after_launch_0708_0807_2026.png" alt="GA4 checkout funnel, Jul 8–Aug 7, 2026" hidden></button>
+          <button type="button" class="evidence-link modal-target" aria-label="View GA4 screenshot from after launch" aria-haspopup="dialog" data-modal-gallery="checkout-ga4-launch">after<img src="ga4_after_launch_mobile_web.png" alt="GA4 mobile web checkout funnel after the July 2026 launch" hidden></button>
           the July 2026 launch
         </figcaption>
       </figure>
-      <p class="text-lead">Inside checkout, more renters finished. Getting in got harder at the step my early review had flagged as the biggest drop.</p>
-      <p class="text-body">By the October–November follow-up, mobile web completion reached 83.3%, and 39.2% of mobile cart viewers started checkout. The share of mobile renters who booked after adding to cart recovered to 24.7%, just above the 24.1% baseline.</p>
-      <p class="text-body"><strong>On desktop,</strong> checkout completion stayed near 90%, while the share who booked after adding to cart held at 37.2%, down from 42.9%. I can’t separate the redesign from returning signed-in users, fixes after launch, or the season. The funnel shows where progression fell but can’t tell how many renters left during verification itself.</p>
+      <p class="text-body">Inside checkout, more renters finished. Getting in got harder at the step my early review had flagged as the biggest drop.</p>
 
-      <details class="section-divider media-comparison">
-        <summary><strong>GA4 funnel by platform · 2026</strong></summary>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Web checkout funnel by platform">
-          <table class="data-table">
-            <caption>GA4 funnel by platform · 2026</caption>
-            <thead>
-              <tr>
-                <th scope="col">Funnel step</th>
-                <th scope="col">Platform</th>
-                <th scope="col"><button type="button" class="evidence-link modal-target" aria-haspopup="dialog" title="GA4 screenshot: Jun 6–Jul 6" data-modal-gallery="checkout-ga4-results">Jun 6–Jul 5<img src="ga4_before_launch_0606_0706_2026.png" alt="GA4 checkout funnel, Jun 6–Jul 6, 2026" hidden></button></th>
-                <th scope="col"><button type="button" class="evidence-link modal-target" aria-haspopup="dialog" title="GA4 screenshot: Jul 8–Aug 7" data-modal-gallery="checkout-ga4-results">Jul 8–Aug 6<img src="ga4_after_launch_0708_0807_2026.png" alt="GA4 checkout funnel, Jul 8–Aug 7, 2026" hidden></button></th>
-                <th scope="col"><button type="button" class="evidence-link modal-target" aria-haspopup="dialog" title="GA4 screenshot: Oct 8–Nov 7" data-modal-gallery="checkout-ga4-results">Oct 8–Nov 7<img src="ga4_after_launch_1008_1107_2026.png" alt="GA4 checkout funnel, Oct 8–Nov 7, 2026" hidden></button></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Booked after reaching checkout</th><td>Mobile web</td><td>76.7%</td><td>80.3%<br><small>+3.6 pts</small></td><td>83.3%<br><small>+6.6 pts</small></td></tr>
-              <tr><th scope="row">Booked after reaching checkout</th><td>Desktop</td><td>90.1%</td><td>91.8%<br><small>+1.7 pts</small></td><td>90.5%<br><small>+0.4 pts</small></td></tr>
-              <tr><th scope="row">Reached checkout from cart</th><td>Mobile web</td><td>41.4%</td><td>35.5%<br><small>−5.9 pts</small></td><td>39.2%<br><small>−2.2 pts</small></td></tr>
-              <tr><th scope="row">Reached checkout from cart</th><td>Desktop</td><td>57.0%</td><td>49.4%<br><small>−7.6 pts</small></td><td>51.3%<br><small>−5.7 pts</small></td></tr>
-              <tr><th scope="row">Booked after adding to cart</th><td>Mobile web</td><td>24.1%</td><td>21.4%<br><small>−2.7 pts</small></td><td>24.7%<br><small>+0.6 pts</small></td></tr>
-              <tr><th scope="row">Booked after adding to cart</th><td>Desktop</td><td>42.9%</td><td>37.9%<br><small>−5.0 pts</small></td><td>37.2%<br><small>−5.7 pts</small></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="text-note">Small numbers show the change in percentage points from Jun 6–Jul 5.</p>
-      </details>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Web checkout funnel by platform">
+        <table class="data-table">
+          <caption>
+            GA4 funnel by platform · 2026
+            <span class="text-note">Small numbers show the change in percentage points from Jun 6–Jul 5.</span>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Funnel step</th>
+              <th scope="col">Platform</th>
+              <th scope="col"><button type="button" class="evidence-link modal-target" aria-haspopup="dialog" title="GA4 screenshot: Jun 6–Jul 6" data-modal-gallery="checkout-ga4-results">Jun 6–Jul 5<img src="ga4_before_launch_0606_0706_2026.png" alt="GA4 checkout funnel, Jun 6–Jul 6, 2026" hidden></button></th>
+              <th scope="col"><button type="button" class="evidence-link modal-target" aria-haspopup="dialog" title="GA4 screenshot: Jul 8–Aug 7" data-modal-gallery="checkout-ga4-results">Jul 8–Aug 6<img src="ga4_after_launch_0708_0807_2026.png" alt="GA4 checkout funnel, Jul 8–Aug 7, 2026" hidden></button></th>
+              <th scope="col"><button type="button" class="evidence-link modal-target" aria-haspopup="dialog" title="GA4 screenshot: Oct 8–Nov 7" data-modal-gallery="checkout-ga4-results">Oct 8–Nov 7<img src="ga4_after_launch_1008_1107_2026.png" alt="GA4 checkout funnel, Oct 8–Nov 7, 2026" hidden></button></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="data-table-row--highlighted"><th scope="row">Reached checkout from cart</th><td>Mobile web</td><td>41.4%</td><td>35.5%<br><small>−5.9 pts</small></td><td>39.2%<br><small>−2.2 pts</small></td></tr>
+            <tr><th scope="row">Reached checkout from cart</th><td>Desktop</td><td>57.0%</td><td>49.4%<br><small>−7.6 pts</small></td><td>51.3%<br><small>−5.7 pts</small></td></tr>
+            <tr class="data-table-row--highlighted"><th scope="row">Booked after reaching checkout</th><td>Mobile web</td><td>76.7%</td><td>80.3%<br><small>+3.6 pts</small></td><td>83.3%<br><small>+6.6 pts</small></td></tr>
+            <tr><th scope="row">Booked after reaching checkout</th><td>Desktop</td><td>90.1%</td><td>91.8%<br><small>+1.7 pts</small></td><td>90.5%<br><small>+0.4 pts</small></td></tr>
+            <tr><th scope="row">Booked after adding to cart</th><td>Mobile web</td><td>24.1%</td><td>21.4%<br><small>−2.7 pts</small></td><td>24.7%<br><small>+0.6 pts</small></td></tr>
+            <tr><th scope="row">Booked after adding to cart</th><td>Desktop</td><td>42.9%</td><td>37.9%<br><small>−5.0 pts</small></td><td>37.2%<br><small>−5.7 pts</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-note">I can’t separate the redesign from returning signed-in users, fixes after launch, or the season.</p>
 
       <details class="section-divider media-comparison">
         <summary><strong>How I measured it</strong></summary>
@@ -293,7 +330,7 @@
     <section class="section container" id="next">
       <div class="section-label">NEXT</div>
       <h2 class="heading">Make it easier to get into checkout.</h2>
-      <p class="text-lead">To make signing in easier, I proposed making Google and Apple sign-in easier to find, moving verification after payment, or sending a text-message code that phones can autofill using the number we already collect for delivery.</p>
+      <p class="text-body">To make signing in easier, I proposed making Google and Apple sign-in easier to find, moving verification after payment, or sending a text-message code that phones can autofill using the number we already collect for delivery.</p>
       <p class="text-body">These stayed proposals. The team chose to address the cart-to-checkout drop first as a separate project. Guest checkout is also returning for the Airbnb partnership.</p>
     </section>
 

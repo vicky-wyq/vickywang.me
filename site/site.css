@@ -153,7 +153,7 @@
   --text-title: 22px;
   --text-heading: 28px;
   --text-display: 36px;
-  --text-hero: clamp(35px, 3.1vw, 53px);
+  --text-hero: clamp(32px, 2.8vw, 48px);
   --font-sans: "General Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --radius-control: 10px;
   --radius-pill: 999px;
@@ -176,28 +176,52 @@
 
 @media (min-width: 1600px) {
   :root {
-    --text-hero: 57px;
+    --text-hero: 51px;
   }
 }
 
 @media (min-width: 761px) and (max-width: 1199px) {
   :root {
-    --text-hero: 50px;
+    --text-hero: 45px;
   }
 }
 
 @media (max-width: 760px) {
   :root {
-    --text-hero: clamp(37px, 9.5vw, 58px);
+    --text-hero: clamp(34px, 8.5vw, 52px);
   }
 }
 
 /* ==========================================================================
-   BUTTONS & FOCUS
-   Buttons, close (x) buttons and keyboard focus. Used on every page.
+   SHARED TEXT, BUTTONS & FOCUS
+   Body text, controls, and keyboard focus. Used on every page.
    ========================================================================== */
 
 @scope (:root) {
+
+  .text-body {
+    margin: 0 0 var(--space-4);
+  }
+  :is(.text-body, .text-list) {
+    font-size: var(--font-size-lead);
+    line-height: var(--leading-body);
+    color: var(--ink-muted);
+  }
+  .text-body strong {
+    color: var(--ink);
+  }
+  @media (max-width: 640px) {
+    :is(.text-body, .text-list) {
+      font-size: var(--text-lead);
+    }
+  }
+  .text-note {
+    display: block;
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-small);
+    line-height: var(--leading-compact);
+    color: var(--ink-muted);
+  }
 
   dialog:not([open]) {
     display: none;
@@ -370,6 +394,23 @@
   #copy-email {
     min-inline-size: calc(10ch + 2 * var(--space-6));
   }
+  #copy-email-status {
+    display: block;
+    flex-basis: 100%;
+    margin-top: var(--space-2);
+    font-size: var(--text-small);
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+  }
+  #copy-email-status:not([data-copy-error]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 
 }
 
@@ -391,6 +432,8 @@
      (display: contents) and each card gets an order number.
    The tablet and phone rules are in the breakpoint blocks at the end. */
 .board {
+  --column-caption-height: calc(var(--text-small) * 1.5);
+  --column-caption-margin-end: -20px;
   display: flex;
   align-items: flex-start;
   gap: var(--gap-layout);
@@ -833,13 +876,6 @@
   .ai .meta {
     color: var(--ink-muted);
   }
-  #copy-email-status {
-    display: block;
-    font-size: var(--text-small);
-    color: var(--supply);
-    min-height: 20px;
-    margin-top: 10px;
-  }
   .hero-profile {
     font-size: var(--text-body);
     font-weight: 500;
@@ -979,9 +1015,6 @@
   }
   .contact-grid-card .contact-content h2 {
     font-size: var(--text-heading);
-  }
-  .contact-grid-card #copy-email-status:empty {
-    display: none;
   }
   footer.wrap {
     margin-top: 42px;
@@ -1306,10 +1339,10 @@
   }
   /* One caption per marketplace side replaces repeated project pills. */
   .column-caption {
-    margin: 0 0 -20px;
+    margin: 0 0 var(--column-caption-margin-end);
     font-size: var(--text-small);
     font-weight: 500;
-    line-height: 1.5;
+    line-height: var(--column-caption-height);
     letter-spacing: .04em;
   }
   .column-caption--supply {
@@ -1539,10 +1572,12 @@
     max-width: none;
     margin: 0;
     font-size: var(--text-hero);
+    font-weight: 500;
     line-height: 1.18;
-    letter-spacing: -.05em;
+    letter-spacing: -.04em;
+    text-wrap: balance;
   }
-  .hero--identity-layout h1 > .intro-copy-line { display: block; color: var(--ink); }
+  .hero--identity-layout h1 > .intro-copy-line { color: inherit; }
   .hero--identity-layout h1 .intro-emphasis { color: var(--both); }
   .hero--identity-layout .intro-actions { margin-top: 26px; }
   .hero.hero--identity-layout .hero-resume { margin: 0; }
@@ -1590,6 +1625,10 @@
     }
     .board {
       margin-top: 28px;
+    }
+    /* Start the intro at the first card, below the side captions. */
+    .center-lane {
+      margin-top: calc(var(--column-caption-height) + var(--gap-projects) + var(--column-caption-margin-end));
     }
     .contact.contact-grid-card {
       flex-direction: column;
@@ -1680,6 +1719,7 @@
     }
   }
   @media(min-width: 761px) and (max-width: 1199px) {
+    .hero--identity-layout h1 > .intro-copy-line { display: block; }
     .wrap {
       width: calc(100% - 64px);
     }
@@ -2167,12 +2207,15 @@
     }
     .hero--identity-layout .hero-profile { margin-bottom: 24px; }
     .hero--identity-layout .profile-identity { flex-direction: row; align-items: center; gap: 12px; }
-    .hero--identity-layout .profile-identity > img { width: 48px; height: 48px; }
+    .hero--identity-layout .profile-identity > img {
+      width: clamp(52px, 8.5vw, 64px);
+      height: auto;
+      aspect-ratio: 1;
+    }
     .hero--identity-layout .intro-name { font-size: var(--text-lead); }
+    .hero--identity-layout .intro-position { line-height: 1.4; text-wrap: balance; }
     .hero.hero--identity-layout h1 { line-height: 1.16; }
-    .hero--identity-layout h1 > .intro-copy-line { display: inline; }
     .hero--identity-layout .intro-actions { margin-top: 22px; }
-    .hero--identity-layout .intro-current-role { margin-top: 12px; }
 /* Page layout, phone: one column, cards in priority order. */
 .board {
   display: flex;
@@ -2191,6 +2234,11 @@
 #contact { order: 8; }
   }
   @media (max-width: 480px) {
+
+    .hero--identity-layout .profile-identity { align-items: flex-start; }
+    .hero--identity-layout .hero-profile { margin-bottom: 20px; }
+    .hero.hero--identity-layout h1 { font-size: clamp(31px, 8.1vw, 38px); }
+    .hero--identity-layout .intro-actions { margin-top: 18px; }
 
     .board .small.ai {
       min-height: 0;
@@ -2391,13 +2439,6 @@
     object-fit: contain;
     display: block;
   }
-  .copy-email-status {
-    flex-basis: 100%;
-    min-height: 1.5em;
-    font: var(--weight-body) var(--text-body)/var(--leading-compact) var(--sans);
-    color: var(--ink-muted);
-    overflow-wrap: anywhere;
-  }
   .footer {
     height: auto;
     min-height: 0;
@@ -2555,34 +2596,12 @@
   figure + .heading {
     margin-top: var(--space-6);
   }
-  .text-lead {
-    margin: 0 0 var(--space-4);
-    font-size: var(--font-size-lead);
-    line-height: var(--leading-body);
-    color: var(--ink-muted);
-  }
-  .text-body,
   .text-list {
     margin: 0;
-    font-size: var(--text-lead);
-    line-height: var(--leading-editorial);
-    color: var(--ink-muted);
-  }
-  .text-list {
     padding-left: 20px;
   }
   .text-list li + li {
     margin-top: var(--space-2);
-  }
-  .text-body strong {
-    color: var(--ink);
-  }
-  .text-note {
-    display: block;
-    margin: var(--space-3) 0 0;
-    font-size: var(--text-body);
-    line-height: var(--leading-body);
-    color: var(--ink-muted);
   }
   /* Secondary line under a heading, e.g. "My design." */
   .text-small {
@@ -2899,7 +2918,7 @@
     padding: var(--space-4) var(--space-3);
     border-bottom: 1px solid var(--line);
   }
-  .data-table th:first-child {
+  .data-table:not(:has(.data-table-row--highlighted)) th:first-child {
     padding-left: 0;
   }
   .data-table thead th {
@@ -2909,6 +2928,9 @@
   }
   .data-table tbody th {
     font-weight: var(--weight-label);
+  }
+  .data-table .data-table-row--highlighted {
+    background-color: var(--accent-bg);
   }
   .data-table--outcomes tbody td:last-child {
     color: var(--accent);
@@ -2955,7 +2977,7 @@
     max-height: 100%;
     object-fit: contain;
   }
-  :is(.text-lead, .text-body, .text-list) {
+  :is(.text-body, .text-list) {
     max-width: var(--reading-width);
   }
   .case-header {
@@ -3034,9 +3056,6 @@
   .vrbo-intro-copy > .metric-group { margin-top: var(--space-8); }
   .vrbo-intro .metric-group > .vrbo-measurement {
     margin-top: calc(-1 * var(--space-3));
-    font-size: var(--text-small);
-    line-height: var(--leading-compact);
-    color: var(--ink-muted);
   }
   .project-timeline {
     display: grid;
@@ -3219,10 +3238,6 @@
 
     .grid--metrics {
       grid-template-columns: 1fr;
-    }
-
-    .text-lead {
-      font-size: var(--text-lead);
     }
 
     .heading--small {

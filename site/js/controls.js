@@ -32,12 +32,32 @@
   const button = document.getElementById('copy-email');
   const status = document.getElementById('copy-email-status');
   if (!button || !status) return;
+
+  const label = button.textContent.trim();
+  const email = button.dataset.email;
+  let resetTimer;
+  let copying = false;
+
   button.addEventListener('click', async () => {
+    if (copying) return;
+    copying = true;
+    clearTimeout(resetTimer);
+
     try {
-      await navigator.clipboard.writeText(button.dataset.email);
+      await navigator.clipboard.writeText(email);
+      button.textContent = 'Copied';
+      status.removeAttribute('data-copy-error');
       status.textContent = 'Email copied.';
+      resetTimer = setTimeout(() => {
+        button.textContent = label;
+        status.textContent = '';
+      }, 2500);
     } catch {
-      status.textContent = `Email: ${button.dataset.email}`;
+      button.textContent = label;
+      status.setAttribute('data-copy-error', '');
+      status.textContent = `Couldn’t copy. Email: ${email}`;
+    } finally {
+      copying = false;
     }
   });
 })();
