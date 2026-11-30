@@ -178,6 +178,13 @@ h3 {
   gap: 12px;
   padding: 8px 0;
 }
+.card-header h2 {
+  min-width: 0;
+}
+.card-header .edit {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
 h3 {
   padding: 6px 0;
 }

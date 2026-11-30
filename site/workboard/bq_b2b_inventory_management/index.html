@@ -9,7 +9,7 @@
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
 
   <title>Vicky Wang · Product Designer · Inventory Management</title>
-  <meta name="description" content="Case study: redesigning BabyQuip’s provider inventory workspace so high-volume providers reach any product type in one step instead of four.">
+  <meta name="description" content="Case study: redesigning BabyQuip’s provider inventory workspace so high-volume providers reach any product type in two steps instead of four.">
   <meta name="robots" content="noindex,nofollow">
 
   <link rel="preconnect" href="https://api.fontshare.com">
@@ -17,7 +17,7 @@
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
 
 
-  <link rel="stylesheet" href="/site.css?v=8">
+  <link rel="stylesheet" href="/site.css?v=21">
   <link rel="icon" href="/favicon.ico?v=charcoal-20261106" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=charcoal-20261106">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=charcoal-20261106">
@@ -46,43 +46,45 @@
 
 
     <section class="page-intro container section">
-      <div class="cluster"><span class="text-label text-faint">Q3 2025 · BabyQuip · Inventory</span><span class="badge">Supply side</span></div>
-      <h1 class="heading heading--display">Four steps to one: inventory management for high-volume providers</h1>
-      <p class="text-lead">The providers who carry most of BabyQuip’s orders manage large catalogs, and every product type sat four steps deep. I replaced those four screens with two rows of filters, so any product type is one tap away.</p>
+      <div class="cluster"><span class="text-label text-faint">2025 · BabyQuip · Inventory</span><span class="badge">Supply side</span></div>
+      <h1 class="heading heading--display">Less navigating, more managing: inventory for high-volume providers</h1>
+      <p class="text-lead">The providers who carry most of BabyQuip’s orders manage large catalogs, and every product type sat four steps deep. I replaced those four screens with two rows of filters. Providers choose a category, then a product type.</p>
+      <div class="grid--metrics">
+        <div>
+          <div class="metric">4 → 2</div>
+          <div class="outcome-description">clicks to reach a product type</div>
+        </div>
+        <div>
+          <div class="metric">68%</div>
+          <div class="outcome-description">of 349 providers satisfied</div>
+        </div>
+      </div>
       <figure class="case-hero">
         <div class="inventory-overview-screen">
           <div class="media-panel cs-ar-banner"><img src="hero_banner.png" alt="Redesigned inventory workspace with category and product-type filter rows above the provider’s full gear list" width="1590" height="682"></div>
         </div>
       </figure>
       <div class="metric-group">
-        <div class="grid grid--metrics rule-top">
-          <div>
-            <div class="metric">4 → 1</div>
-            <div class="outcome-description">steps to reach a product type</div>
-          </div>
-          <div>
-            <div class="metric">68%</div>
-            <div class="outcome-description">of 349 providers satisfied</div>
-          </div>
-          <div>
-            <div class="text-label">SHIPPED</div>
-            <p class="text-body">July 16, 2025<br>Provider inventory workspace</p>
-          </div>
-        </div>
-        <div class="grid grid--metrics rule-top">
+        <div class="grid--metrics">
         <div>
           <div class="text-label">ROLE</div>
-          <p class="text-body">UX design · problem framing, exploration, interaction design, and implementation QA</p>
+          <p class="text-small">UX design · problem framing, exploration, interaction design, and implementation QA</p>
         </div>
         <div>
           <div class="text-label">SCOPE</div>
-          <p class="text-body">Provider portal · Inventory navigation · Storefront arrangement</p>
+          <p class="text-small">Provider portal · Inventory navigation · Storefront arrangement</p>
         </div>
         <div>
           <div class="text-label">COLLABORATORS</div>
-          <p class="text-body">Design manager, CTO, engineering, QA, marketing, and internal providers</p>
+          <p class="text-small">Design manager, CTO, engineering, QA, marketing, and internal providers</p>
         </div>
         </div>
+        <ol class="project-timeline text-small" aria-label="Project timeline" role="list">
+          <li><strong>Started</strong><span>Early 2025</span></li>
+          <li><strong>Launched</strong><time datetime="2025-07-16">Jul 2025</time></li>
+          <li><strong>Survey</strong><time datetime="2025-10">Oct 2025</time></li>
+          <li><strong>Follow-up</strong><time datetime="2026-02">Feb 2026</time></li>
+        </ol>
       </div>
     </section>
 
@@ -208,7 +210,7 @@
       <div class="stack stack--large">
         <div>
           <h3 class="heading heading--small">1. Filters up front, and they stay</h3>
-          <p class="text-body">The first two steps became two rows of filters, categories on top and product types below, and the full inventory shows right under them. The preview screen and View All are gone. Both rows stay on screen as you scroll, so switching product types never means going back to the top.</p>
+          <p class="text-body">Providers choose a category in the top row and a product type in the second. The matching inventory appears right below. The preview screen and View All are gone. Both rows stay on screen as you scroll, so switching product types never means going back to the top.</p>
           <figure>
             <div class="media-panel media-panel--flush"><img src="design_persistent_filter_1.gif" alt="Scrolling inventory with persistent category and product-type filters" width="2160" height="990" loading="lazy"></div>
           </figure>
@@ -253,7 +255,7 @@
 
     <section class="section container" id="impact">
       <div class="section-label">05 · RESULT</div>
-      <h2 class="heading">Four steps became one. Providers rated it above the survey average.</h2>
+      <h2 class="heading">Four steps became two. Providers rated it above the survey average.</h2>
       <div class="result-pair">
         <section class="result-panel" aria-labelledby="inventory-navigation-outcome">
           <header>
@@ -261,9 +263,9 @@
             <h3 class="heading heading--small" id="inventory-navigation-outcome">How navigation changed</h3>
           </header>
           <div>
-            <div class="metric">4 → 1</div>
-            <div class="outcome-description">steps to reach a product type</div>
-            <p class="text-small">For a typical provider with about 40 product types, one pass through the catalog went from 160 steps to 40.</p>
+            <div class="metric">4 → 2</div>
+            <div class="outcome-description">clicks to reach a product type</div>
+            <p class="text-small">For a catalog with 40 product types, that’s 80 steps instead of 160 if each lookup starts from the full inventory.</p>
           </div>
         </section>
         <section class="result-panel" aria-labelledby="inventory-survey-title">

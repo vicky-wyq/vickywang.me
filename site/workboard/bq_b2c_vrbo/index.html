@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/site.css?v=8">
+  <link rel="stylesheet" href="/site.css?v=21">
   <link rel="icon" href="/favicon.ico?v=charcoal-20261106" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=charcoal-20261106">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=charcoal-20261106">
@@ -46,11 +46,11 @@
     <section class="page-intro container section grid vrbo-intro">
       <div class="vrbo-intro-copy">
         <div class="text-label text-faint">2026 · BabyQuip · Vrbo partner booking</div>
-        <h1 class="heading heading--display">Vrbo travelers lost their place on arrival, and the cart overpromised.</h1>
-        <p class="text-lead">They reached shopping at half the rate of other mobile visitors. I took over the redesign mid-project and changed what the interface promised. They now start shopping at the same rate.</p>
+        <h1 class="heading heading--display">Twice as many Vrbo travelers now reach shopping</h1>
+        <p class="text-lead">Vrbo travelers arrive from another app with a trip already booked. I made BabyQuip open where they tapped, carry their trip over, and stop showing a cart as confirmed before a provider was chosen.</p>
 
         <div class="metric-group">
-          <div class="grid grid--metrics rule-top">
+          <div class="grid--metrics">
             <div>
               <div class="metric">34.2%</div>
               <div class="outcome-description">of Vrbo mobile travelers reached shopping, up from 16.8%</div>
@@ -61,20 +61,26 @@
             </div>
           </div>
           <p class="vrbo-measurement">GA4 funnel, mobile users · October 2025 vs. October 2026</p>
-          <div class="grid grid--metrics vrbo-project-details rule-top">
+          <div class="grid--metrics">
             <div>
               <div class="text-label">ROLE</div>
-              <p class="text-body">Senior UX designer. Took over the redesign mid-project and carried it through QA and launch.</p>
+              <p class="text-small">Senior UX designer. Took over the redesign mid-project and carried it through QA and launch.</p>
             </div>
             <div>
               <div class="text-label">SCOPE</div>
-              <p class="text-body">Partner entry · Trip details · Shopping · Path to checkout · Mobile web</p>
+              <p class="text-small">Partner entry · Trip details · Shopping · Path to checkout · Mobile web</p>
             </div>
             <div>
               <div class="text-label">COLLABORATORS</div>
-              <p class="text-body">Design manager, CTO, outsourced engineering, QA, and growth/partnership teams</p>
+              <p class="text-small">Design manager, CTO, outsourced engineering, QA, and growth/partnership teams</p>
             </div>
           </div>
+          <ol class="project-timeline text-small" aria-label="Project timeline" role="list">
+            <li><strong>Took over</strong><span>Mid-project</span></li>
+            <li><strong>Design done</strong><time datetime="2026-01">Jan 2026</time></li>
+            <li><strong>Launched</strong><time datetime="2026-04">Apr 2026</time></li>
+            <li><strong>Measured</strong><span>Oct 2025 vs. Oct 2026</span></li>
+          </ol>
         </div>
       </div>
       <figure class="case-hero">
@@ -101,7 +107,8 @@
     <section class="section container" id="problem">
       <div class="section-label">02 · PROBLEM</div>
       <h2 class="heading">They reached shopping at half the rate of other mobile visitors.</h2>
-      <p class="text-lead">GA4 showed the drop was at entry. Hotjar and our own run-throughs showed why.</p>
+      <p class="text-lead">GA4 showed the drop was at entry. To see why, I booked a trip on Vrbo and tapped in myself; Hotjar confirmed what I found.</p>
+      <p class="text-body">Vrbo is a partner channel. If travelers leave before seeing any gear, the partnership doesn't work for either side.</p>
       <figure class="u-m-0 u-mt-lg">
         <div class="grid grid--media-split grid--media-split--reverse">
           <div class="media-panel"><button class="media-trigger modal-target" type="button" aria-label="Enlarge: GA4 Vrbo users: mobile vs web" aria-haspopup="dialog" data-modal-gallery="vrbo-problem"><img src="ga4_vrbo_web_mobile.png?v=redacted-2f9046b978f1" alt="GA4 Vrbo users: mobile vs web" loading="lazy"></button></div>
@@ -180,6 +187,7 @@
               </figure>
             </div>
           </div>
+          <p class="text-body">Entry also opened on about 20 seconds of blank screen. The load time was outside our control, so I added a loading state so travelers could see something was happening.</p>
         </div>
         <div>
           <h3 class="heading heading--small">2. Reduce false progress while shopping</h3>
@@ -280,7 +288,8 @@
           </header>
           <div>
             <div class="metric">16.8% → 34.2%</div>
-            <div class="outcome-description">Vrbo mobile travelers, October 2025 vs. October 2026. Other mobile visitors stayed at about 34% both years.</div>
+            <p class="text-note">Oct 2025 vs. Oct 2026, six months after launch.</p>
+            <div class="outcome-description">Other mobile visitors stayed at about 34% both years.</div>
             <p class="text-small">View in GA4: <button type="button" class="evidence-link modal-target" aria-haspopup="dialog" data-modal-gallery="vrbo-ga4-oct-traffic">Oct 2025<img src="ga4_10_2025_vrbo_traffic_shopping.png?v=redacted-280bcdba18ac" alt="GA4 · Vrbo mobile traffic · Oct 1–31, 2025" hidden></button> · <button type="button" class="evidence-link modal-target" aria-haspopup="dialog" data-modal-gallery="vrbo-ga4-oct-traffic">Oct 2026<img src="ga4_10_2026_vrbo_traffic_shopping.png?v=redacted-c0859820f287" alt="GA4 · Vrbo mobile traffic · Oct 1–31, 2026" hidden></button></p>
           </div>
         </section>
@@ -290,7 +299,8 @@
           </header>
           <div>
             <div class="metric">1.6% → 4.9%</div>
-            <div class="outcome-description">Same period. Includes the separate checkout redesign, so this is a combined result.</div>
+            <p class="text-note">Oct 2025 vs. Oct 2026, six months after launch.</p>
+            <div class="outcome-description">Includes the separate checkout redesign, so this is a combined result.</div>
             <p class="text-small">View in GA4: <button type="button" class="evidence-link modal-target" aria-haspopup="dialog" data-modal-gallery="vrbo-ga4-oct-purchase">Oct 2025<img src="ga4_10_2025_vrbo_traffic_purchase.png?v=redacted-40a5bf8d21a2" alt="GA4 · Vrbo mobile purchases · Oct 1–31, 2025" hidden></button> · <button type="button" class="evidence-link modal-target" aria-haspopup="dialog" data-modal-gallery="vrbo-ga4-oct-purchase">Oct 2026<img src="ga4_10_2026_vrbo_traffic_purchase.png?v=redacted-40c1b729f9f5" alt="GA4 · Vrbo mobile purchases · Oct 1–31, 2026" hidden></button></p>
           </div>
         </section>
@@ -307,6 +317,7 @@
       <div class="section-divider">
         <h3 class="heading heading--small">What is left</h3>
         <ul class="text-list">
+          <li>The entry load is still slow. We made the wait visible, not shorter.</li>
           <li>Shoppers don’t add more to the cart than before: shopping → add to cart stayed flat at about 40%. The redesign got more travelers into shopping; it didn’t change what happens once they are there.</li>
           <li>Travelers can still browse gear before a provider is confirmed. Fixing that needs a model change: gear choices should narrow which providers can fulfill the request, not build a cart that looks confirmed.</li>
         </ul>

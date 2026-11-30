@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/site.css?v=8" />
+  <link rel="stylesheet" href="/site.css?v=21" />
   <link rel="icon" href="/favicon.ico?v=charcoal-20261106" sizes="16x16 32x32 48x48 64x64" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=charcoal-20261106" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=charcoal-20261106" />
@@ -34,17 +34,17 @@
         <section class="hero hero--identity-layout">
           <div class="hero-profile">
             <div class="profile-identity">
-              <img src="/photo_profile_avatar.png" alt="Vicky Wang" width="60" height="60">
+              <img src="/photo_profile_avatar.png" alt="Vicky Wang" width="76" height="76">
               <div class="profile-details">
                 <p class="intro-name">Vicky Wang</p>
                 <p class="intro-position">Product Designer · Marketplaces + platforms</p>
+                <p class="intro-current-role">Currently Senior UX Designer at BabyQuip.</p>
               </div>
             </div>
           </div>
           <h1><span class="intro-copy-line">I design products</span> <span class="intro-copy-line">where the hard part</span> <span class="intro-copy-line">is <span class="intro-emphasis">the system.</span></span></h1>
           <div class="intro-actions">
             <a class="text-action hero-resume" href="/resume/?from=workboard">View resume <span aria-hidden="true">→</span></a>
-            <p class="intro-current-role">Currently Senior UX Designer at BabyQuip.</p>
           </div>
         </section>
         <section class="shared-work" aria-label="Work spanning both sides">
@@ -61,12 +61,7 @@
                 <p class="about-label">About</p>
                 <h2 id="about-heading">In a marketplace, the product is the promise.</h2>
                 <p>
-                  I trained in drawing and painting before design, then
-                  architecture (M.Arch, UC Berkeley). Each taught the same
-                  lesson at a larger scale: nothing looks right on its own,
-                  only next to everything around it. Now the canvas is a
-                  marketplace: providers, renters, partners, and the flows
-                  between them.
+                 I design both sides of marketplaces: the tools providers run their business on, the flows customers book through, and the partner integrations in between. I trained as an architect, where a building only works when structure, circulation and budget work together. I want the interface to tell the truth about the system underneath.
                 </p>
                 <div class="about-earlier">
                   <p class="about-label">Earlier · 2021–24</p>
@@ -82,7 +77,7 @@
               </h2>
 
               <div class="contact-links">
-                <button class="contact-primary" id="copy-email" type="button" data-email="vickyw.design@gmail.com">
+                <button class="btn btn-sm btn-secondary" id="copy-email" type="button" data-email="vickyw.design@gmail.com">
                   Copy email</button><a class="text-action" href="https://www.linkedin.com/in/vicky-wyq/">LinkedIn <span aria-hidden="true">↗</span></a><a class="text-action" href="https://github.com/vicky-wyq">GitHub <span aria-hidden="true">↗</span></a><a class="text-action" href="/resume/?from=workboard">Resume <span aria-hidden="true">→</span></a>
               </div>
               <span id="copy-email-status" role="status" aria-live="polite"></span>
@@ -97,7 +92,7 @@
             <p class="meta project-meta">INVENTORY <span class="side-chip side-chip--supply">Supply side</span></p>
             <h3>Less navigating. More managing.</h3>
             <div class="result">
-              <strong>4 <span>→</span> 1</strong><span>steps to reach a product type</span>
+              <strong>4 <span>→</span> 2</strong><span>clicks to reach a product type</span>
             </div>
             <span class="case-link-label">Read case study <span aria-hidden="true">→</span></span>
           </div>
@@ -145,16 +140,16 @@
           <div class="card-copy">
             <p class="meta project-meta">VRBO PARTNER <span class="side-chip side-chip--demand">Demand side</span></p>
 
-            <h3>Arrive from Vrbo. Keep your place.</h3>
+            <h3>Less starting over. More shopping.</h3>
             <div class="result">
-              <strong>16.8% <span>→</span> 34.2%</strong><span>Vrbo mobile travelers reaching shopping</span>
+              <strong>17% <span>→</span> 34%</strong><span>Vrbo mobile travelers reaching shopping</span>
             </div>
             <span class="case-link-label">Read case study <span aria-hidden="true">→</span></span>
           </div>
           <div class="media">
             <picture class="mobile-screen mobile-screen--demand">
               <source media="(prefers-reduced-motion: reduce)" srcset="/images/landing/vrbo-screen-phone-poster.png?v=12686a0c79" />
-              <img src="/images/landing/vrbo-screen-phone.gif" alt="Animated Vrbo partner shopping prototype showing the mobile booking experience" width="440" height="958" />
+              <img src="/images/landing/landing.svg" alt="Animated Vrbo partner shopping prototype showing the mobile booking experience" width="440" height="958" />
             </picture>
           </div>
         </a>
@@ -162,9 +157,9 @@
           <div class="card-copy">
             <p class="meta project-meta">CHECKOUT <span class="side-chip side-chip--demand">Demand side</span></p>
 
-            <h3>Only what the order needs.</h3>
+            <h3>Fewer questions before you pay.</h3>
             <div class="result">
-              <strong>76% <span>→</span> 80%</strong><span>mobile checkout completion</span>
+              <strong>76% <span>→</span> 80%</strong><span>mobile web checkout completion</span>
             </div>
           </div>
           <div class="media">
@@ -197,63 +192,43 @@
         challenge it or work through the details.
       </p>
       <details class="system-details" open>
-        <summary>How I split the work</summary>
-        <dl class="system-workflow">
-          <div>
-            <dt>Frame</dt>
-            <dd>
-              <span class="system-workflow-label">Me: </span>Decide the
-              direction
-            </dd>
-            <dd>
-              <span class="system-workflow-label">AI: </span>Checks my
-              thinking for gaps
-            </dd>
-          </div>
-          <div>
-            <dt>System</dt>
-            <dd>
-              <span class="system-workflow-label">Me: </span>Bring the
-              business’s own constraints and legacy
-            </dd>
-            <dd>
-              <span class="system-workflow-label">AI: </span>Knows general
-              marketplace patterns
-            </dd>
-          </div>
-          <div>
-            <dt>Detail</dt>
-            <dd>
-              <span class="system-workflow-label">Me: </span>Pick one and cut
-              the rest
-            </dd>
-            <dd>
-              <span class="system-workflow-label">AI: </span>Generates options
-              fast
-            </dd>
-          </div>
-          <div>
-            <dt>Evidence</dt>
-            <dd>
-              <span class="system-workflow-label">Me: </span>Build the funnels
-              and compare both sources
-            </dd>
-            <dd>
-              <span class="system-workflow-label">AI: </span>Pulls data that
-              analytics doesn’t track
-            </dd>
-          </div>
-          <div>
-            <dt>Build</dt>
-            <dd>
-              <span class="system-workflow-label">Me: </span>Set tokens first
-            </dd>
-            <dd>
-              <span class="system-workflow-label">AI: </span>Writes markup and
-              styles
-            </dd>
-          </div>
-        </dl>
+        <summary id="ai-workflow-title">How I split the work</summary>
+        <table class="system-workflow" role="table" aria-labelledby="ai-workflow-title">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Area</th>
+              <th scope="col" role="columnheader">I lead</th>
+              <th scope="col" role="columnheader">AI helps</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader">Frame</th>
+              <td role="cell"><span class="system-workflow-label" aria-hidden="true">I lead</span>Set the direction</td>
+              <td role="cell"><span class="system-workflow-label" aria-hidden="true">AI helps</span>Check my thinking for gaps</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">System</th>
+              <td role="cell"><span class="system-workflow-label" aria-hidden="true">I lead</span>Bring business constraints and legacy context</td>
+              <td role="cell"><span class="system-workflow-label" aria-hidden="true">AI helps</span>Surface common marketplace patterns</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Detail</th>
+              <td role="cell"><span class="system-workflow-label" aria-hidden="true">I lead</span>Pick one and cut the rest</td>
+              <td role="cell"><span class="system-workflow-label" aria-hidden="true">AI helps</span>Generate options quickly</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Evidence</th>
+              <td role="cell"><span class="system-workflow-label" aria-hidden="true">I lead</span>Build the funnels and cross-check sources</td>
+              <td role="cell"><span class="system-workflow-label" aria-hidden="true">AI helps</span>Pull data outside analytics</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Build</th>
+              <td role="cell"><span class="system-workflow-label" aria-hidden="true">I lead</span>Set the design tokens</td>
+              <td role="cell"><span class="system-workflow-label" aria-hidden="true">AI helps</span>Write markup and styles</td>
+            </tr>
+          </tbody>
+        </table>
         <p>
           I move between these in any order. Sometimes a small detail changes
           the whole system.<br />If explaining the context takes longer than
