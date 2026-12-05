@@ -5,7 +5,7 @@
 
    TOKENS ................ every color, type size, spacing and radius. Edit here first.
    BUTTONS & FOCUS ....... buttons, close (x) buttons, keyboard focus. Every page.
-   LANDING PAGES ......... /  and  /workboard/  (site/index.html, site/workboard/index.html)
+   LANDING PAGES ......... /, /workboard/, and the local design preview
                            Only applies to <body class="landing">.
    CASE STUDIES & RESUME . /workboard/<case>/  and  /resume/
                            Only applies to <body class="case-study">.
@@ -54,6 +54,7 @@
   --demand: #914638;
   --demand-hover: #713429;
   --demand-bg: #f7f3ee;
+  --demand-media-bg: #fcf6f2;
   --demand-bg-deep: color-mix(in srgb, var(--demand) 6%, var(--demand-bg));
 
   --both: #8e5e3d;
@@ -69,7 +70,7 @@
   /* 3. Independent landing cards */
   --card-ai: #f3f1f5;
   --card-about: #f0f5f6;
-  --card-contact: #e5edf3;
+  --card-contact: #f7f3e9;
 
   /* Derived states, built from the colors above. No need to edit. */
   --ink-hover: color-mix(in srgb, var(--ink) 85%, var(--surface));
@@ -152,11 +153,36 @@
   --text-lead: 16px;
   --text-title: 22px;
   --text-heading: 28px;
+  --text-modal-title: 32px; /* between landing card headlines and the hero */
   --text-display: 36px;
   --text-hero: clamp(32px, 2.8vw, 48px);
   --font-sans: "General Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --radius-control: 10px;
   --radius-pill: 999px;
+}
+
+/* Color palette shared by the landing pages and the local design preview. */
+:root.landing-palette {
+  --landing-page-bg: color-mix(in srgb, var(--bg) 45%, var(--surface));
+  --landing-card-bg: color-mix(in srgb, var(--both-bg) 70%, var(--bg));
+  --demand: var(--supply);
+  --supply-bg: var(--landing-card-bg);
+  --supply-bg-deep: var(--landing-card-bg);
+  --demand-bg: var(--landing-card-bg);
+  --demand-bg-deep: var(--landing-card-bg);
+  --card-ai: var(--landing-card-bg);
+  --card-about: var(--landing-card-bg);
+  --card-contact: var(--landing-card-bg);
+}
+
+/* Typography comparison at /design-preview.html. */
+:root.design-preview {
+  --font-sans: system-ui, sans-serif;
+  --text-heading: 26px;
+  --text-metric: 28px;
+  --landing-hero-weight: var(--weight-body);
+  --landing-title-tracking: var(--tracking-title);
+  --landing-hero-phrase-display: inline-block;
 }
 
 @media (max-width: 900px) {
@@ -249,9 +275,9 @@
       outline: 2px solid ButtonText !important;
     }
   }
-  #ai-dialog:focus { outline: none; }
+  dialog:is(#ai-dialog, #project-dialog):focus { outline: none; }
   /* One close control across modal, resume, and case-study pages. */
-  :is(#ai-dialog .close, .resume-page .resume-close, .case-study .case-close) {
+  :is(#ai-dialog .close, #project-dialog .close, .resume-page .resume-close, .case-study .case-close) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -270,7 +296,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   @media (hover: hover) and (pointer: fine) {
-    :is(#ai-dialog .close, .resume-page .resume-close, .case-study .case-close):hover {
+    :is(#ai-dialog .close, #project-dialog .close, .resume-page .resume-close, .case-study .case-close):hover {
       background: var(--ink-tint);
       color: var(--ink);
     }
@@ -391,10 +417,10 @@
     border-color: var(--disabled-border);
     cursor: not-allowed;
   }
-  #copy-email {
+  :is(#copy-email, #project-copy-email) {
     min-inline-size: calc(10ch + 2 * var(--space-6));
   }
-  #copy-email-status {
+  :is(#copy-email-status, #project-copy-email-status) {
     display: block;
     flex-basis: 100%;
     margin-top: var(--space-2);
@@ -402,7 +428,7 @@
     color: var(--ink-muted);
     overflow-wrap: anywhere;
   }
-  #copy-email-status:not([data-copy-error]) {
+  :is(#copy-email-status, #project-copy-email-status):not([data-copy-error]) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -418,7 +444,7 @@
 /* ==========================================================================
    LANDING PAGES:  /  and  /workboard/
    Files: site/index.html (public) and site/workboard/index.html.
-   Public-only rules use body.public-landing (static cards, no hover).
+   Public-only rules use body.public-landing.
    ========================================================================== */
 
 @scope (:root:has(> body.landing)) {
@@ -465,9 +491,9 @@
   }
   body {
     margin: 0;
-    background: var(--bg);
+    background: var(--landing-page-bg, var(--bg));
     color: var(--ink);
-    font: var(--text-lead)/1.55 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font: var(--text-lead)/1.55 var(--sans);
   }
   a {
     color: inherit;
@@ -521,7 +547,7 @@
     font-size: var(--text-heading);
     font-weight: 500;
     line-height: 1.18;
-    letter-spacing: -.04em;
+    letter-spacing: var(--landing-title-tracking, -.04em);
     margin: 0 0 14px;
   }
   .card p:not(.meta) {
@@ -685,7 +711,7 @@
   }
   .contact h2 {
     line-height: 1.15;
-    letter-spacing: -.045em;
+    letter-spacing: var(--landing-title-tracking, -.045em);
     font-weight: 500;
     margin: 0 0 20px;
     font-size: var(--text-display);
@@ -730,7 +756,8 @@
     z-index: 1;
   }
   .modal-content h3 {
-    font-size: var(--text-display);
+    font-size: var(--text-modal-title);
+    font-weight: var(--weight-label); /* same weight as the hero and card headlines */
     line-height: 1.2;
     letter-spacing: -.04em;
     margin: 15px 0;
@@ -992,6 +1019,16 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  :scope.landing-palette :is(.text-action:not([href^="https://"]), .external-link-label, .case-link-label, .ai-open-label) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  :scope.landing-palette .text-action {
+    background-image: none;
+  }
+  :scope.landing-palette .system-footer-links {
+    text-decoration: none;
+  }
   .tall h3 {
     font-size: var(--text-heading);
     margin-bottom: 0;
@@ -1071,12 +1108,38 @@
     padding: 28px 20px 12px;
     align-items: center;
   }
+  .comparison-state {
+    align-self: flex-end;
+    display: grid;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font: var(--font-caption);
+    text-align: center;
+  }
+  .comparison-state > span {
+    grid-area: 1 / 1;
+  }
   .vrbo .media picture {
     display: block;
+  }
+  .vrbo .media > :is(picture, .comparison-images) {
     width: min(72%, 220px);
     flex-shrink: 0;
   }
-  .vrbo .media picture img {
+  .card-comparison .comparison-images {
+    display: grid;
+  }
+  .comparison-images > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  .card .card-comparison .comparison-before {
+    visibility: hidden;
+  }
+  .vrbo .media picture img,
+  .vrbo .media .comparison-images > img {
     aspect-ratio: 440 / 766;
     object-fit: cover;
     object-position: top;
@@ -1107,6 +1170,14 @@
     flex: 0 0 auto;
     min-height: 0;
     padding: 54px 20px 12px;
+  }
+  .card .media.card-comparison {
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+  }
+  .package .comparison-state {
+    margin-inline-end: var(--space-4);
   }
   .inventory-window {
     display: block;
@@ -1141,6 +1212,10 @@
     height: auto;
     border-radius: 0;
     box-shadow: none;
+  }
+  .inventory .comparison-images img {
+    aspect-ratio: 1214 / 732;
+    object-position: top;
   }
   .provider.compact .media {
     display: flex;
@@ -1429,15 +1504,15 @@
     margin-bottom: 0;
   }
   /* Scroll the content while keeping the close control anchored to the dialog. */
-  #ai-dialog {
+  :is(#ai-dialog, #project-dialog) {
     max-height: min(85vh, calc(100dvh - 32px));
     padding: 0;
     overflow: hidden;
   }
-  #ai-dialog .modal-content {
+  :is(#ai-dialog, #project-dialog) .modal-content {
     box-sizing: border-box;
     max-height: min(85vh - 2px, calc(100dvh - 34px));
-    padding: 60px 46px 46px;
+    padding: 48px 46px 46px;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
@@ -1512,21 +1587,7 @@
   /* Adjust 430 to change both preview heights: lower = shorter, higher = taller. */
   /* Lower the desktop frame while keeping its bottom aligned with the phone. */
   /* Mobile introduction gets its own space instead of squeezing beside the photo. */
-  /* Public landing only (body.public-landing): project cards are static, no hover. */
-  /* Public project cards are informational; Resume and Design + AI remain available. */
-  .public-landing .card,
-  .public-landing .card:hover,
-  .public-landing .card:active {
-    transform: none;
-    box-shadow: none;
-    border-color: transparent;
-    transition: none;
-  }
-  .public-landing .card .media img,
-  .public-landing .card:hover .media img {
-    transform: none;
-    transition: none;
-  }
+  /* Public project cards lift like Workboard and open #project-dialog instead of a case study. */
   article.card { cursor: default; }
   .public-landing .ai { cursor: pointer; }
   /* Introduction column, shared by both landings. */
@@ -1572,12 +1633,15 @@
     max-width: none;
     margin: 0;
     font-size: var(--text-hero);
-    font-weight: 500;
+    font-weight: var(--landing-hero-weight, 500);
     line-height: 1.18;
-    letter-spacing: -.04em;
+    letter-spacing: var(--landing-title-tracking, -.04em);
     text-wrap: balance;
   }
-  .hero--identity-layout h1 > .intro-copy-line { color: inherit; }
+  .hero--identity-layout h1 > .intro-copy-line {
+    display: var(--landing-hero-phrase-display, inline);
+    color: inherit;
+  }
   .hero--identity-layout h1 .intro-emphasis { color: var(--both); }
   .hero--identity-layout .intro-actions { margin-top: 26px; }
   .hero.hero--identity-layout .hero-resume { margin: 0; }
@@ -1711,7 +1775,7 @@
       height: auto;
       min-height: 0;
     }
-    .vrbo .media picture {
+    .vrbo .media > :is(picture, .comparison-images) {
       width: min(72%, 240px);
     }
     .provider .media picture {
@@ -1754,7 +1818,7 @@
       min-height: 0;
     }
 
-    .package .media {
+    .package .media:not(.card-comparison) {
       height: 170px;
       flex: auto;
     }
@@ -1831,7 +1895,7 @@
 .demand-lane > :last-child, .supply-lane > :last-child { flex-grow: 1; }
 /* When Packages grows, its screenshot fills the taller image area. */
 .supply-lane > .package .media picture { align-self: stretch; }
-.supply-lane > .package .media img { height: 100%; object-fit: cover; object-position: left top; }
+.supply-lane > .package .media:not(.card-comparison) img { height: 100%; object-fit: cover; object-position: left top; }
 .demand-lane, .supply-lane, .shared-work { gap: 26px; }
 .center-lane { display: contents; }
 .hero { grid-column: 1 / -1; order: 0; }
@@ -2094,7 +2158,7 @@
       flex: 0 0 auto;
       height: auto;
     }
-    .vrbo .media picture {
+    .vrbo .media > :is(picture, .comparison-images) {
       width: min(72%, 220px);
     }
 
@@ -2198,8 +2262,8 @@
     .board .about {
       width: 100%;
     }
-    #ai-dialog .modal-content {
-      padding: 60px 24px 28px;
+    :is(#ai-dialog, #project-dialog) .modal-content {
+      padding: 48px 24px 28px;
     }
 
     .hero .profile-details {
@@ -2279,6 +2343,16 @@
     }
   }
   @media (hover: hover) and (pointer: fine) {
+    .card:is(:hover, :focus-visible) .comparison-state {
+      background: var(--ink-muted);
+      color: var(--surface);
+    }
+    .card:is(:hover, :focus-visible) .comparison-after {
+      visibility: hidden;
+    }
+    .card:is(:hover, :focus-visible) .comparison-before {
+      visibility: visible;
+    }
     :is(a, button).card:hover {
       box-shadow: 0 16px 32px -12px var(--shadow-strong), 0 4px 10px var(--shadow);
       border-color: var(--line);
@@ -2289,7 +2363,8 @@
         transform: translateY(-6px);
       }
 
-      :is(a, button).card:hover .media img {
+      /* Before/after cards lift without zooming, so the two images stay aligned. */
+      :is(a, button).card:hover .media:not(.card-comparison) img {
         transform: scale(1.025);
       }
     }
@@ -2418,6 +2493,9 @@
     --accent: var(--both);
     --accent-hover: var(--both-hover);
     --accent-bg: var(--both-bg);
+  }
+  body[data-side="demand"] :is(.case-hero, .case-media, .media-panel) {
+    background-color: var(--demand-media-bg);
   }
   .case-media {
     flex-shrink: 0;
@@ -2804,26 +2882,32 @@
     inset: 0;
     width: min(calc(1280px + 2 * var(--space-6)), 94vw);
     max-width: 94vw;
-    max-height: 94dvh;
+    height: 94dvh;
     border: 0;
     padding: var(--space-6);
     background: var(--surface);
     color: var(--ink); border-radius: var(--card-radius);
   }
+  .image-viewer[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: var(--space-4);
+  }
   .image-viewer::backdrop {
     background: var(--backdrop);
   }
   .image-viewer figure {
-    margin: var(--space-4) 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) fit-content(40%);
+    gap: var(--space-4);
+    min-width: 0;
+    margin: 0;
   }
   .viewer-image {
     display: block;
-    width: min(100%, 1280px);
-    height: auto;
-    max-width: 100%;
-    max-height: 82vh;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
-    margin: auto;
     border: 0;
     outline: none;
   }
@@ -2836,11 +2920,15 @@
   }
   .viewer-count,
   .viewer-caption {
-    font-size: var(--text-body);
     color: var(--ink-muted);
   }
+  .viewer-count {
+    font-size: var(--text-body);
+  }
   .viewer-caption {
-    margin-top: var(--space-4);
+    font-size: var(--text-lead);
+    overflow: auto;
+    overflow-wrap: anywhere;
     text-align: center;
   }
   /* Reserve the page scrollbar's space while the viewer locks scrolling. */

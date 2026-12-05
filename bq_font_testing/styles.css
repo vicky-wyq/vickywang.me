@@ -54,9 +54,21 @@ body {
   line-height: 2rem;
 }
 
+.preview h3,
+.type-subtitle {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
 .total {
   font-size: 1.125rem;
   line-height: 1.5rem;
+  font-weight: 500;
+}
+
+.button,
+.message,
+.type-button {
   font-weight: 500;
 }
 
@@ -69,21 +81,10 @@ body {
   font-weight: 500;
 }
 
-.small,
-.badge,
-.quantity {
+.type-footer,
+.preview footer {
   font-size: 0.75rem;
   line-height: 1.125rem;
-}
-
-/* Footer typography. */
-footer {
-  font-size: 0.6875rem;
-  line-height: 0.875rem;
-}
-.address p:not(:first-child) {
-  font-size: 0.5rem;
-  line-height: normal;
 }
 
 /* Preview guide labels and specs. Samples share the email rules. */
@@ -223,9 +224,7 @@ h3 {
   border: 1px solid var(--brand);
   background: var(--surface);
 }
-.muted,
-.small,
-.badge {
+.muted {
   color: var(--muted);
 }
 .schedule {

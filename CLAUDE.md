@@ -5,7 +5,7 @@ Also follow @AGENTS.md and the Workboard styling notes in
 @site/workboard/README.md when working on case studies.
 
 `/` and `/workboard/` share one visual design and one final image folder,
-`site/images/landing/`. Preserve their documented differences: static public
-project cards without hover, linked Workboard cards with hover, distinct closing
+`site/images/`. Preserve their documented differences: public project cards
+that open a contact modal, linked Workboard cards, distinct closing
 headings, and the public/private indexing metadata. Contact buttons and the links
 inside Design + AI were explicitly restored; do not remove them during synchronization.

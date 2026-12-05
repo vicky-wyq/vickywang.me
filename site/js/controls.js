@@ -27,11 +27,11 @@
   if (fromWorkboard) close.href = '/workboard/';
 })();
 
-// Copy email: any page with #copy-email and #copy-email-status (landing, resume).
-(() => {
-  const button = document.getElementById('copy-email');
-  const status = document.getElementById('copy-email-status');
-  if (!button || !status) return;
+// Copy email: every button[data-email]. Its status element is data-status, or
+// #copy-email-status by default (landing, resume, project dialog).
+document.querySelectorAll('button[data-email]').forEach(button => {
+  const status = document.getElementById(button.dataset.status || 'copy-email-status');
+  if (!status) return;
 
   const label = button.textContent.trim();
   const email = button.dataset.email;
@@ -60,4 +60,4 @@
       copying = false;
     }
   });
-})();
+});

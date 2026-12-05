@@ -16,20 +16,21 @@ unless the user explicitly requests a difference or a test-only experiment.
 | Rule | Public landing `/` | Workboard `/workboard/` |
 | --- | --- | --- |
 | Source | `site/index.html` | `site/workboard/index.html` |
-| Project cards | Informational `<article>` elements; no case-study URLs | Links to the corresponding Workboard case studies |
-| Card hover | No lift, image zoom, hover shadow, or hover border | Keep the interactive card hover treatment |
+| Project cards | `<a href="#vrbo">` etc. that open the shared project contact modal (`#project-dialog`, titled from the card); no case-study URLs | Links to the corresponding Workboard case studies |
+| Card hover | Same as Workboard: project cards lift; Vrbo, Inventory, Packages, and Checkout swap to their before images without zooming | Clickable cards lift; Vrbo, Inventory, Packages, and Checkout swap to their before images without zooming |
 | Design + AI | Opens the AI modal; `#ai` opens it directly | Same modal and behavior |
 | Resume | Working `/resume/` links | Working `/resume/` links |
-| Closing heading | **Open to conversations about marketplace and platform design** | **Looking for my next product design role.** |
+| Closing heading | **Open to conversations about marketplace and platform design.** | **Looking for my next product design role.** |
 | Search indexing | Keep the public SEO metadata | Keep `noindex,nofollow` |
 
-“Only Resume and Design + AI” refers to the public landing's project/resume navigation:
-never enable a public case-study card just because the Workboard card is clickable.
+Public project cards open the project contact modal, never a case study: do not link a
+public card to a case-study URL just because the Workboard card is clickable.
 The following explicitly restored actions are intentional exceptions and must remain
 functional on both versions unless the user asks otherwise:
 
 - Contact actions: Copy email, LinkedIn, GitHub, Resume.
 - Inside the AI modal: GitHub, plus normal dialog controls.
+- Inside the public project modal: Copy email and LinkedIn.
 
 ### Shared positioning and structure
 
@@ -43,13 +44,13 @@ priority order rather than relying on the source order of the three desktop colu
 
 ### One folder for card images
 
-All final card images live in **`site/images/landing/`** and are served from
-**`/images/landing/`**. Both pages must reference exactly the same files.
+All final card images live directly in **`site/images/`** and are served from
+**`/images/`**. Both pages must reference exactly the same files.
 
 - Do not recreate `site/landing/images/` or duplicate landing exports inside
   `site/workboard/images/`.
 - The former `site/workboard/images/` folder has been removed. Do not recreate it.
-  Keep only currently referenced card assets in `site/images/landing/`; original
+  Keep only currently referenced card assets in `site/images/`; original
   recordings or working assets belong outside the active landing export folder.
 - The approved Checkout artwork came from the public landing; the approved Provider
   app artwork came from Workboard. Those selected versions are already consolidated.
@@ -64,7 +65,7 @@ All final card images live in **`site/images/landing/`** and are served from
   - **TOKENS**: every color, type size, spacing and radius. Edit here first.
   - **BUTTONS & FOCUS**: buttons, close (x) buttons, keyboard focus (every page).
   - **LANDING PAGES**: `/` and `/workboard/`. Only applies inside `<body class="landing">`;
-    public-only rules use `body.public-landing` (static cards, no hover). Card positions
+    public-only rules use `body.public-landing` (project cards open `#project-dialog`). Card positions
     live only in its **PAGE LAYOUT** block: three independent columns on desktop, intro
     on top plus two columns on tablet, one ordered column on phone.
   - **CASE STUDIES & RESUME**: only applies inside `<body class="case-study">`; side colors
@@ -96,5 +97,5 @@ All final card images live in **`site/images/landing/`** and are served from
 
 Before finishing a landing update, check both pages: matching common content/images,
 intro first in HTML, desktop/mobile order, correct closing headings, public cards
-without case-study links or hover, working Workboard links/hover, Resume, AI modal,
+opening the project modal (no case-study links), the shared before/after image swaps, working Workboard links/hover, Resume, AI modal,
 contact actions, and no missing local assets. Do not publish to AWS unless requested.

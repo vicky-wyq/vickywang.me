@@ -31,7 +31,14 @@ FILTERS=(
   --include "analytics.js"
   --include "site.css"                 # the one stylesheet
   --include "js/*"                     # shared scripts
-  --include "images/landing/*"         # landing card images (/ and /workboard/)
+  --include "images/landing_inventory_after.png"
+  --include "images/landing_inventory_before.png"
+  --include "images/landing_package_after.png"
+  --include "images/landing_package_before.png"
+  --include "images/landing_vrbo_after.svg"
+  --include "images/landing_vrbo_before.png"
+  --include "images/checkout-summary-crop.svg"
+  --include "images/checkout-mobile-crop.svg"
   --include "resume/*"
   --include "robots.txt"
   --include "sitemap.xml"
@@ -49,12 +56,22 @@ for case_name in "${PUBLISHED_CASES[@]}"; do
 done
 FILTERS+=(--exclude "*.md" --exclude "*.DS_Store")
 
+# Extra folders that live outside site/ but publish to the same bucket.
+# Format: "local_folder:path_on_site"
+EXTRA_FOLDERS=(
+  "bq_font_testing:bq_font_testing"   # BQ font test page (noindex)
+)
+EXTRA_FILTERS=(--exclude "*.md" --exclude "*.DS_Store")
+
 
 if [[ "${1:-}" != "--go" ]]; then
   echo
   echo "PREVIEW ONLY. Nothing was uploaded. Files that would upload to $BUCKET:"
   echo
   aws s3 sync site/ "$BUCKET" "${FILTERS[@]}" --dryrun | sed 's/^(dryrun) upload: site\//  /; s/ to s3:.*$//'
+  for pair in "${EXTRA_FOLDERS[@]}"; do
+    aws s3 sync "${pair%%:*}/" "$BUCKET/${pair#*:}/" "${EXTRA_FILTERS[@]}" --dryrun | sed 's/^(dryrun) upload: /  /; s/ to s3:.*$//'
+  done
   echo
   echo "If the list looks right, run: ./publish.sh --go"
   exit 0
@@ -62,6 +79,9 @@ fi
 
 echo "Uploading changed files to $BUCKET..."
 aws s3 sync site/ "$BUCKET" "${FILTERS[@]}" --acl public-read
+for pair in "${EXTRA_FOLDERS[@]}"; do
+  aws s3 sync "${pair%%:*}/" "$BUCKET/${pair#*:}/" "${EXTRA_FILTERS[@]}" --acl public-read
+done
 
 if [[ -z "${DISTRIBUTION_ID:-}" ]]; then
   QUERY='DistributionList.Items[?contains(Aliases.Items || `[]`, `"'"$DOMAIN"'"`)].Id | [0]'

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="landing-palette">
 
 <head>
   <meta charset="UTF-8" />
@@ -16,14 +16,14 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/site.css?v=33" />
+  <link rel="stylesheet" href="/site.css?v=65" />
   <link rel="icon" href="/favicon.ico?v=charcoal-20261106" sizes="16x16 32x32 48x48 64x64" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=charcoal-20261106" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=charcoal-20261106" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=charcoal-20261106" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=charcoal-20261106" />
   <link rel="manifest" href="/site.webmanifest?v=charcoal-20261106" />
-  <script src="/js/controls.js?v=copy-feedback" defer></script>
+  <script src="/js/controls.js?v=project-dialog" defer></script>
 <script src="/analytics.js?v=production-hosts" defer></script>
 </head>
 
@@ -44,7 +44,7 @@
           </div>
           <h1><span class="intro-copy-line">I design both sides</span> <span class="intro-copy-line">of a&nbsp;marketplace:</span> <span class="intro-copy-line">what renters see and</span> <span class="intro-copy-line">what providers run.</span></h1>
           <div class="intro-actions">
-            <a class="text-action hero-resume" href="/resume/?from=workboard">View resume <span aria-hidden="true">→</span></a>
+            <a class="text-action hero-resume" href="/resume/?from=workboard">View resume</a>
           </div>
         </section>
         <section class="shared-work" aria-label="Work spanning both sides">
@@ -52,7 +52,7 @@
             <button class="card small ai" id="open-ai" type="button" aria-haspopup="dialog" aria-controls="ai-dialog">
               <p class="meta">DESIGN + AI</p>
               <h3>AI makes options. I decide what stays.</h3>
-              <span class="ai-open-label">See how I split the work <span aria-hidden="true">→</span></span>
+              <span class="ai-open-label">See how I split the work</span>
             </button>
           </div>
           <section class="contact contact-workroom contact-grid-card" aria-labelledby="about-heading">
@@ -77,8 +77,8 @@
               </h2>
 
               <div class="contact-links">
-                <button class="btn btn-sm btn-secondary" id="copy-email" type="button" data-email="vickyw.design@gmail.com">
-                  Copy email</button><a class="text-action" href="https://www.linkedin.com/in/vicky-wyq/">LinkedIn <span aria-hidden="true">↗</span></a><a class="text-action" href="https://github.com/vicky-wyq">GitHub <span aria-hidden="true">↗</span></a><a class="text-action" href="/resume/?from=workboard">Resume <span aria-hidden="true">→</span></a>
+                <button class="btn btn-sm btn-primary" id="copy-email" type="button" data-email="vickyw.design@gmail.com">
+                  Copy email</button><a class="text-action" href="https://www.linkedin.com/in/vicky-wyq/"><span class="external-link-label">LinkedIn</span> <span aria-hidden="true">↗</span></a><a class="text-action" href="https://github.com/vicky-wyq"><span class="external-link-label">GitHub</span> <span aria-hidden="true">↗</span></a><a class="text-action" href="/resume/?from=workboard">Resume</a>
               </div>
               <span id="copy-email-status" role="status" aria-live="polite"></span>
             </div>
@@ -94,20 +94,29 @@
             <div class="result">
               <strong>4 <span>→</span> 2</strong><span>clicks to reach a product type</span>
             </div>
-            <span class="case-link-label">Read case study <span aria-hidden="true">→</span></span>
+            <span class="case-link-label">Read case study</span>
           </div>
-          <div class="media">
-            <picture class="inventory-window">
-              <source media="(prefers-reduced-motion: reduce)" srcset="/images/landing/inventory-prototype-poster.png?v=01a41966ac" />
-              <img src="/images/landing/landing_inventory.png?v=707bd5d1e2" alt="Inventory workspace recording showing category filtering and product reordering" width="900" height="606" />
-            </picture>
+          <div class="media card-comparison">
+            <div class="comparison-state">
+              <span class="comparison-after">After</span>
+              <span class="comparison-before">Before</span>
+            </div>
+            <div class="inventory-window comparison-images">
+              <img class="comparison-after" src="/images/landing_inventory_after.png?v=707bd5d1e2" alt="Redesigned inventory workspace with category and product-type filters" width="1214" height="732">
+              <img class="comparison-before" src="/images/landing_inventory_before.png?v=2bd7a54511" alt="Original inventory workspace with a grid of gear categories" width="1293" height="732" loading="lazy">
+            </div>
           </div>
         </a>
         <article class="card package">
-          <div class="media">
-            <picture class="inventory-window">
-              <img src="/images/landing/package.png?v=edca4b0d2a" alt="Provider portal package workspace" width="900" height="558" loading="lazy">
-            </picture>
+          <div class="media card-comparison">
+            <div class="comparison-state">
+              <span class="comparison-after">After</span>
+              <span class="comparison-before">Before</span>
+            </div>
+            <div class="inventory-window comparison-images">
+              <img class="comparison-after" src="/images/landing_package_after.png?v=911d1b6c4a" alt="Provider portal packages workspace after the redesign" width="1293" height="732" loading="lazy">
+              <img class="comparison-before" src="/images/landing_package_before.png?v=b51eda56ec" alt="Provider portal packages workspace before the redesign" width="1293" height="732" loading="lazy">
+            </div>
           </div>
           <div class="card-copy">
             <p class="meta project-meta">PACKAGES <span class="side-chip side-chip--supply">Supply side</span></p>
@@ -128,7 +137,7 @@
           </div>
           <div class="media">
             <picture class="mobile-screen mobile-screen--supply provider-preview">
-              <img src="/images/landing/provider-app-screen.png?v=e2b9f183d4" alt="Provider app inbox with time-sensitive action items and customer messages" width="698" height="1514" loading="lazy" />
+              <img src="/images/provider-app-screen.png?v=e2b9f183d4" alt="Provider app inbox with time-sensitive action items and customer messages" width="698" height="1514" loading="lazy" />
             </picture>
           </div>
           <span class="card-arrow" aria-hidden="true">↗</span>
@@ -144,16 +153,20 @@
             <div class="result">
               <strong>17% <span>→</span> 34%</strong><span>Vrbo mobile travelers reaching shopping</span>
             </div>
-            <span class="case-link-label">Read case study <span aria-hidden="true">→</span></span>
+            <span class="case-link-label">Read case study</span>
           </div>
-          <div class="media">
-            <picture class="mobile-screen mobile-screen--demand">
-              <source media="(prefers-reduced-motion: reduce)" srcset="/images/landing/vrbo-screen-phone-poster.png?v=12686a0c79" />
-              <img src="/images/landing/landing.svg" alt="Animated Vrbo partner shopping prototype showing the mobile booking experience" width="440" height="958" />
-            </picture>
+          <div class="media card-comparison">
+            <div class="comparison-state">
+              <span class="comparison-after">After</span>
+              <span class="comparison-before">Before</span>
+            </div>
+            <div class="mobile-screen mobile-screen--demand comparison-images">
+              <img class="comparison-after" src="/images/landing_vrbo_after.svg?v=a352e488b9" alt="Vrbo partner shopping page after the redesign" width="377" height="814">
+              <img class="comparison-before" src="/images/landing_vrbo_before.png?v=380ed13099" alt="Vrbo partner shopping page before the redesign" width="377" height="814" loading="lazy">
+            </div>
           </div>
         </a>
-        <article class="card checkout compact">
+        <a class="card checkout compact" href="/workboard/bq_b2c_checkout/">
           <div class="card-copy">
             <p class="meta project-meta">CHECKOUT <span class="side-chip side-chip--demand">Demand side</span></p>
 
@@ -161,18 +174,25 @@
             <div class="result">
               <strong>77% <span>→</span> 80%</strong><span>mobile web checkout completion</span>
             </div>
+            <span class="case-link-label">Read case study</span>
           </div>
-          <div class="media">
+          <div class="media card-comparison">
+            <div class="comparison-state">
+              <span class="comparison-after">After</span>
+              <span class="comparison-before">Before</span>
+            </div>
             <div class="checkout-composition">
-              <div class="checkout-summary-frame">
-                <img src="/images/landing/checkout-summary-crop.svg?v=2038c1b55b" alt="Desktop order summary with rental items, fees, and total" width="380" height="306" loading="lazy" />
+              <div class="checkout-summary-frame comparison-images">
+                <img class="comparison-after" src="/images/checkout-summary-crop.svg?v=baff0d2895" alt="Desktop order summary after the redesign, with rental items, fees, and total" width="380" height="306" loading="lazy" />
+                <img class="comparison-before" src="/images/checkout-summary-crop_before.png?v=7921b723e3" alt="Desktop order summary before the redesign" width="416" height="335" loading="lazy" />
               </div>
-              <div class="checkout-phone-frame">
-                <img src="/images/landing/checkout-mobile-crop.svg?v=8a42b6e9e7" alt="Mobile checkout showing reservation details and order summary" width="375" height="480" loading="lazy" />
+              <div class="checkout-phone-frame comparison-images">
+                <img class="comparison-after" src="/images/checkout-mobile-crop.svg?v=b3cda93ccd" alt="Mobile checkout after the redesign, showing reservation details and order summary" width="375" height="480" loading="lazy" />
+                <img class="comparison-before" src="/images/checkout-mobile-crop_before.png?v=2a511c96c8" alt="Mobile checkout before the redesign" width="393" height="503" loading="lazy" />
               </div>
             </div>
           </div>
-        </article>
+        </a>
       </div>
       
     </section>
@@ -255,12 +275,12 @@
           the pages consistent.
         </p>
         <nav class="system-footer-links" aria-label="Site design and source">
-          <a href="https://github.com/vicky-wyq/vickywang.me">GitHub</a>
+          <a href="https://github.com/vicky-wyq/vickywang.me"><span class="external-link-label">GitHub</span> <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
     </div>
   </dialog>
-  <script src="/js/landing.js?v=css-2" defer></script>
+  <script src="/js/landing.js?v=project-summary" defer></script>
 </body>
 
 </html>

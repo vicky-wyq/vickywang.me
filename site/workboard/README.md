@@ -27,7 +27,7 @@ no build step.
 
 ## Shared landing images
 
-Both `/` and `/workboard/` use `/images/landing/`, sourced from `site/images/landing/`.
+Both `/` and `/workboard/` use `/images/`, sourced directly from `site/images/`.
 Edit final card images there once; do not create copies in `site/landing/images/` or `site/workboard/images/`.
 The old Workboard `images/` directory has been removed; do not recreate it. Keep only currently used exports in the shared folder.
 The shared Checkout images come from the approved public landing; Provider app comes from the approved Workboard image.

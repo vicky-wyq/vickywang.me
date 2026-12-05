@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BabyQuip · Font comparison</title>
   <link rel="stylesheet" href="styles.css">
@@ -22,7 +23,7 @@
       </div>
       <div>
         <dt>Subtitles</dt>
-        <dd class="guide-spec">14px / 20px · SemiBold (600)</dd>
+        <dd class="guide-spec">16px / 24px · SemiBold (600)</dd>
         <dd class="guide-example type-subtitle">Cancellation policy</dd>
       </div>
       <div>
@@ -31,9 +32,14 @@
         <dd class="guide-example total">Total $XXX.XX</dd>
       </div>
       <div>
-        <dt>Body text and buttons</dt>
+        <dt>Body, labels, and pricing details</dt>
         <dd class="guide-spec">14px / 20px · Regular (400)</dd>
-        <dd class="guide-example">Create my account</dd>
+        <dd class="guide-example">BOOKING CONFIRMED</dd>
+      </div>
+      <div>
+        <dt>Buttons</dt>
+        <dd class="guide-spec">14px / 20px · Medium (500)</dd>
+        <dd class="guide-example type-button">Create my account</dd>
       </div>
       <div>
         <dt>Names, dates, and details</dt>
@@ -41,9 +47,9 @@
         <dd class="guide-example type-medium">First name Last name</dd>
       </div>
       <div>
-        <dt>Supporting text</dt>
+        <dt>Footer</dt>
         <dd class="guide-spec">12px / 18px · Regular (400)</dd>
-        <dd class="guide-example small">Capped at $XX – you saved $XX</dd>
+        <dd class="guide-example type-footer muted">BabyQuip, Inc.</dd>
       </div>
     </dl>
   </aside>
@@ -65,13 +71,13 @@
           <div class="schedule">
             <div>
               <p class="muted">Start</p>
-              <p class="date"><span>M/D/YY</span> <span class="small">Friday</span></p>
-              <p class="small">12PM - 2PM</p>
+              <p class="date"><span>M/D/YY</span> <span>Friday</span></p>
+              <p>12PM - 2PM</p>
             </div>
             <div>
               <p class="muted">End</p>
-              <p class="date"><span>M/D/YY</span> <span class="small">Friday</span></p>
-              <p class="small">4PM - 6PM</p>
+              <p class="date"><span>M/D/YY</span> <span>Friday</span></p>
+              <p>4PM - 6PM</p>
             </div>
           </div>
           <div class="divider" aria-hidden="true"></div>
@@ -103,7 +109,7 @@
                     <p>Item name</p>
                     <p>$XX.XX</p>
                   </div>
-                  <p class="small">$XX/day x 5 days (Mar 1-Mar 5)</p>
+                  <p>$XX/day x 5 days (Mar 1-Mar 5)</p>
                 </div>
                 <div class="badge-wrap"><span class="badge">3-day min. pricing</span></div>
               </div>
@@ -116,7 +122,7 @@
                     <p>Item name</p>
                     <p>$XX.XX</p>
                   </div>
-                  <p class="small">$XX/day x 5 days (Mar 1-Mar 5) each</p>
+                  <p>$XX/day x 5 days (Mar 1-Mar 5) each</p>
                 </div>
               </div>
             </div>
@@ -132,7 +138,7 @@
               <p>Subtotal</p>
               <p>$XX.XX</p>
             </div>
-            <p class="small">1 item x 5 days (Mar 3 – Mar 7)</p>
+            <p>1 item x 5 days (Mar 3 – Mar 7)</p>
           </div>
           <div class="divider" aria-hidden="true"></div>
           <p class="muted">Fees &amp; Tax</p>
@@ -142,7 +148,7 @@
                 <p>Service fee</p>
                 <p>$XX.XX</p>
               </div>
-              <p class="small">Supports the BabyQuip platform, including payment processing, customer support, and our Trust &amp; Safety program.</p>
+              <p>Supports the BabyQuip platform, including payment processing, customer support, and our Trust &amp; Safety program.</p>
             </div>
             <div class="line-item">
               <div class="row">
@@ -161,14 +167,14 @@
                 <p>Delivery &amp; pickup service</p>
                 <p>$XX.XX</p>
               </div>
-              <p class="small">Covers delivery to your address and pickup at the end of your rental.</p>
+              <p>Covers delivery to your address and pickup at the end of your rental.</p>
             </div>
             <div class="line-item">
               <div class="row">
                 <p>Damage protection</p>
                 <p>$XX.XX</p>
               </div>
-              <p class="small">Helps cover accidental loss or damage to your gear during your rental. Learn more</p>
+              <p>Helps cover accidental loss or damage to your gear during your rental. Learn more</p>
             </div>
           </div>
           <div class="divider" aria-hidden="true"></div>
@@ -178,8 +184,8 @@
               <p>Provider surcharges</p>
               <p>$XX.XX</p>
             </div>
-            <p class="small">{Surcharge name delivery} ($XX)<br>{Surcharge name pickup} ($XX)</p>
-            <p class="small success">Capped at $XX – you saved $XX</p>
+            <p>{Surcharge name delivery} ($XX)<br>{Surcharge name pickup} ($XX)</p>
+            <p class="success">Capped at $XX – you saved $XX</p>
           </div>
           <div class="divider" aria-hidden="true"></div>
           <p class="muted">Promotions</p>
@@ -188,7 +194,7 @@
               <p>{Promotion name}</p>
               <p class="success">-$XX.XX</p>
             </div>
-            <p class="small">XX% off</p>
+            <p>XX% off</p>
           </div>
           <div class="divider" aria-hidden="true"></div>
           <p class="muted">Adjustments</p>
@@ -212,7 +218,7 @@
             <div class="provider"><img src="assets/provider.png" alt="Vicky Wang" width="46" height="46">
               <div>
                 <p>Vicky Wang</p>
-                <p class="small phone">(XXX) XXX-XXXX</p>
+                <p class="phone">(XXX) XXX-XXXX</p>
               </div>
             </div><span class="message"><img src="assets/message.svg" alt="" width="16.5" height="15">Email provider</span>
           </div>
