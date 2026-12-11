@@ -84,6 +84,10 @@ All final card images live directly in **`site/images/`** and are served from
   - Case studies and resume: `<body data-side="supply|demand|both">` sets `--accent`,
     `--accent-hover`, `--accent-bg`; components only use `--accent*`. The resume is `both`.
   - Never write hex values in rules. A new color must fit one of these groups.
+- **Type rules** (the TYPE SCALE block in TOKENS is the only place font sizes live):
+  - Fixed sizes `--text-xs` (12) to `--text-4xl` (36) for reading text; `--text-hero` and
+    `--text-fluid-sm|md|lg` (clamp) for large text. Names describe size, not role or HTML tag.
+  - Never write a px font size in a rule. Use the nearest existing size before adding one.
 - Resume uses the case-study section with no page-specific CSS. The PDF script reads
   its colors from the tokens in `site.css`.
 - Do not recreate `site/landing/` or per-folder copies of `site.css`.

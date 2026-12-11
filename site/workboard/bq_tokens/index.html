@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+
+  <title>Vicky Wang · Product Designer · One type standard for email and web</title>
+  <meta name="description" content="Draft: a shared type standard so BabyQuip stakeholders, design and outsourced developers stop debating font sizes.">
+  <meta name="robots" content="noindex,nofollow">
+
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/site.css?v=79">
+  <link rel="icon" href="/favicon.ico?v=charcoal-20261106" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=charcoal-20261106">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=charcoal-20261106">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=charcoal-20261106">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=charcoal-20261106">
+  <link rel="manifest" href="/site.webmanifest?v=charcoal-20261106">
+  <script src="/js/controls.js?v=project-dialog" defer></script>
+  <script src="/analytics.js?v=production-hosts" defer></script>
+</head>
+
+<!-- DRAFT: Workboard only, not linked from any card yet. -->
+<body class="case-study" data-side="demand">
+
+  <header class="nav">
+    <div class="container nav-inner case-header">
+      <nav class="case-nav" aria-label="Case study sections">
+        <a href="#problem">Problem</a>
+        <a href="#approach">Approach</a>
+        <a href="#email">Email</a>
+        <a href="#web">Web</a>
+        <a href="#rollout">Rollout</a>
+      </nav>
+      <a class="case-close" href="/workboard/" aria-label="Close case study and return to all work" title="Back to all work"><span aria-hidden="true">×</span></a>
+    </div>
+  </header>
+  <main id="main-content">
+
+    <section class="page-intro container section">
+      <div class="cluster"><span class="text-label text-faint">2026 · BabyQuip · Type standard</span></div>
+      <h1 class="heading heading--display">Stop debating font sizes. Agree once, then build from it.</h1>
+      <p class="text-body">For two years, font sizes at BabyQuip were fixed one screen at a time, and every fix made the site less consistent. Instead of more QA rounds, I gave stakeholders, design and our outsourced developers one standard to approve and follow: a live page everyone could open on their own device, a matching Figma file, and tokens developers can use directly.</p>
+      <div class="metric-group">
+        <div class="grid--metrics">
+          <div>
+            <div class="text-label">Font QA rounds</div>
+            <div class="metric">XX → XX</div>
+            <div class="outcome-description">Review rounds per page before font sizes were signed off</div>
+          </div>
+          <div>
+            <div class="text-label">Email</div>
+            <div class="metric">7</div>
+            <div class="outcome-description">Type styles cover every booking email</div>
+          </div>
+        </div>
+        <p class="text-note">Font feedback is now a pass/fail check against the tokens, not another round of opinions. [Draft: impact metric placeholder. Add QA rounds once measured.]</p>
+        <div class="grid--metrics">
+          <div>
+            <div class="text-label">ROLE</div>
+            <p class="text-small">Senior UX designer. I defined the type rules, built the live email and web references, and kept Figma in step with them.</p>
+          </div>
+          <div>
+            <div class="text-label">SCOPE</div>
+            <p class="text-small">Transactional email templates and responsive website pages.</p>
+          </div>
+          <div>
+            <div class="text-label">COLLABORATORS</div>
+            <p class="text-small">VP of Marketing, VP of Product Design, CTO, Content Designer</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="problem">
+      <div class="section-label">PROBLEM</div>
+      <h2 class="heading">Two years of font fixes, and the site only got less consistent.</h2>
+      <p class="text-body">The site started on Bootstrap, but years of Photoshop designs left fonts, spacing and components customized page by page. A rebuild wasn’t in the budget, so fonts got fixed during QA, one screen at a time.</p>
+      <div class="grid grid--three">
+        <div>
+          <h3 class="heading heading--small">Inconsistent</h3>
+          <p class="text-body">Everyone reviewed on a different device. A heading that looked right on one iPhone looked off on a larger one, so each person asked for a different fix.</p>
+        </div>
+        <div>
+          <h3 class="heading heading--small">Hard to control</h3>
+          <p class="text-body">An outsourced agency built the pages and scaled fonts in React with no clear root size. An 18px font could still look tiny on a phone.</p>
+        </div>
+        <div>
+          <h3 class="heading heading--small">Time-consuming</h3>
+          <p class="text-body">I checked sizes one by one in Chrome’s developer tools and sent feedback. Sizes went back and forth, everyone spent more time, and the result was never right.</p>
+        </div>
+      </div>
+      <h3 class="heading heading--small">One page, measured</h3>
+      <p class="text-body">On View Shop, people kept adding sections copied from other pages, and each brought its own sizes. One page now has 9 font sizes. Text goes as small as 10px, 14px text looks different from one section to the next, and the same heading tag appears at 30px and 17.5px.</p>
+      <div class="media-panel media-panel--placeholder cs-ar-banner">
+        <div><div class="text-label">Placeholder</div><p class="text-small">Zoomed detail: the same kind of title at different sizes on View Shop</p></div>
+      </div>
+      <p class="text-note">[Draft: measured in Chrome at desktop width. Add the cause of the 14px difference once confirmed.]</p>
+      <p class="text-body">The problem wasn’t one wrong size. There was no shared source of truth.</p>
+    </section>
+
+    <section class="section container" id="approach">
+      <div class="section-label">APPROACH</div>
+      <h2 class="heading">One rule: only headings change size between devices.</h2>
+      <p class="text-body">Everything else (body, labels, buttons, prices, captions) stays the same on phone and desktop. I built the rule as a live page stakeholders could approve on their own devices, kept the same values in Figma, and wrote it as tokens for developers.</p>
+      <p class="text-body">The live page comes before development on purpose. It shows what Figma can’t: how text responds to zoom and where lines really wrap.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="How the rule works in email and on the website"><table class="data-table">
+        <caption>One idea, two formats</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Email</th><th scope="col">Website</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Unit</th><td>px. Gmail, Outlook and Apple Mail each handle CSS differently, and pixels look the same in all of them.</td><td>rem. Text follows the reader’s browser text size and can zoom to 200% without breaking the layout, as WCAG asks.</td></tr>
+          <tr><th scope="row">Headings</th><td>Two sizes: mobile and desktop</td><td>Grow smoothly from phone (375px) to desktop (1440px)</td></tr>
+          <tr><th scope="row">Everything else</th><td>Same size on every device</td><td>Same size on every device</td></tr>
+          <tr><th scope="row">In Figma</th><td>The same pixel values</td><td>Designers keep using px. Developers divide by 16 (24px → 1.5rem). Headings show at phone and desktop size only.</td></tr>
+          <tr><th scope="row">Font</th><td>Montserrat, with Arial as a backup for apps that don’t load custom fonts</td><td>Montserrat</td></tr>
+          <tr><th scope="row">Reference</th><td>Live email page + Figma</td><td>Tokens file + rebuilt pages + Figma</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="section container" id="email">
+      <div class="section-label">EMAIL</div>
+      <h2 class="heading">The same email on a phone and a laptop. Only the title changes.</h2>
+      <p class="text-body">Shown at real size. The outlined title is the one style that switches between mobile and desktop. Every other line is identical on both.</p>
+      <div class="type-specimen type-compare">
+        <figure class="type-device type-device--phone">
+          <div class="type-card">
+            <p class="spec-label">Booking confirmed</p>
+            <p class="spec-title">Rental details</p>
+            <div>
+              <p class="spec-muted">Delivery</p>
+              <p class="spec-medium">Fri, Mar 1 · 12–2 PM</p>
+            </div>
+            <div>
+              <p class="spec-subtitle">Cancellation policy</p>
+              <p>Free cancellation up to 48 hours before delivery.</p>
+            </div>
+            <p class="spec-total">Total $245.00</p>
+            <span class="spec-button">Create my account</span>
+            <p class="spec-footer">BabyQuip, Inc.</p>
+          </div>
+          <figcaption class="media-caption">Phone · title 20px</figcaption>
+        </figure>
+        <figure class="type-device">
+          <div class="type-card">
+            <p class="spec-label">Booking confirmed</p>
+            <p class="spec-title">Rental details</p>
+            <div>
+              <p class="spec-muted">Delivery</p>
+              <p class="spec-medium">Fri, Mar 1 · 12–2 PM</p>
+            </div>
+            <div>
+              <p class="spec-subtitle">Cancellation policy</p>
+              <p>Free cancellation up to 48 hours before delivery.</p>
+            </div>
+            <p class="spec-total">Total $245.00</p>
+            <span class="spec-button">Create my account</span>
+            <p class="spec-footer">BabyQuip, Inc.</p>
+          </div>
+          <figcaption class="media-caption">Desktop · title 24px</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="heading heading--small">Seven styles cover the whole email</h3>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Email type styles"><table class="data-table data-table--type">
+        <caption>Each style name is shown at its real size</caption>
+        <thead><tr><th scope="col">Style</th><th scope="col">Size and weight</th><th scope="col">Used for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><div class="spec-title">Title</div></th><td>24px desktop, 20px mobile · SemiBold</td><td>Section titles: Rental details, Items in reservation, Booking summary</td></tr>
+          <tr><th scope="row"><div class="spec-total">Total</div></th><td>18px · Medium</td><td>The order total</td></tr>
+          <tr><th scope="row"><div class="spec-subtitle">Subtitle</div></th><td>16px · SemiBold</td><td>Headings inside a section, such as Cancellation policy</td></tr>
+          <tr><th scope="row"><div>Body, labels and prices</div></th><td>14px · Regular</td><td>Paragraphs, field labels, line-item prices, the booking status</td></tr>
+          <tr><th scope="row"><div class="spec-medium">Names, dates and details</div></th><td>14px · Medium</td><td>Names, dates, times and addresses</td></tr>
+          <tr><th scope="row"><div class="spec-medium">Buttons</div></th><td>14px · Medium</td><td>Every button</td></tr>
+          <tr><th scope="row"><div class="spec-footer">Footer</div></th><td>12px · Regular</td><td>Company details and legal links</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 class="heading heading--small">Colors</h3>
+      <p class="text-note">[Draft: current email colors. Contrast and the final palette still need approval.]</p>
+      <ul class="type-swatches" aria-label="Email colors">
+        <li style="--swatch: #029db1"><strong>Teal</strong><span>#029DB1</span><span>Brand, links, primary buttons</span></li>
+        <li style="--swatch: #f4fcfc"><strong>Teal light</strong><span>#F4FCFC</span><span>Highlighted backgrounds</span></li>
+        <li style="--swatch: #f2827f"><strong>Coral</strong><span>#F2827F</span><span>Accent buttons</span></li>
+        <li style="--swatch: #fdf6f6"><strong>Coral light</strong><span>#FDF6F6</span><span>Accent backgrounds</span></li>
+        <li style="--swatch: #334155"><strong>Text</strong><span>#334155</span><span>Headings and body</span></li>
+        <li style="--swatch: #64748b"><strong>Secondary text</strong><span>#64748B</span><span>Labels and captions</span></li>
+        <li style="--swatch: #e2e8f0"><strong>Divider</strong><span>#E2E8F0</span><span>Borders and lines</span></li>
+        <li style="--swatch: #eef1f4"><strong>Background</strong><span>#EEF1F4</span><span>Behind the email</span></li>
+        <li style="--swatch: #218838"><strong>Success</strong><span>#218838</span><span>Discounts and confirmations</span></li>
+      </ul>
+
+      <h3 class="heading heading--small">Accessibility still applies</h3>
+      <ul class="text-list">
+        <li><strong>Real text</strong> · No words inside images. Images may be blocked, and screen readers can’t read them.</li>
+        <li><strong>Alt text</strong> · Describe every meaningful image, such as “Travel crib set up in a guest room”. Leave it empty for decorative lines.</li>
+        <li><strong>Contrast</strong> · Text stays easy to see on its background.</li>
+        <li><strong>Mobile</strong> · Text sizes stay comfortable on small screens.</li>
+      </ul>
+
+      <h3 class="heading heading--small">Spacing</h3>
+      <p class="text-body">Every gap is a step on a 4px grid, so there are no in-between values to argue about.</p>
+      <ul class="type-spacing" aria-label="Spacing scale">
+        <li style="--size: 4px">4px</li>
+        <li style="--size: 8px">8px</li>
+        <li style="--size: 12px">12px</li>
+        <li style="--size: 16px">16px</li>
+        <li style="--size: 24px">24px</li>
+        <li style="--size: 32px">32px</li>
+      </ul>
+    </section>
+
+    <section class="section container" id="web">
+      <div class="section-label">WEB</div>
+      <h2 class="heading">The website tokens</h2>
+      <p class="text-body">Size names are separate from HTML headings. The heading tag says what the text is, so screen readers get a correct page outline. The size token says how big it looks. A section heading can use whatever size the layout needs without breaking the outline, and a size never has to be faked with the wrong tag.</p>
+      <div class="media-panel media-panel--placeholder cs-ar-banner">
+        <div><div class="text-label">Placeholder</div><p class="text-small">Website size tokens: fixed sizes for reading text, growing sizes for large text</p></div>
+      </div>
+      <p class="text-note">[Draft: token names and values, once defined.]</p>
+      <h3 class="heading heading--small">Rebuilt with only the tokens</h3>
+      <p class="text-body">I’m rebuilding four customer-facing pages to check that the tokens cover every case: Shopping, View Cart, View Shop and the checkout form. View Shop comes first, at my manager’s request.</p>
+      <div class="grid grid--four">
+        <figure>
+          <div class="media-panel media-panel--placeholder cs-ar-portrait">
+            <div><div class="text-label">Placeholder</div><p class="text-small">Shopping: screenshot or prototype link</p></div>
+          </div>
+          <figcaption class="media-caption">Shopping</figcaption>
+        </figure>
+        <figure>
+          <div class="media-panel media-panel--placeholder cs-ar-portrait">
+            <div><div class="text-label">Placeholder</div><p class="text-small">View Cart: screenshot or prototype link</p></div>
+          </div>
+          <figcaption class="media-caption">View Cart</figcaption>
+        </figure>
+        <figure>
+          <div class="media-panel media-panel--placeholder cs-ar-portrait">
+            <div><div class="text-label">Placeholder</div><p class="text-small">View Shop: screenshot or prototype link</p></div>
+          </div>
+          <figcaption class="media-caption">View Shop</figcaption>
+        </figure>
+        <figure>
+          <div class="media-panel media-panel--placeholder cs-ar-portrait">
+            <div><div class="text-label">Placeholder</div><p class="text-small">Checkout form: screenshot or prototype link</p></div>
+          </div>
+          <figcaption class="media-caption">Checkout form</figcaption>
+        </figure>
+      </div>
+      <p class="text-note">[Draft: work in progress.]</p>
+    </section>
+
+    <section class="section container" id="rollout">
+      <div class="section-label">ROLLOUT</div>
+      <h2 class="heading">Roll it out screen by screen, not with a rebuild.</h2>
+      <p class="text-body">The rule doesn’t require rewriting the legacy site. Each screen moves to it when it’s next updated.</p>
+      <ul class="text-list">
+        <li><strong>Email</strong> · My manager approved the live version. Templates adopt it the next time we update emails globally.</li>
+        <li><strong>Website</strong> · When a screen like View Shop is built and approved, it goes to the developers with the rules, and they follow them.</li>
+        <li><strong>QA</strong> · I still check in Chrome, but against the tokens instead of opinions. A size is either on the standard or it isn’t.</li>
+        <li><strong>Order</strong> · View Shop first, at my manager’s request. The other pages follow, with no fixed schedule yet.</li>
+      </ul>
+    </section>
+
+  </main>
+  <footer class="footer container"><a href="/workboard/">← Back to all work</a><span>Designed and built by Vicky Wang, with AI.</span><a href="/resume/?from=workboard">Resume</a></footer>
+
+  <dialog class="image-viewer" aria-label="Project image viewer">
+    <div class="viewer-toolbar"><span class="viewer-count" aria-live="polite"></span><button class="btn btn-quiet btn-icon btn-xs" type="button" data-close aria-label="Close image"><span aria-hidden="true">×</span></button></div>
+    <figure><img class="viewer-image" alt="">
+      <figcaption class="viewer-caption"></figcaption>
+    </figure>
+    <div class="viewer-navigation"><button class="btn btn-secondary btn-xs" type="button" data-prev>← Previous</button><button class="btn btn-secondary btn-xs" type="button" data-next>Next →</button></div>
+  </dialog>
+  <script src="/js/case-study.js?v=shared-gallery-opener" defer></script>
+</body>
+
+</html>

@@ -17,7 +17,7 @@
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
 
 
-  <link rel="stylesheet" href="/site.css?v=67">
+  <link rel="stylesheet" href="/site.css?v=79">
   <link rel="icon" href="/favicon.ico?v=charcoal-20261106" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=charcoal-20261106">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=charcoal-20261106">
@@ -51,13 +51,12 @@
       <p class="text-body">The providers who carry most of BabyQuip’s orders manage large catalogs, and every product type sat four steps deep. I replaced those four screens with two rows of filters. Providers choose a category, then a product type.</p>
       <div class="grid--metrics">
         <div>
-          <div class="metric">4 → 2</div>
-          <div class="outcome-description">clicks to reach a product type</div>
+          <div class="metric">9 → 0</div>
+          <div class="outcome-description">providers raising gear-management problems in the yearly survey</div>
         </div>
         <div>
-          <div class="metric">68%</div>
-          <div class="outcome-description">of 349 providers satisfied</div>
-          <p class="text-note">vs. 63% survey avg</p>
+          <div class="metric">3rd of 13</div>
+          <div class="outcome-description">how providers with the largest catalogs ranked it among 2025 updates</div>
         </div>
       </div>
       <figure class="case-hero">
@@ -123,6 +122,7 @@
       <div class="section-label">02 · PROBLEM</div>
       <h2 class="heading">Providers don’t come in to add one item and leave.</h2>
       <p class="text-body">They manage whole catalogs. Reaching one product type took four steps: category, subcategory, product type, View All. A different product type meant starting over. <strong>With 150 items, that becomes the job.</strong></p>
+      <p class="text-body">Providers reported similar problems managing gear in the 2024 survey.</p>
       <figure class="legacy-workflow" aria-label="Previous inventory workflow: four navigation steps before managing gear">
         <ol class="legacy-workflow-steps">
           <li class="legacy-workflow-step"><span class="legacy-workflow-number">01</span>
@@ -212,6 +212,7 @@
         <div>
           <h3 class="heading heading--small">1. Filters up front, and they stay</h3>
           <p class="text-body">Providers choose a category in the top row and a product type in the second. The matching inventory appears right below. The preview screen and View All are gone. Both rows stay on screen as you scroll, so switching product types never means going back to the top.</p>
+          <p class="text-body">4 clicks became 2 to reach any product type, and 1 to switch.</p>
           <figure>
             <div class="media-panel media-panel--flush"><img src="design_persistent_filter_1.gif" alt="Scrolling inventory with persistent category and product-type filters" width="2160" height="990" loading="lazy"></div>
           </figure>
@@ -256,30 +257,42 @@
 
     <section class="section container" id="impact">
       <div class="section-label">05 · RESULT</div>
-      <h2 class="heading">Four steps became two. Providers rated it above the survey average.</h2>
+      <h2 class="heading">The complaints stopped, and the busiest providers rated it near the top.</h2>
       <div class="result-pair">
-        <section class="result-panel" aria-labelledby="inventory-navigation-outcome">
-          <header>
-            <div class="text-label">NAVIGATION OUTCOME</div>
-            <h3 class="heading heading--small" id="inventory-navigation-outcome">How navigation changed</h3>
-          </header>
+        <section class="result-panel" aria-labelledby="inventory-complaints-title">
+          <h3 class="heading heading--small" id="inventory-complaints-title">Before and after</h3>
           <div>
-            <div class="metric">4 → 2</div>
-            <div class="outcome-description">clicks to reach a product type</div>
-            <p class="text-small">For a catalog with 40 product types, that’s 80 steps instead of 160 if each lookup starts from the full inventory.</p>
+            <div class="metric">9 → 0</div>
+            <p class="text-body">In the 2024 provider survey, 9 providers described being unable to move, organize or feature their gear, or losing their place after every edit. In 2025, none raised those problems in the same question.</p>
           </div>
+          <figure class="inventory-quotes">
+            <blockquote class="text-body">“I can't move my items to rent around.”</blockquote>
+            <blockquote class="text-body">“Easier to manage individual gear without leaving gear page and starting at the top again.”</blockquote>
+            <figcaption class="text-note"><em>Providers, 2024 survey</em></figcaption>
+          </figure>
+          <p class="text-note"><em>2024 and 2025 QP surveys, dashboard feedback: 9 of 274 comments, 0 of 80.</em></p>
         </section>
         <section class="result-panel" aria-labelledby="inventory-survey-title">
-          <header>
-            <div class="text-label">PROVIDER FEEDBACK · THREE MONTHS AFTER LAUNCH</div>
-            <h3 class="heading heading--small" id="inventory-survey-title">How providers rated Manage Gear</h3>
-          </header>
+          <h3 class="heading heading--small" id="inventory-survey-title">Who it worked for</h3>
           <div>
-            <div class="metric">68%</div>
-            <div class="outcome-description">of the 349 providers who rated Manage Gear were satisfied</div>
-            <p class="text-small">Compared with a 63% average across 13 updates.</p>
+            <div class="metric">3rd of 13</div>
+            <p class="text-body">Providers with the largest catalogs ranked Manage Gear 3rd among 13 updates in 2025. Top earners ranked it 5th, with 73% satisfied. Across all providers it ranked in the middle: 68% satisfied, 10% dissatisfied.</p>
           </div>
-          <p class="text-note">2025 QP Survey · Percentages rounded.</p>
+          <figure class="inventory-ranking">
+            <div class="inventory-rank-axis" aria-hidden="true">
+              <span data-rank="1">1</span>
+              <strong data-rank="3">3</strong>
+              <strong data-rank="5">5</strong>
+              <strong data-rank="8">8</strong>
+              <span data-rank="13">13</span>
+            </div>
+            <figcaption class="text-note">
+              <span>All providers: <strong>8th</strong></span> ·
+              <span>Top earners: <strong>5th</strong></span> ·
+              <span>Largest catalogs: <strong>3rd</strong></span>
+            </figcaption>
+          </figure>
+          <p class="text-note"><em>2025 QP Survey. Largest catalogs: 15+ cribs, 22 ratings. Top earners: $10K+ a month, 37 ratings.</em></p>
         </section>
       </div>
       <div class="section-divider">
