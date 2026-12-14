@@ -2443,6 +2443,10 @@
     grid-template-columns: var(--media-split-columns, minmax(0, 7fr) minmax(0, 3fr));
     gap: var(--space-6);
   }
+  /* A 2:1 width split gives wide and portrait frames equal heights. */
+  .grid--media-split--wide-portrait {
+    --media-split-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
   .grid--media-split--reverse {
     --media-split-columns: minmax(0, 3fr) minmax(0, 7fr);
     align-items: stretch;
