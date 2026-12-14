@@ -224,7 +224,7 @@
   .text-note {
     display: block;
     margin: var(--space-1) 0 0;
-    font-size: var(--text-xs);
+    font-size: var(--text-sm);
     line-height: var(--leading-compact);
     color: var(--ink-muted);
   }
@@ -933,6 +933,36 @@
   .card-copy > .text-action {
     margin-block-start: 14px;
   }
+  .workboard-landing a.card .card-copy {
+    display: grid;
+    flex-grow: 1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-4);
+  }
+  .workboard-landing .card-copy > :not(.result, .case-study-cue) {
+    grid-column: 1 / -1;
+  }
+  .workboard-landing a.card .result {
+    display: contents;
+  }
+  .workboard-landing .result strong {
+    grid-column: 1 / -1;
+    margin-top: var(--space-4);
+  }
+  .workboard-landing .card .result > .text-body {
+    grid-column: 1;
+    margin-top: var(--space-3);
+  }
+  .workboard-landing .card-copy > .case-study-cue {
+    grid-column: 2;
+    align-self: end;
+    margin: 0;
+  }
+  .workboard-landing a.card:is(:hover, :focus-visible) .case-study-cue {
+    background: color-mix(in srgb, var(--supply) 8%, var(--surface));
+    border-color: color-mix(in srgb, var(--supply) 45%, var(--line));
+    color: var(--supply-hover);
+  }
   .tall h3 {
     font-size: var(--text-2xl);
     margin-bottom: 0;
@@ -1378,6 +1408,10 @@
   .about-earlier strong {
     color: var(--ink);
     font-weight: var(--weight-heading);
+  }
+  .about-earlier .text-action {
+    color: var(--ink-muted);
+    font-weight: var(--weight-body);
   }
   .contact-grid-card .contact-content>#contact-heading:has(+ .contact-links) {
     margin-bottom: 0;
