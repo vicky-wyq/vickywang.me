@@ -9,3 +9,7 @@ Also follow @AGENTS.md and the Workboard styling notes in
 that open a contact modal, linked Workboard cards, distinct closing
 headings, and the public/private indexing metadata. Contact buttons and the links
 inside Design + AI were explicitly restored; do not remove them during synchronization.
+
+Always reuse existing tokens and components when possible. Check the TOKENS block
+and the shared components in `site/site.css` before adding a new value, class or
+pattern; only create something new when nothing existing fits.

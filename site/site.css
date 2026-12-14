@@ -2943,6 +2943,19 @@
     border: 0;
     outline: none;
   }
+  .image-viewer--scroll figure {
+    display: block;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-anchor: none;
+    overscroll-behavior: contain;
+  }
+  .image-viewer--scroll .viewer-image {
+    height: auto;
+  }
+  .image-viewer--scroll .viewer-caption {
+    margin-top: var(--space-4);
+  }
   .viewer-toolbar,
   .viewer-navigation {
     display: flex;
@@ -2980,17 +2993,17 @@
      Do not add margin classes in the HTML; change these values instead.
      ------------------------------------------------------------------ */
   figure { margin: 0; }
-  :is(.section, .section-divider, .stack > *, .grid > *, .grid--metrics > *, .rule-top):not(.grid, .stack) > * {
+  :is(.section, .section-divider, .stack > *, .grid > *, .grid--metrics > *, .rule-top):not(.grid, .stack, .media-comparison) > * {
     margin-block: 0;
   }
-  :is(.section, .section-divider, .stack > *, .grid > *, .grid--metrics > *, .rule-top):not(.grid, .stack) > * + * {
+  :is(.section, .section-divider, .stack > *, .grid > *, .grid--metrics > *, .rule-top):not(.grid, .stack, .media-comparison) > * + * {
     margin-top: var(--space-4);
   }
-  :is(.section, .section-divider, .stack > *, .grid > *, .grid--metrics > *, .rule-top):not(.grid, .stack) > * + :is(h3, .heading--small) {
+  :is(.section, .section-divider, .stack > *, .grid > *, .grid--metrics > *, .rule-top):not(.grid, .stack, .media-comparison) > * + :is(h3, .heading--small) {
     margin-top: var(--space-12);
   }
-  :is(.section, .section-divider, .stack > *, .grid > *, .grid--metrics > *, .rule-top):not(.grid, .stack) > * + :is(figure, .grid, .stack, .table-scroll, .media-panel, .result-pair, .metric-group, .section-divider, .takeaway, .type-compare, .type-swatches, .type-spacing),
-  :is(.section, .section-divider, .stack > *, .grid > *, .grid--metrics > *, .rule-top):not(.grid, .stack) > :is(figure, .grid, .table-scroll, .media-panel, .result-pair, .cluster, .type-compare, .type-swatches, .type-spacing) + * {
+  :is(.section, .section-divider, .stack > *, .grid > *, .grid--metrics > *, .rule-top):not(.grid, .stack, .media-comparison) > * + :is(figure, .grid, .stack, .table-scroll, .media-panel, .result-pair, .metric-group, .section-divider, .takeaway, .type-compare, .type-swatches, .type-spacing),
+  :is(.section, .section-divider, .stack > *, .grid > *, .grid--metrics > *, .rule-top):not(.grid, .stack, .media-comparison) > :is(figure, .grid, .table-scroll, .media-panel, .result-pair, .cluster, .type-compare, .type-swatches, .type-spacing) + * {
     margin-top: var(--space-8);
   }
   /* A label sits close to whatever it labels. */
@@ -3096,6 +3109,31 @@
     min-height: 0;
     max-height: 100%;
     object-fit: contain;
+  }
+  /* Keep long screenshots at their natural proportions inside a scrollable frame. */
+  .media-panel.media-panel--scroll {
+    --card-hover-scale: 1;
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .media-panel.media-panel--scroll img {
+    height: auto;
+    max-height: none;
+  }
+  .package-comparison-preview {
+    position: relative;
+  }
+  .package-comparison-arrow {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: var(--space-8);
+    text-align: center;
+    transform: translateY(-50%);
+    color: var(--ink-muted);
+    font-size: var(--text-2xl);
   }
   :is(.text-body, .text-list) {
     max-width: var(--reading-width);
@@ -3344,6 +3382,9 @@
     .inventory-wireframe-option { grid-template-rows: auto auto; grid-row: auto; gap: var(--space-4); }
   }
   @media (max-width: 900px) {
+    .package-comparison-arrow {
+      width: var(--space-6);
+    }
     .content-grid {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -3377,6 +3418,9 @@
     .type-compare { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 640px) {
+    .package-comparison-arrow {
+      display: none;
+    }
     .project-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .outcomes-grid {
       grid-template-columns: 1fr;

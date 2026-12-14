@@ -1,6 +1,7 @@
 (() => {
   const viewer = document.querySelector('.image-viewer');
   const image = viewer.querySelector('.viewer-image');
+  const figure = viewer.querySelector('figure');
   const caption = viewer.querySelector('.viewer-caption');
   const count = viewer.querySelector('.viewer-count');
   const previous = viewer.querySelector('[data-prev]');
@@ -14,12 +15,16 @@
   function show(index) {
     current = index;
     const source = sourceImage(gallery[current]);
+    const scrollable = Boolean(gallery[current].closest('.media-panel--scroll'));
+    viewer.classList.toggle('image-viewer--scroll', scrollable);
+    figure.tabIndex = scrollable ? 0 : -1;
     image.src = gallery[current].dataset.fullSrc || source.currentSrc || source.src;
     image.alt = gallery[current].dataset.fullAlt || source.alt;
     caption.textContent = image.alt;
     count.textContent = `${current + 1} / ${gallery.length}`;
     previous.disabled = current === 0;
     next.disabled = current === gallery.length - 1;
+    figure.scrollTo({ top: 0, behavior: 'instant' });
   }
   triggers.forEach(trigger => {
     if (trigger.matches('img')) {
