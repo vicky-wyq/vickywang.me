@@ -7,6 +7,24 @@
   in new pages. `./publish.sh` previews the upload and `./publish.sh --go` publishes
   `site/` as-is.
 
+## Structure — read before editing
+
+| Folder | What it is |
+| --- | --- |
+| `site/cases/` | The case studies. One copy, shared by every landing page. **Private:** the files live in `.private-content/cases/` (private repo) and `site/cases` is only a link to them. Never put case-study files in this public repo. |
+| `site/resume/` | The resume. One web page plus the PDFs made from it. |
+| `site/index.html` | The public landing, `/`. It never links to `/cases/`. |
+| `site/workboard/`, `site/workframe/` | Private landing pages (noindex). Only landing pages have versions. |
+
+- **Never copy case studies, the resume, `site.css` or `js/` into a landing folder.** A landing
+  links to `/cases/<name>/` and `/resume/?from=<landing>`.
+- X and "Back to all work" return to the landing the visitor came from. `site/js/controls.js`
+  handles this for links marked `data-home`, `data-resume` and `data-resume-pdf`.
+- **Resume:** edit only `site/resume/index.html`, then run `python3 scripts/build-resume-pdf.py`.
+  It makes three one-column PDFs with the same text and different portfolio links:
+  `resume.pdf` (vickywang.me, public), `Vicky_Wang_Resume_workboard.pdf` and
+  `Vicky_Wang_Resume_workframe.pdf`. Do not edit or add PDFs by hand.
+
 ## Landing page contract — read before editing
 
 There are two versions of the same landing design. Keep their layout, positioning,
@@ -16,7 +34,7 @@ unless the user explicitly requests a difference or a test-only experiment.
 | Rule | Public landing `/` | Workboard `/workboard/` |
 | --- | --- | --- |
 | Source | `site/index.html` | `site/workboard/index.html` |
-| Project cards | `<a href="#vrbo">` etc. that open the shared project contact modal (`#project-dialog`, titled from the card); no case-study URLs | Links to the corresponding Workboard case studies |
+| Project cards | `<a href="#vrbo">` etc. that open the shared project contact modal (`#project-dialog`, titled from the card); no case-study URLs | Links to the shared case studies in `/cases/` |
 | Card hover | Same as Workboard: project cards lift; Vrbo, Inventory, Packages, and Checkout swap to their before images without zooming | Clickable cards lift; Vrbo, Inventory, Packages, and Checkout swap to their before images without zooming |
 | Design + AI | Opens the AI modal; `#ai` opens it directly | Same modal and behavior |
 | Resume | Working `/resume/` links | Working `/resume/` links |

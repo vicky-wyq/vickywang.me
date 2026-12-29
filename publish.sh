@@ -15,13 +15,14 @@ source .environment.sh
 DOMAIN="vickywang.me"
 
 # Finished case studies. Add a folder name here when a case study is done.
+# They live in site/cases/ and are shared by every landing page.
 PUBLISHED_CASES=(
-  bq_b2c_vrbo
-  bq_b2b_inventory_management
-  bq_b2c_checkout
-  bq_b2b_package
-  bq_b2b_provider_app
-  byp_provider_platform
+  vrbo
+  inventory
+  checkout
+  packages
+  provider-app
+  bookyourpet
 )
 
 # Allowlist: only these paths are published. Everything else in site/ stays local.
@@ -51,10 +52,11 @@ FILTERS=(
   --include "photo_profile_avatar.png"
   --include "project_images/*"      # landing card images
   --include "thumbnails/*"
-  --include "workboard/index.html"    # new hub (noindex)
+  --include "workboard/*"             # landing page (noindex)
+  --include "workframe/*"             # landing page (noindex)
 )
 for case_name in "${PUBLISHED_CASES[@]}"; do
-  FILTERS+=(--include "workboard/$case_name/*")
+  FILTERS+=(--include "cases/$case_name/*")
 done
 FILTERS+=(--exclude "*.md" --exclude "*.DS_Store")
 

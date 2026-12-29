@@ -9,6 +9,8 @@ Before editing either landing page, read the **Landing page contract** in
   Workboard retains its case-study links and hover. Preserve the contact and AI-modal links.
 - All final card images belong directly in `site/images/`, shared by both pages.
 - `site/` is the site (plain HTML, no build). Preserve unrelated user edits.
-- See `site/workboard/README.md` for case-study styling rules.
+- Case studies live once in `site/cases/` and the resume once in `site/resume/`. Never copy
+  them into a landing folder; see **Structure** in README.md.
+- See `site/cases/README.md` for case-study styling rules.
 - Colors: only use tokens from the COLOR block at the top of `site/site.css`; no hex
   values in rules and no new grays. See **Color rules** in README.md.

@@ -16,14 +16,14 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/site.css?v=107">
+  <link rel="stylesheet" href="/site.css?v=112">
   <link rel="icon" href="/favicon.ico?v=charcoal-20261106" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=charcoal-20261106">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=charcoal-20261106">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=charcoal-20261106">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=charcoal-20261106">
   <link rel="manifest" href="/site.webmanifest?v=charcoal-20261106">
-  <script src="/js/controls.js?v=project-dialog" defer></script>
+  <script src="/js/controls.js?v=home-link" defer></script>
 <script src="/analytics.js?v=production-hosts" defer></script>
 </head>
 
@@ -31,8 +31,8 @@
 
   <header class="nav">
     <div class="container nav-inner case-header">
-      <nav class="case-nav" aria-label="Resume actions"><a href="/resume/resume.pdf?v=3250a2e11ce7" target="_blank" rel="noopener">Download PDF</a></nav>
-      <a class="case-close" href="/" aria-label="Close resume and return to all work" title="Back to all work"><span aria-hidden="true">×</span></a>
+      <nav class="case-nav" aria-label="Resume actions"><a data-resume-pdf href="/resume/resume.pdf?v=adb479dead5a" target="_blank" rel="noopener">Download PDF</a></nav>
+      <a class="case-close" data-home href="/" aria-label="Close resume and return to all work" title="Back to all work"><span aria-hidden="true">×</span></a>
     </div>
   </header>
   <main id="main-content">
@@ -71,8 +71,8 @@
               </div>
               <div class="outcome-item" data-side="supply">
                 <dt>Inventory · Supply</dt>
-                <dd class="outcome-value">4 → 2</dd>
-                <dd class="outcome-description">clicks to find a product type</dd>
+                <dd class="outcome-value">9 → 0</dd>
+                <dd class="outcome-description">providers raising gear-management problems in the yearly survey</dd>
               </div>
             </dl>
           </section>
@@ -102,15 +102,14 @@
                 <h3>BabyQuip <span>— Senior User Experience Designer</span></h3>
                 <span class="resume-job-date entry-date">Oct 2024 – Present · Full-time</span>
               </div>
-              <p class="resume-job-summary entry-summary">Design across consumer booking and provider operations, working cross-functionally with product, engineering and partners.</p>
               <ul class="resume-job-list entry-list">
-                <li><span><strong>Vrbo partner integration:</strong> Redesigned mobile entry, shopping, pricing clarity and provider selection. Vrbo mobile travelers reaching shopping doubled from 16.8% to 34.2% (GA4, October 2025 vs. October 2026), matching other mobile visitors.</span></li>
-                <li><span><strong>Airbnb partner integration:</strong> Redesigned the BabyQuip flow inside Airbnb to meet Airbnb's launch bar: replaced "starting from" prices with full pricing, fees included, from shopping through checkout, and cut 1–2 screens by using the guest's Airbnb trip details. Launched Dec 2026.</span></li>
-                <li><span><strong>Inventory management:</strong> Cut navigation to any product type from four clicks to two for high-volume providers. Gear-management complaints in the yearly provider survey dropped from 9 to none, and providers with the largest catalogs ranked it 3rd of 13 updates in 2025.</span></li>
+                <li><span><strong>Vrbo partner integration:</strong> Booked a Vrbo trip myself to see why travelers left before seeing gear. Replaced the full-screen trip form with details carried over from Vrbo, editable in place. The full redesign doubled mobile travelers reaching shopping, from 16.8% to 34.2% (GA4, Oct 2025 vs. Oct 2026).</span></li>
+                <li><span><strong>Airbnb partner integration:</strong> Shortened the BabyQuip flow inside Airbnb: guests start at shopping with no sign-in, and add-ons and cart share one page. Removed “from” prices to meet pricing rules, so guests first see prices at provider selection, with a total that includes fees. Launched Dec 2026.</span></li>
+                <li><span><strong>Inventory management:</strong> Asked to add a separate tab for unlisted gear, I also proposed one workspace, which the team chose. Two rows of filters replaced four screens for providers with about 150 items. Survey complaints about managing gear went from 9 to 0.</span></li>
+                <li><span><strong>Checkout:</strong> Got a required marketing question moved from before payment to after booking. It shipped in a redesign that raised mobile checkout completion from 77% to 80%.</span></li>
+                <li><span><strong>Packages:</strong> Designed the provider-side package system: shared templates providers adopt with their own gear, a dedicated workspace, and migration that kept custom packages. From the March launch to December 2026, providers with a standard package rose from 27% to 39%, and with any package from 44% to 50%.</span></li>
+                <li><span><strong>Provider mobile app:</strong> Designed BabyQuip’s first provider app for reservations, customer messages, calendar planning, and urgent updates away from a desk. Launched Dec 2026 on iOS and Android.</span></li>
                 <li><span><strong>Mobility launch:</strong> Designed a new mobility category across the partner portal and super admin, a higher-risk category than baby gear, including AI validation of listing titles, brands, models and images.</span></li>
-                <li><span><strong>Provider mobile app:</strong> Designed BabyQuip's first provider app for reservations, customer messages, calendar planning, and urgent updates away from a desk. Launched Dec 2026 on iOS and Android.</span></li>
-                <li><span><strong>Checkout:</strong> Moved sign-in to the start of checkout and removed repeated steps. Mobile checkout completion rose from 77% to 80%.</span></li>
-                <li><span><strong>Packages:</strong> Designed the provider-side package system: shared templates providers adopt with their own gear, a dedicated workspace, and migration that kept custom packages. 28% of active providers offered a standard package within two weeks of the March 2026 launch.</span></li>
               </ul>
             </article>
 
@@ -122,7 +121,7 @@
               <ul class="resume-job-list entry-list">
                 <li><span>Sole designer for a B2B subscription platform for pet-care businesses, working directly with the CTO and CEO on service setup, scheduling, and booking.</span></li>
                 <li><span>Redesigned service setup so providers could configure offerings flexibly; task completion in usability testing rose from 0% to 32%.</span></li>
-                <li><span>Designed one booking system that supports multiple business types within a shared calendar and pricing model.</span></li>
+                <li><span>Designed one booking system for multiple business types with a shared calendar and pricing model.</span></li>
               </ul>
             </article>
 
@@ -132,7 +131,7 @@
                 <span class="resume-job-date entry-date">Aug 2023 – Jan 2024 · Part-time contract</span>
               </div>
               <ul class="resume-job-list entry-list">
-                <li><span>Led 0→1 design of an admin panel for user management and sales operations, partnering with PMs and engineers to define core workflows and system structure.</span></li>
+                <li><span>Led 0 to 1 design of an admin panel for user management and sales operations, partnering with PMs and engineers to define core workflows and system structure.</span></li>
                 <li><span>Designed patient-facing decision flows, including a cost-benefit calculator and key marketing journeys, to clarify subscription options.</span></li>
               </ul>
             </article>
@@ -159,14 +158,14 @@
           <button type="button" class="btn btn-sm btn-secondary" id="copy-email" data-email="vickyw.design@gmail.com">Copy email</button>
           <a href="https://www.linkedin.com/in/vicky-wyq/" class="btn btn-sm btn-secondary">LinkedIn</a>
           <a href="https://github.com/vicky-wyq" class="btn btn-sm btn-secondary">GitHub</a>
-          <a href="/resume/resume.pdf?v=3250a2e11ce7" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Download PDF ↓</a>
+          <a data-resume-pdf href="/resume/resume.pdf?v=adb479dead5a" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Download PDF ↓</a>
           <span id="copy-email-status" class="text-small" role="status" aria-live="polite"></span>
         </div>
       </div>
     </section>
 
   </main>
-  <footer class="footer container"><a href="/">← Back to all work</a><span>Designed and built by Vicky Wang, with AI.</span></footer>
+  <footer class="footer container"><a data-home href="/">← Back to all work</a><span>Designed and built by Vicky Wang, with AI.</span></footer>
 </body>
 
 </html>

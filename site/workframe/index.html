@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Vicky Wang · Product Designer</title>
+  <meta name="description" content="I design both sides of a marketplace: what renters see and what providers run.">
+
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
+
+  <link rel="icon" href="/favicon.ico?v=charcoal-20261106" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=charcoal-20261106">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=charcoal-20261106">
+
+  <link rel="stylesheet" href="/site.css?v=112">
+  <link rel="stylesheet" href="./workframe.css?v=80">
+  <script src="/js/controls.js?v=home-link" defer></script>
+  <script src="./workframe.js?v=44" defer></script>
+  <script src="/analytics.js?v=production-hosts" defer></script>
+</head>
+
+<body class="workframe">
+  <!-- The case-study arrow. -->
+  <svg class="vs-sprite" aria-hidden="true" focusable="false">
+      <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    </svg>
+  <main>
+    <!-- The first screen: headline, then both sides of the marketplace. From 1200px wide
+         (with motion) workframe.js plays the arrival once. -->
+    <section class="tour" id="work" aria-labelledby="tour-title">
+      <div class="tour-pin">
+        <header class="topbar">
+          <a class="brand" href="#work">Vicky Wang <span>· Product Designer</span></a>
+          <nav class="index" aria-label="Site">
+            <a href="#about">About</a><a href="#contact">Contact</a><a href="/resume/?from=workframe">Resume</a>
+          </nav>
+        </header>
+
+        <div class="map">
+          <div class="map-head">
+            <p class="map-intro"><img class="map-avatar" src="/workframe/landing-images/photo_profile_avatar.png?v=1" width="528" height="528" alt="Vicky Wang" decoding="async">Senior UX Designer at BabyQuip, a baby gear rental marketplace.</p>
+            <h1 class="map-title" id="tour-title">I design <strong class="map-both">both sides</strong> of a marketplace<span class="map-stop">.</span></h1>
+          </div>
+
+          <p class="map-side map-side--renter">What renters see<span class="map-side-stop" aria-hidden="true">.</span></p>
+          <!-- Each card: its name, the problem, the result and case-study link, then a small diagram of the idea.
+               On hover the problem gives way to what changed, in the same spot. -->
+          <article class="spot spot--renter" id="vrbo" aria-labelledby="vrbo-name">
+            <a class="spot-case" href="/cases/vrbo/" tabindex="-1" aria-hidden="true"></a>
+            <div class="spot-label">
+              <h2 class="spot-name" id="vrbo-name">Vrbo partner integration</h2>
+              <div class="spot-story">
+                <p class="spot-problem">Travelers picked gear in Vrbo, then had to pick it again.</p>
+                <p class="spot-insight">Travelers land on the gear they picked, with their trip details.</p>
+              </div>
+              <p class="spot-result"><strong>17% → 34%</strong> <span>of Vrbo mobile visitors start shopping</span></p>
+              <a class="spot-cta" href="/cases/vrbo/" aria-describedby="vrbo-name">View case study<svg class="spot-cta-icon" aria-hidden="true" focusable="false"><use href="#ic-arrow"/></svg></a>
+            </div>
+
+            <div class="spot-visual">
+              <img class="spot-art" src="/workframe/landing-images/diagram_vrbo.svg?v=1" width="176" height="116" alt="" decoding="async">
+            </div>
+          </article>
+          <article class="spot spot--renter" id="checkout" aria-labelledby="checkout-name">
+            <a class="spot-case" href="/cases/checkout/" tabindex="-1" aria-hidden="true"></a>
+            <div class="spot-label">
+              <h2 class="spot-name" id="checkout-name">Checkout redesign</h2>
+              <div class="spot-story">
+                <p class="spot-problem">Renters had to answer a marketing question before they could pay.</p>
+                <p class="spot-insight">Fewer questions before payment, so more renters finish checkout.</p>
+              </div>
+              <p class="spot-result"><strong>77% → 80%</strong> <span>mobile web checkout completion</span></p>
+              <a class="spot-cta" href="/cases/checkout/" aria-describedby="checkout-name">View case study<svg class="spot-cta-icon" aria-hidden="true" focusable="false"><use href="#ic-arrow"/></svg></a>
+            </div>
+            <div class="spot-visual">
+              <img class="spot-art" src="/workframe/landing-images/diagram_checkout.svg?v=1" width="176" height="116" alt="" decoding="async">
+            </div>
+          </article>
+
+          <p class="map-side map-side--provider">What providers run<span class="map-side-stop" aria-hidden="true">.</span></p>
+          <article class="spot spot--provider" id="inventory" aria-labelledby="inventory-name">
+            <a class="spot-case" href="/cases/inventory/" tabindex="-1" aria-hidden="true"></a>
+            <div class="spot-label">
+              <h2 class="spot-name" id="inventory-name">Inventory management</h2>
+              <div class="spot-story">
+                <p class="spot-problem">Busy providers with about 150 items started over for each type of gear.</p>
+                <p class="spot-insight">All their gear is on one page now, with filters that stay in place.</p>
+              </div>
+              <p class="spot-result"><strong>9 → 0</strong> <span>providers raising gear&#8209;management problems in the yearly survey</span></p>
+              <a class="spot-cta" href="/cases/inventory/" aria-describedby="inventory-name">View case study<svg class="spot-cta-icon" aria-hidden="true" focusable="false"><use href="#ic-arrow"/></svg></a>
+            </div>
+            <div class="spot-visual">
+              <img class="spot-art" src="/workframe/landing-images/diagram_inventory.svg?v=1" width="176" height="116" alt="" decoding="async">
+            </div>
+          </article>
+          <article class="spot spot--provider" id="packages" aria-labelledby="packages-name">
+            <a class="spot-case" href="/cases/packages/" tabindex="-1" aria-hidden="true"></a>
+            <div class="spot-label">
+              <h2 class="spot-name" id="packages-name">Standardized rental bundles</h2>
+              <div class="spot-story">
+                <p class="spot-problem">Every provider built bundles their own way, from a blank form.</p>
+                <p class="spot-insight">Providers adopt standard templates and keep their custom bundles.</p>
+              </div>
+              <p class="spot-result"><strong>26.6% → 38.9%</strong> <span>of providers with a standard package (launch → Dec 2026)</span></p>
+              <a class="spot-cta" href="/cases/packages/" aria-describedby="packages-name">View case study<svg class="spot-cta-icon" aria-hidden="true" focusable="false"><use href="#ic-arrow"/></svg></a>
+            </div>
+            <div class="spot-visual">
+              <img class="spot-art" src="/workframe/landing-images/diagram_package.svg?v=1" width="176" height="116" alt="" decoding="async">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="ai" aria-labelledby="ai-heading">
+      <p class="block-label">Design + AI</p>
+      <h2 class="block-heading" id="ai-heading">I set the direction. AI speeds up the rest.</h2>
+      <p class="text-body">This site: hand-coded in 2020, rebuilt with AI in 2026 on shared tokens.</p>
+      <button class="btn btn-sm btn-secondary" type="button" data-open-dialog="ai-dialog" aria-haspopup="dialog">See how I split the work</button>
+    </section>
+
+    <section class="block" id="about" aria-labelledby="about-heading">
+      <p class="block-label">About</p>
+      <h2 class="block-heading" id="about-heading">I trained as an architect.</h2>
+      <p class="text-body">A building only works when structure, circulation and budget work together. Marketplaces are the same: provider tools, booking flows and partner integrations have to agree.</p>
+      <p class="block-label block-label--sub">Earlier: BookYourPet · UX Designer, 2021–24</p>
+      <p class="text-body">Sole designer for a B2B subscription platform for pet-care businesses, covering service setup, scheduling and booking. <a class="text-action" href="/cases/bookyourpet/">How I simplified the setup</a></p>
+    </section>
+
+    <section class="block" id="contact" aria-labelledby="contact-heading">
+      <p class="block-label">Contact</p>
+      <h2 class="block-heading" id="contact-heading">Looking for my next product design role.</h2>
+      <div class="contact-links">
+        <button class="btn btn-sm btn-primary" id="copy-email" type="button" data-email="vickyw.design@gmail.com">Copy email</button>
+        <a class="text-action" href="https://www.linkedin.com/in/vicky-wyq/">LinkedIn</a>
+        <a class="text-action" href="https://github.com/vicky-wyq">GitHub</a>
+        <a class="text-action" href="/resume/?from=workframe">Resume</a>
+        <span id="copy-email-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2020–2026 Vicky Wang</span><span>Designed and built by Vicky Wang, with AI.</span>
+  </footer>
+
+  <dialog id="ai-dialog" aria-labelledby="ai-title">
+    <button class="close" type="button" aria-label="Close Design and AI details"><span aria-hidden="true">×</span></button>
+    <p class="block-label">How I work with AI</p>
+    <h2 id="ai-title">I use AI at every stage, differently each time.</h2>
+    <p class="text-body">I think the problem through and set the direction before asking AI to challenge it or work through the details.</p>
+    <h3>How I split the work</h3>
+    <table class="split">
+      <thead><tr><th scope="col">Area</th><th scope="col">I lead</th><th scope="col">AI helps</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Frame</th><td>Set the direction</td><td>Check my thinking for gaps</td></tr>
+        <tr><th scope="row">System</th><td>Bring business constraints and legacy context</td><td>Surface common marketplace patterns</td></tr>
+        <tr><th scope="row">Detail</th><td>Pick one and cut the rest</td><td>Generate options quickly</td></tr>
+        <tr><th scope="row">Evidence</th><td>Build the funnels and cross-check sources</td><td>Pull data outside analytics</td></tr>
+        <tr><th scope="row">Build</th><td>Set the design tokens</td><td>Write markup and styles</td></tr>
+      </tbody>
+    </table>
+    <p class="text-body">I move between these in any order. Sometimes a small detail changes the whole system. If explaining the context takes longer than doing the work, I do it myself.</p>
+    <h3>What I catch</h3>
+    <ul class="text-list">
+      <li>Advice that fits a generic marketplace but not this one</li>
+      <li>Too much small text, and the main point under-emphasized</li>
+      <li>Numbers I haven’t checked against a second source</li>
+      <li>Hard-coded values and styles that drift from the tokens</li>
+    </ul>
+    <p class="text-body">AI optimizes for making everything clear. Someone still has to decide what to leave out.</p>
+    <p class="text-body"><strong>This site is one example.</strong> Hand-coded in 2020, rebuilt with AI in 2026. Shared type, color, and spacing tokens keep the pages consistent.</p>
+    <a class="text-action" href="https://github.com/vicky-wyq/vickywang.me">GitHub</a>
+  </dialog>
+</body>
+</html>

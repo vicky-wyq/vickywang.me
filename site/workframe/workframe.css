@@ -1,0 +1,322 @@
+/* Workframe landing (test concept).
+   Every color, size, space and radius comes from the TOKENS in /site.css.
+   Buttons, links, focus and the dialog close button are the shared ones.
+
+   Type: five roles, defined once below, the same size in every layout.
+
+   1. Page and type roles   2. Landing: one column on phones, two from 640px, one row of
+   four from 1200px (the main site's desktop width; see the @media blocks at the end)
+   3. Sections   4. Dialog */
+
+/* ---------- 1. Page ---------- */
+
+body.workframe {
+  /* Type roles. Each grows with the window between two TYPE SCALE tokens. */
+  --type-display: var(--text-hero);                              /* the headline; from 640px, 12% above the case-study titles */
+  --type-section: clamp(var(--text-xl), 1.9vw, var(--text-4xl)); /* What renters see, What providers run */
+  --type-title: clamp(var(--text-lg), 1.3vw, var(--text-2xl));   /* project names */
+  --type-body: clamp(var(--text-md), 1.1vw, var(--text-xl));     /* results, the intro line */
+  --type-small: var(--text-sm);                                  /* nav, labels over the phone */
+  /* The landing grows with the window up to this width, its text with it, so a large
+     screen looks like a laptop, only larger. */
+  --landing-width: 1920px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-body);
+  -webkit-font-smoothing: antialiased;
+}
+:where(body.workframe) :where(h1, h2, h3, p) { margin: 0; } /* no specificity: shared .text-body margins win */
+
+/* ---------- 2. Landing, stacked ---------- */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding: var(--nav-padding) max(var(--gutter), calc((100% - var(--landing-width)) / 2)); /* lines up with the landing */
+}
+.brand {
+  color: var(--ink);
+  font-size: var(--text-md);
+  font-weight: var(--weight-heading);
+  text-decoration: none;
+}
+.brand span { display: none; color: var(--ink-muted); font-weight: var(--weight-body); } /* phones: just the name, so the nav fits beside it */
+.index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  font-size: var(--type-small);
+  font-weight: var(--weight-label);
+}
+.index a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.index a:hover { color: var(--ink); text-decoration: underline; }
+
+.map {
+  display: grid;
+  gap: var(--space-4) var(--gap-projects);
+  max-width: var(--landing-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--gutter) var(--section-space);
+}
+.map-head { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); } /* the intro sits close to the headline */
+.map-intro {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 56ch;
+  font-size: var(--type-body);
+  line-height: var(--leading-compact);
+  color: var(--ink-muted);
+}
+/* The photo leads the intro, like a byline: who, then what. */
+.map-avatar {
+  flex: none;
+  width: var(--space-10);
+  height: var(--space-10);
+  border-radius: 50%;
+}
+/* The headline in regular weight, so "both sides" (semibold) carries it. */
+.map-title {
+  max-width: 22ch;
+  font: var(--weight-body) var(--type-display)/var(--leading-display) var(--font-sans);
+  letter-spacing: var(--tracking-title);
+  text-wrap: balance;
+}
+.map-both { font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); white-space: nowrap; } /* phones: never split across lines */
+.map-side {
+  margin-top: var(--space-6);
+  font: var(--weight-label) var(--type-section)/var(--leading-title) var(--font-sans); /* a step under the headline's "both sides" */
+  letter-spacing: var(--tracking-title);
+}
+.map-side--renter { color: var(--demand); }
+.map-side--provider { color: var(--supply); }
+/* Arrival (1200px and up, with motion): the first screen opens in one shared, quiet tint. The headline's full stop hops to
+   the end of each side's heading and that side lights up: heading, cards, drawings, numbers.
+   Then it hops back. The stops are boxes of 1em so workframe.js can map one onto another; each
+   heading's stop only marks where the hop lands. */
+.map-stop,
+.map-side-stop { display: inline-block; line-height: 1; }
+.map-side-stop { visibility: hidden; }
+.map-side { transition: color 500ms ease; }
+.is-arriving .map-side:not(.is-inked) { color: var(--ink); }
+.is-arriving .spot:not(.is-inked) { background: var(--landing-card-bg); } /* the same tint for both sides */
+.is-arriving .spot:not(.is-inked) .spot-art { filter: grayscale(0.75); }  /* a hint of color left */
+.is-arriving .spot:not(.is-inked) .spot-result strong { color: var(--ink); }
+/* Where the stop lands: one ring that spreads and fades (workframe.js places and plays it). */
+.arrive-ring {
+  position: fixed;
+  z-index: 3;
+  width: var(--space-12);
+  height: var(--space-12);
+  margin: calc(var(--space-12) / -2) 0 0 calc(var(--space-12) / -2);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* A card: its picture on top, then the name, the result and the case-study link.
+   The picture sits above the text so every card's name starts on the same line. */
+.spot {
+  --side: var(--demand);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--demand-bg);
+  overflow: hidden;
+}
+.spot--provider { --side: var(--supply); background: var(--supply-bg); }
+.spot-label {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  max-width: 100%;
+  padding: var(--space-6); /* from 640px, more room between the diagram and the name */
+  transform-origin: 0 100%;
+}
+.spot-name {
+  font: var(--weight-heading) var(--type-title)/var(--leading-title) var(--font-sans);
+  letter-spacing: var(--tracking-title);
+  text-wrap: balance;
+}
+/* The problem, in ink so it reads before the result. On hover (or keyboard focus) it gives way
+   to what changed. Both share one grid cell, as tall as the longer, so nothing below moves. */
+.spot-story { display: grid; margin-top: var(--space-2); font-size: var(--type-body); line-height: var(--leading-compact); color: var(--ink); text-wrap: pretty; }
+.spot-story > * { grid-area: 1 / 1; }
+.spot-story + .spot-result { margin-top: var(--space-3); }
+.spot-problem { transition: opacity 180ms ease 100ms; }
+.spot-insight { opacity: 0; transform: translateY(6px); transition: opacity 120ms ease, transform 120ms ease; }
+.spot:has(.spot-case:hover, .spot-cta:focus-visible) .spot-problem { opacity: 0; transition: opacity 120ms ease; }
+.spot:has(.spot-case:hover, .spot-cta:focus-visible) .spot-insight { opacity: 1; transform: none; transition: opacity 220ms ease 100ms, transform 220ms ease 100ms; }
+/* The result reads as one sentence that starts with the number, bold in the side color. */
+.spot-result { margin-top: var(--space-2); font-size: var(--type-body); line-height: var(--leading-compact); color: var(--ink-muted); text-wrap: balance; }
+.spot-result strong { font-weight: var(--weight-heading); white-space: nowrap; color: var(--side); transition: color 500ms ease; }
+/* View case study: the card's one visible action, plain text and an arrow that nudges on hover. */
+.spot-cta {
+  position: relative;
+  z-index: 2; /* above the card link, so it also works where the card is not a link */
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  font-size: var(--type-small);
+  font-weight: var(--weight-label);
+  color: var(--ink);
+  text-decoration: none;
+}
+.spot-cta-icon {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--card-image-transition);
+}
+:is(.spot:has(.spot-case:hover), .spot-cta:is(:hover, :focus-visible)) .spot-cta-icon { transform: translateX(4px); }
+
+/* Each card's picture area, on top: a small diagram of the idea. Stacked, it is a short band
+   so the name and problem show without scrolling past a large picture, and the drawing keeps
+   one size however wide the card gets. */
+.spot-visual {
+  order: -1;
+  position: relative;
+  aspect-ratio: 12 / 5;
+  pointer-events: none;
+}
+.spot-art {
+  position: absolute;
+  top: var(--space-6);
+  left: 0;
+  right: 0;
+  width: min(68%, calc(var(--space-20) * 3));
+  height: calc(100% - var(--space-6));
+  margin-inline: auto;
+  object-fit: contain;
+  transition: filter 500ms ease;
+}
+
+.vs-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* The whole card links to its case study (for the pointer; keyboards and screen readers
+   use View case study). */
+.spot-case {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.spot-cta { pointer-events: none; } /* the card link takes the click and the hover */
+.spot--renter:has(.spot-case:hover, .spot-cta:focus-visible) { background: var(--demand-bg-deep); }
+.spot--provider:has(.spot-case:hover, .spot-cta:focus-visible) { background: var(--supply-bg-deep); }
+/* Cards lift like the Workboard cards. */
+.spot { transition: transform var(--card-image-transition), box-shadow var(--card-image-transition), background-color var(--card-image-transition); }
+.spot:has(.spot-case:hover, .spot-cta:focus-visible) {
+  box-shadow: 0 16px 32px -12px var(--shadow-strong), 0 4px 10px var(--shadow);
+  transform: translateY(-6px);
+}
+
+/* ---------- 3. Sections ---------- */
+
+.block {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+  padding: var(--section-space) var(--gutter);
+  border-top: 1px solid var(--line);
+}
+.block-label {
+  margin-bottom: var(--space-3);
+  font: var(--font-caption);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.block-label--sub { margin-top: var(--space-8); }
+.block-heading {
+  margin-bottom: var(--space-4);
+  font: var(--font-heading);
+  letter-spacing: var(--tracking-heading);
+}
+.contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-8) var(--gutter);
+  border-top: 1px solid var(--line);
+  font: var(--font-caption);
+  color: var(--ink-muted);
+}
+
+/* ---------- 4. Dialog ---------- */
+
+#ai-dialog {
+  width: min(var(--reading-width), calc(100% - 2 * var(--space-4)));
+  max-height: calc(100svh - 2 * var(--space-8));
+  padding: var(--space-10);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  overflow: auto;
+}
+#ai-dialog::backdrop { background: var(--backdrop); }
+#ai-dialog .close { float: right; margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) 0 0; }
+#ai-dialog h2 { margin-bottom: var(--space-4); font: var(--font-heading); letter-spacing: var(--tracking-heading); }
+#ai-dialog h3 { margin: var(--space-8) 0 var(--space-3); font: var(--font-caption); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--ink-muted); }
+.split { width: 100%; margin-bottom: var(--space-4); border-collapse: collapse; font-size: var(--text-sm); line-height: var(--leading-compact); }
+.split :is(th, td) { padding: var(--space-3) var(--space-3) var(--space-3) 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.split thead th { border-top: 0; font: var(--font-caption); color: var(--ink-muted); }
+.split tbody th { font-weight: var(--weight-heading); }
+.split td:last-child { color: var(--ink-muted); }
+
+@media (min-width: 640px) {
+  body.workframe { --type-display: calc(var(--text-fluid-lg) * 1.12); }
+  .brand span { display: inline; }
+  .map-both { white-space: normal; } /* room to break where the balance looks best */
+  .map { grid-template-columns: 1fr 1fr; padding-top: var(--space-8); }
+  .map-head { margin-bottom: var(--space-8); }
+  .map-head, .map-side { grid-column: 1 / -1; }
+  .spot-label { padding-top: var(--space-8); }
+}
+
+/* One row: renters on the left, providers on the right, a wider gap between the two sides.
+   Lined up with the top bar; a short window scrolls instead of shrinking the cards. */
+@media (min-width: 1200px) {
+  .map { grid-template-columns: 1fr 1fr var(--space-4) 1fr 1fr; column-gap: var(--space-6); padding-top: var(--space-12); } /* 64px between the sides; air above the headline */
+  .map-head { grid-row: 1; margin-bottom: var(--space-12); }
+  .map-intro, .map-title { max-width: none; } /* the headline on one line */
+  .map-side { grid-row: 2; margin-top: 0; }
+  .map-side--renter { grid-column: 1 / 3; }
+  .map-side--provider { grid-column: 4 / -1; }
+  .spot { grid-row: 3; }
+  #vrbo { grid-column: 1; }
+  #checkout { grid-column: 2; }
+  #inventory { grid-column: 4; }
+  #packages { grid-column: 5; }
+  .spot-visual { aspect-ratio: 16 / 9; }
+  .spot-art { width: 68%; } /* about a quarter larger than the 54% it was */
+}
+
+@media (max-width: 760px) {
+  #ai-dialog { padding: var(--space-6); }
+}

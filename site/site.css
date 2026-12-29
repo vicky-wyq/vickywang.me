@@ -142,6 +142,7 @@
   --control-height-sm: 44px;
   --control-height-xs: 34px;
   --transition: 150ms ease;
+  --transition-slide: 300ms cubic-bezier(.2, .7, .2, 1);
   --radius: 22px;
   --gutter: clamp(24px, 6vw, 72px);
   --font-sans: "General Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -149,6 +150,11 @@
   --radius-pill: 999px;
   --phone-frame-radius: 36px;
   --phone-screen-radius: 31px;
+  --phone-frame-inset: 5px;
+  /* Preserve the 220px phone's proportions as each preview resizes. */
+  --phone-frame-radius-fluid: 16.3636cqw;
+  --phone-frame-inset-fluid: 2.2727cqw;
+  --vrbo-screen-radius-ratio: calc(49 / 377);
 }
 
 /* Color palette shared by the landing pages and the local design preview. */
@@ -919,6 +925,7 @@
     background: var(--supply-bg);
   }
   .vrbo,
+  .airbnb,
   .checkout {
     background: var(--demand-bg);
   }
@@ -1058,7 +1065,7 @@
   .vrbo .media picture {
     display: block;
   }
-  .vrbo .media > :is(picture, .comparison-images) {
+  .vrbo .media > :is(picture, .comparison-images, .phone-preview) {
     width: min(72%, 220px);
     flex-shrink: 0;
   }
@@ -1165,8 +1172,17 @@
     width: min(72%, 220px);
     flex-shrink: 0;
   }
+  .phone-preview {
+    container-type: inline-size;
+    min-width: 0;
+  }
+  .phone-preview > .comparison-images {
+    --phone-frame-radius: var(--phone-frame-radius-fluid);
+    --phone-frame-inset: var(--phone-frame-inset-fluid);
+    --phone-screen-radius: calc(var(--phone-frame-radius) - var(--phone-frame-inset) - 1px);
+  }
   .card .media .mobile-screen {
-    padding: 5px;
+    padding: var(--phone-frame-inset);
     overflow: hidden;
     border: 1px solid var(--mobile-frame-border);
     border-radius: var(--phone-frame-radius);
@@ -1186,6 +1202,9 @@
     transform: none;
   }
   .card.vrbo .media .mobile-screen--demand {
+    /* Both Vrbo exports include their own rounded screen border. */
+    --phone-screen-radius: calc((100cqw - 2 * (var(--phone-frame-inset) + 1px)) * var(--vrbo-screen-radius-ratio));
+    --phone-frame-radius: calc(var(--phone-screen-radius) + var(--phone-frame-inset) + 1px);
     padding-bottom: 0;
     border-bottom: 0;
     border-bottom-left-radius: 0;
@@ -1380,21 +1399,21 @@
     margin: 0;
   }
   /* Outcome metrics share one hierarchy across featured and secondary projects. */
-  .card:is(.inventory, .package, .vrbo, .checkout) .result {
+  .card:is(.inventory, .package, .vrbo, .airbnb, .checkout) .result {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
     margin-top: 18px;
   }
-  .card:is(.inventory, .package, .vrbo, .checkout) .result strong {
+  .card:is(.inventory, .package, .vrbo, .airbnb, .checkout) .result strong {
     display: block;
     font-size: var(--text-3xl);
     font-weight: var(--weight-label);
     line-height: 1.1;
     letter-spacing: -.05em;
   }
-  .card:is(.inventory, .package, .vrbo, .checkout) .result>span {
+  .card:is(.inventory, .package, .vrbo, .airbnb, .checkout) .result>span {
     margin: 0;
   }
   .about-label {
@@ -1469,7 +1488,7 @@
   }
   .checkout-phone-frame {
     overflow: hidden;
-    padding: 5px 5px 0;
+    padding: var(--phone-frame-inset) var(--phone-frame-inset) 0;
     border: 1px solid var(--line);
     border-bottom: 0;
     border-radius: var(--phone-frame-radius) var(--phone-frame-radius) 0 0;
@@ -1676,7 +1695,7 @@
       height: auto;
       min-height: 0;
     }
-    .vrbo .media > :is(picture, .comparison-images) {
+    .vrbo .media > :is(picture, .comparison-images, .phone-preview) {
       width: min(72%, 240px);
     }
     .provider .media picture {
@@ -2038,8 +2057,13 @@
       flex: 0 0 auto;
       height: auto;
     }
-    .vrbo .media > :is(picture, .comparison-images) {
+    .vrbo .media > :is(picture, .comparison-images, .phone-preview) {
       width: min(72%, 220px);
+    }
+
+    .vrbo .media picture img,
+    .vrbo .media .comparison-images > img {
+      aspect-ratio: 2 / 3;
     }
 
     .vrbo.tall .card-copy {
@@ -2167,12 +2191,13 @@
 .hero { order: 0; }
 .vrbo { order: 1; }
 .inventory { order: 2; }
-.checkout { order: 3; }
-.package { order: 4; }
-.provider { order: 5; }
-.small-cards { order: 6; }
-.contact-grid-card { order: 7; }
-#contact { order: 8; }
+.airbnb { order: 3; }
+.checkout { order: 4; }
+.package { order: 5; }
+.provider { order: 6; }
+.small-cards { order: 7; }
+.contact-grid-card { order: 8; }
+#contact { order: 9; }
   }
   @media (max-width: 480px) {
 
@@ -2308,6 +2333,18 @@
   .nav {
     border-bottom: 1px solid var(--line);
     position: relative; background: transparent;
+  }
+  /* Case studies: case-study.js adds .nav--reveal. The header stays at the top,
+     slides away while reading down and returns as soon as the reader scrolls up. */
+  .nav--reveal {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    transition: transform var(--transition-slide);
+  }
+  .nav--reveal.nav--hidden {
+    transform: translateY(-100%);
   }
   .nav-inner {
     display: flex;
@@ -3549,6 +3586,7 @@
   .modal-target img { transition: none; }
     img.modal-target:is(:hover, :focus-visible),
   .modal-target:is(:hover, :focus-visible) img { transform: none; }
+    .nav--reveal { transition: none; }
   }
   @media print {
     .nav,

@@ -78,4 +78,24 @@
     });
   }, { rootMargin: '-10% 0px -65% 0px' });
   sections.forEach(section => observer.observe(section));
+
+  // Header: hide while scrolling down, show again on any scroll up.
+  const header = document.querySelector('body > .nav');
+  if (header) {
+    header.classList.add('nav--reveal');
+    let lastY = window.scrollY;
+    let pending = false;
+    const update = () => {
+      pending = false;
+      const y = Math.max(window.scrollY, 0);
+      if (Math.abs(y - lastY) < 8) return;
+      const hide = y > lastY && y > header.offsetHeight && !header.contains(document.activeElement);
+      header.classList.toggle('nav--hidden', hide);
+      lastY = y;
+    };
+    window.addEventListener('scroll', () => {
+      if (!pending) { pending = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    header.addEventListener('focusin', () => header.classList.remove('nav--hidden'));
+  }
 })();

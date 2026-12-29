@@ -1,92 +1,127 @@
-"""Build the downloadable resume from the current EJS source.
-Run with Python packages reportlab, beautifulsoup4, and pymupdf installed.
+"""Build the one-column resume PDFs from site/resume/index.html.
+
+    python3 scripts/build-resume-pdf.py
+
+The web page is the only place to edit the resume. Every PDF has the same text; only
+the portfolio link differs. To add a landing, add its folder name to LANDINGS.
+Needs the Python packages reportlab and beautifulsoup4.
 """
 from pathlib import Path
-import re, subprocess, html
+import hashlib
+import html
+import re
 from bs4 import BeautifulSoup
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph
-from reportlab.pdfbase import pdfmetrics
+
+LANDINGS = ['workboard', 'workframe']  # private landings that get their own PDF
 
 ROOT = Path(__file__).resolve().parents[1]
-rendered = subprocess.check_output(['node', '-e', "require('ejs').renderFile('templates/resume/index.ejs',{templatePath:require('path').resolve('templates')}).then(s=>process.stdout.write(s))"], cwd=ROOT, text=True)
+RESUME_DIR = ROOT / 'site/resume'
+SOURCE = RESUME_DIR / 'index.html'
+PUBLIC_URL = 'https://vickywang.me/'
+rendered = SOURCE.read_text(encoding='utf-8')
 soup = BeautifulSoup(rendered, 'html.parser')
-css = (ROOT/'templates/workroom/style.css').read_text()
+css = (ROOT / 'site/site.css').read_text(encoding='utf-8')
+
+
 def token(name):
-    value = re.search(r'--'+re.escape(name)+r':\s*([^;]+);', css).group(1)
+    value = re.search(r'--' + re.escape(name) + r':\s*([^;]+);', css).group(1)
     return token(value[6:-1]) if value.startswith('var(--') else value
-ink, muted, bronze, rule = [HexColor(token(k)) for k in ('text','text-muted','accent','border')]
-# Standard PDF fonts avoid reader-specific problems with subsetted TTC fonts.
-# These use the PDF Base 14 Helvetica family, with no custom font embedding.
-out=ROOT/'output/pdf/Vicky-Wang-Resume.pdf';out.parent.mkdir(parents=True,exist_ok=True)
-c=canvas.Canvas(str(out),pagesize=(612,792))
-c.setTitle('Vicky Wang - Senior Product Designer');c.setAuthor('Vicky Wang')
-# Convert web entities and typographic punctuation into predictable PDF text.
-def clean(value):
-    return value.replace('\u2014',' - ').replace('\u2013','-').replace('\u2019',"'").replace('\u2192',' to ').replace('\xa0',' ')
-def text(el):return clean(el.get_text(' ',strip=True))
-def rich(el):
-    raw=clean(el.decode_contents())
-    raw=re.sub(r'</?span[^>]*>','',raw)
-    return raw.replace('<strong>','<b>').replace('</strong>','</b>')
-def para(content,x,y,w,size=9.3,leading=12.8,bold=False,color=None,font=None):
-    style=ParagraphStyle('text',fontName=font or ('Helvetica-Bold' if bold else 'Helvetica'),fontSize=size,leading=leading,textColor=color or muted)
-    p=Paragraph(content,style);_,h=p.wrap(w,1000);p.drawOn(c,x,y-h);return y-h
 
-def label(t,x,y,w):
-    y=para(html.escape(t.upper()),x,y,w,8,11,True,bronze)
-    return y-8
 
-def line(x,y,w):
-    c.setStrokeColor(rule);c.setLineWidth(.5);c.line(x,y,x+w,y)
+INK, MUTED, ACCENT, RULE = [HexColor(token(k)) for k in ('ink', 'ink-muted', 'accent', 'line')]
+LEFT, WIDTH, TOP, BOTTOM = 40, 532, 760, 30
 
-left,sw,gap,right,rw=36,153,24,213,363
-# Name and positioning keep the web hierarchy, with a print-appropriate scale.
-y=752
-y=para(html.escape(text(soup.select_one('.resume-hero h1'))),left,y,540,25,29,True,ink)-6
-y=para(html.escape(text(soup.select_one('.resume-subtitle'))),left,y,540,10.5,14,color=muted)-10
-contact='<link href="mailto:vickyw.design@gmail.com">vickyw.design@gmail.com</link>  |  <link href="https://vickywang.me/">vickywang.me</link>  |  <link href="https://www.linkedin.com/in/vicky-wyq/">LinkedIn</link>  |  <link href="https://github.com/vicky-wyq">GitHub</link>'
-y=para(contact,left,y,540,8.8,12,color=bronze)-13
-line(left,y,540);top=y-20
-# Sidebar.
-y=label('Profile',left,top,sw)
-y=para(html.escape(text(soup.select_one('.resume-profile'))),left,y,sw,9,12.7)-20
-y=label('Selected outcomes',left,y,sw)
-for item in soup.select('.resume-outcomes .outcome-item'):
-    color=HexColor(token('demand-color' if item.get('data-side')=='demand' else 'supply-color'))
-    y=para(html.escape(text(item.select_one('dt'))),left,y,sw,8.3,11,color=muted)-3
-    y=para(html.escape(text(item.select_one('.outcome-value'))),left,y,sw,9.5,12,True,ink)-2
-    y=para(html.escape(text(item.select_one('.outcome-description'))),left,y,sw,8.7,12)-12
 
-y-=5;y=label('Focus & expertise',left,y,sw)
-for pill in soup.select('.resume-pill'):
-    y=para(html.escape(text(pill)),left,y,sw,8.8,12.5)-3
+def text(el):
+    return re.sub(r'\s+', ' ', el.get_text(' ', strip=True)).strip()
 
-y-=15;y=label('Tools',left,y,sw)
-y=para(html.escape(text(soup.select_one('.resume-tools'))),left,y,sw,8.8,12.5)
-sidebar_bottom=y
-# Experience remains the visually dominant column.
-y=label('Experience',right,top,rw)
-for job in soup.select('.resume-job'):
-    h=job.select_one('h3');role=h.select_one('span')
-    company=h.get_text(' ',strip=True).split('—')[0].strip()
-    y=para(html.escape(company),right,y,rw,11,14,True,ink)-2
-    y=para(html.escape(text(role).lstrip(' -')),right,y,rw,9.4,12,color=ink,font='Helvetica')-3
-    y=para(html.escape(text(job.select_one('.resume-job-date'))),right,y,rw,8,10.5,color=muted)-7
-    summary=job.select_one('.resume-job-summary')
-    if summary:y=para(html.escape(text(summary)),right,y,rw,9.1,12.5)-7
-    for bullet in job.select('.resume-job-list li'):
-        c.setFillColor(bronze);c.circle(right+2,y-4,1.1,fill=1,stroke=0)
-        y=para(rich(bullet),right+10,y,rw-10,9.1,12.2)-4
-    y-=7
-    line(right,y,rw);y-=10
 
-y=label('Education',right,y,rw)
-edu=soup.select_one('.resume-edu')
-y=para(html.escape(text(edu.select_one('h3'))),right,y,rw,9.2,12.5,True,ink)-4
-y=para(html.escape(text(edu.select_one('.resume-job-date'))),right,y,rw,8.3,11)
-assert min(y,sidebar_bottom)>35, f'Content exceeds one page: main={y}, sidebar={sidebar_bottom}'
-c.save()
-print(f'Created {out}; content bottoms: main={y:.1f}pt, sidebar={sidebar_bottom:.1f}pt')
+def build_resume(out, portfolio_url):
+    # Standard Helvetica (not embedded) keeps the text readable for application systems.
+    c = canvas.Canvas(str(out), pagesize=(612, 792), invariant=True)
+    c.setTitle('Vicky Wang - Product Designer')
+    c.setAuthor('Vicky Wang')
+    y = TOP
+
+    def para(content, size=10, leading=12.9, color=MUTED, bold=False, indent=0, after=0, bullet=None):
+        nonlocal y
+        content.encode('cp1252')  # fail loudly on a character standard fonts cannot show
+        style = ParagraphStyle('p', fontName='Helvetica-Bold' if bold else 'Helvetica', fontSize=size,
+                               leading=leading, textColor=color, leftIndent=indent, bulletIndent=3,
+                               bulletFontName='Helvetica', bulletFontSize=size, bulletColor=MUTED)
+        p = Paragraph(content, style, bulletText=bullet)
+        _, height = p.wrap(WIDTH, 1000)
+        p.drawOn(c, LEFT, y - height)
+        y -= height + after
+
+    def section(title):
+        nonlocal y
+        y -= 9
+        c.setStrokeColor(RULE)
+        c.setLineWidth(.6)
+        c.line(LEFT, y, LEFT + WIDTH, y)
+        y -= 8
+        para(title, 10.5, 13, ACCENT, True, after=2.5)
+
+    def heading(entry):
+        h3 = entry.select_one('h3')
+        name = html.escape(text(h3).split('—')[0].strip())
+        role = html.escape(text(h3.select_one('span')).lstrip('— '))
+        date = html.escape(text(entry.select_one('.resume-job-date')))
+        return f'<b>{name}</b>, {role}  |  {date}'
+
+    para(html.escape(text(soup.select_one('.resume-hero h1'))), 23, 27, INK, True, after=3)
+    para(html.escape(text(soup.select_one('.resume-subtitle'))), 11, 15, INK)
+
+    contact = []
+    for item in soup.select_one('.resume-contact-info').find_all(['span', 'a'], recursive=False):
+        href, label = item.get('href'), text(item)
+        if href == PUBLIC_URL:
+            href = portfolio_url
+        if href and href.startswith('http'):  # show the address, not just a name
+            label = re.sub(r'^https?://(www\.)?', '', href).rstrip('/')
+        label = html.escape(label)
+        contact.append(f'<link href="{html.escape(href, quote=True)}">{label}</link>' if href else label)
+    para('  |  '.join(contact), 10, 14, ACCENT)
+
+    section('Profile')
+    para(html.escape(text(soup.select_one('.resume-profile'))))
+
+    section('Experience')
+    for i, job in enumerate(soup.select('.resume-job')):
+        y -= 5 if i else 0
+        para(heading(job), 10.5, 14, INK, after=2)
+        for li in job.select('.resume-job-list li'):
+            strong = li.select_one('strong')
+            body = html.escape(text(li), quote=False)
+            if strong:
+                label = html.escape(text(strong), quote=False)
+                body = f'<font color="{token("ink")}"><b>{label}</b></font>' + body[len(label):]
+            para(body, indent=14, after=2.8, bullet='\u2022')
+
+    section('Education')
+    for edu in soup.select('.resume-edu'):
+        para(heading(edu), 10, 13, INK)
+
+    section('Skills and tools')
+    para('<b>Focus:</b> ' + html.escape(', '.join(text(p) for p in soup.select('.resume-pill')), quote=False))
+    para('<b>Tools:</b> ' + html.escape(text(soup.select_one('.resume-tools')).replace(' · ', ', '), quote=False))
+
+    assert y > BOTTOM, f'The resume no longer fits one page ({BOTTOM - y:.0f} pt too long). Shorten the text.'
+    c.save()
+    print(f'Created {out.relative_to(ROOT)} -> {portfolio_url}')
+
+
+if __name__ == '__main__':
+    public_pdf = RESUME_DIR / 'resume.pdf'
+    build_resume(public_pdf, PUBLIC_URL)
+    for name in LANDINGS:
+        build_resume(RESUME_DIR / f'Vicky_Wang_Resume_{name}.pdf', f'{PUBLIC_URL}{name}/')
+    version = hashlib.sha256(public_pdf.read_bytes()).hexdigest()[:12]
+    updated = re.sub(r'/resume/resume\.pdf(?:\?v=[^"\s]+)?', f'/resume/resume.pdf?v={version}', rendered)
+    if updated != rendered:
+        SOURCE.write_text(updated, encoding='utf-8')
