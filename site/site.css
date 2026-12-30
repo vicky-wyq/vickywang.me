@@ -2393,6 +2393,50 @@
     color: var(--ink);
     font: var(--weight-body) var(--text-md)/var(--leading-compact) var(--font-sans);
   }
+  /* Stage chart (Packages results): one metric at a few points in time. Each stage sets
+     --value inline and the list sets --max, so bar heights stay in proportion. */
+  .stage-chart {
+    --chart-height: calc(var(--space-20) * 2);
+    margin: var(--space-8) 0;
+  }
+  .stage-chart-bars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+    margin: var(--space-6) 0 0;
+    padding: 0 0 var(--space-6);
+    list-style: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .stage-chart-stage {
+    display: grid;
+    grid-template-rows: auto var(--chart-height) auto;
+    align-content: start;
+    justify-items: center;
+    gap: var(--space-3);
+    text-align: center;
+  }
+  .stage-chart-value {
+    font: var(--weight-heading) var(--text-3xl)/var(--leading-heading) var(--font-sans);
+    letter-spacing: var(--tracking-title);
+  }
+  .stage-chart-bar {
+    align-self: end;
+    justify-self: stretch;
+    height: max(3px, calc(var(--chart-height) * var(--value) / var(--max)));
+    border-radius: var(--radius-control);
+    background: color-mix(in srgb, var(--accent) 30%, var(--surface));
+  }
+  .stage-chart-stage--current .stage-chart-value { color: var(--accent); }
+  .stage-chart-stage--current .stage-chart-bar { background: var(--accent); }
+  .stage-chart-label {
+    font-size: var(--text-md);
+    line-height: var(--leading-compact);
+    color: var(--ink-muted);
+  }
+  .stage-chart-summary { padding-top: var(--space-6); }
+  .stage-chart-summary > * { margin: 0; }
+  .stage-chart-summary .heading--small { margin-bottom: var(--space-2); }
   /* The page's side picks the accent colors (see COLOR in tokens). */
   [data-side="supply"] {
     --accent: var(--supply);
@@ -3339,6 +3383,9 @@
   .legacy-workflow-return { width: 82%; height: 44px; margin: 0 auto; color: var(--ink-muted); pointer-events: none; }
   .legacy-workflow-return svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .legacy-workflow-caption { margin-top: var(--space-3); font-size: var(--text-md); font-weight: var(--weight-label); color: var(--accent); text-align: center; line-height: var(--leading-compact); }
+  /* Three-step overview (Packages): same cards, an icon in place of the number. */
+  .legacy-workflow-steps--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .legacy-workflow-number svg { display: block; width: var(--space-6); height: var(--space-6); }
   /* Focused legacy previews; the gallery opens their full original screenshots. */
   /* Focus on the misplaced store controls, without the original empty canvas. */
   .media-panel--evidence { padding: var(--space-6); border: 0; border-radius: var(--card-radius); background: var(--accent-bg); }
@@ -3493,6 +3540,10 @@
     .type-compare { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 640px) {
+    .stage-chart { --chart-height: var(--space-20); }
+    .stage-chart-bars { gap: var(--space-3); }
+    .stage-chart-value { font-size: var(--text-xl); }
+    .stage-chart-label { font-size: var(--text-sm); }
     .package-comparison-arrow {
       display: none;
     }

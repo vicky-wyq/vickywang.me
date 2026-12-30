@@ -33,7 +33,7 @@ def token(name):
 
 
 INK, MUTED, ACCENT, RULE = [HexColor(token(k)) for k in ('ink', 'ink-muted', 'accent', 'line')]
-LEFT, WIDTH, TOP, BOTTOM = 40, 532, 760, 30
+LEFT, WIDTH, TOP, BOTTOM = 40, 532, 763, 30
 
 
 def text(el):
