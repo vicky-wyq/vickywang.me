@@ -39,17 +39,12 @@ body.door-landing {
   position: absolute;
   top: 0;
   bottom: 0;
-  display: grid;
-  place-items: end center;
-  box-sizing: border-box;
   width: 50.1%;
-  padding-bottom: 9%;
   pointer-events: none;
   transition: transform 1.05s cubic-bezier(.6, 0, .25, 1), border-radius var(--move);
 }
-.leaf--renter { left: 0; border-radius: var(--arch) 0 0 12px; background: var(--door-renter); color: var(--demand); transform: rotateY(-105deg); transform-origin: 0 50%; }
-.leaf--provider { right: 0; border-radius: 0 var(--arch) 12px 0; background: var(--door-provider); color: var(--supply); transform: rotateY(105deg); transform-origin: 100% 50%; }
-.leaf span { font-weight: var(--weight-label); white-space: nowrap; opacity: 0; backface-visibility: hidden; transition: opacity .4s; }
+.leaf--renter { left: 0; border-radius: var(--arch) 0 0 12px; background: var(--door-renter); transform: rotateY(-105deg); transform-origin: 0 50%; }
+.leaf--provider { right: 0; border-radius: 0 var(--arch) 12px 0; background: var(--door-provider); transform: rotateY(105deg); transform-origin: 100% 50%; }
 
 /* Vicky stands in the doorway, behind the doors until they open. */
 .room img { position: absolute; bottom: 0; left: 50%; width: 226px; height: auto; transform: translateX(-50%); }
@@ -63,7 +58,7 @@ body.door-landing {
 .intro > :not(h1) { transition: opacity .5s .5s; }
 
 .side, .mini { position: absolute; width: 236px; }
-.side { top: calc(50% - 250px); font-weight: var(--weight-label); transition: opacity .6s .75s; }
+.side { top: calc(50% - 250px); font-weight: var(--weight-label); transition: opacity .5s .35s; } /* the names come first, then the projects */
 .mini { color: var(--ink); text-decoration: none; transition: opacity .6s .7s, transform .6s .7s; }
 .mini--low { transition-delay: .9s; }
 .side--renter, .mini--renter { right: calc(50% + 312px); }
@@ -79,7 +74,7 @@ body.door-landing {
 .mini:hover .mini-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 :is(.door-full, .door-shut) .leaf { transform: none; }
-:is(.door-full, .door-shut) .leaf span { opacity: 1; }
+:is(.door-full, .door-shut) .room img { visibility: hidden; } /* nothing shows through the gap between the doors */
 :is(.door-full, .door-shut) :is(.side, .mini, .intro > :not(h1)) { opacity: 0; transition: none; }
 :is(.door-full, .door-shut) .mini--renter { transform: translateX(40px); }
 :is(.door-full, .door-shut) .mini--provider { transform: translateX(-40px); }
@@ -179,7 +174,6 @@ body.door-landing {
   .intro { top: 60px; width: 262px; transition: top var(--move); }
   .door-full .intro { top: calc(60px + var(--space-6)); } /* the door starts higher; the headline stays put */
   .intro h1 { font-size: var(--text-2xl); }
-  .leaf span { font-size: var(--text-sm); }
   .room img { width: 200px; }
 
   .side, .mini, .side--renter, .side--provider, .mini--renter, .mini--provider { position: static; width: auto; }
