@@ -15,6 +15,7 @@
 | `site/resume/` | The resume. One web page plus the PDFs made from it. |
 | `site/index.html` | The public landing, `/`. It never links to `/cases/` and never names a private landing, not even in the page source. |
 | `site/home/` | The door design (CSS, JS, images). One copy, used by `/` and `/workstory/`. |
+| `site/backup-doors/` | Backup of the earlier landing (two colors, swinging doors, Vicky standing in the doorway): `index.html` was `/`, `workstory/` was `/workstory/`. Opens locally at `/backup-doors/`. Not published. Do not delete. |
 | `site/workboard/`, `site/workframe/`, `site/workstory/` | Private landing pages (noindex). Only landing pages have versions. |
 
 - **Never copy case studies, the resume, `site.css` or `js/` into a landing folder.** A landing
