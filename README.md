@@ -14,7 +14,7 @@
 | `site/cases/` | The case studies. One copy, shared by every landing page. **Private:** the files live in `.private-content/cases/` (private repo) and `site/cases` is only a link to them. Never put case-study files in this public repo. |
 | `site/resume/` | The resume. One web page plus the PDFs made from it. |
 | `site/index.html` | The public landing, `/`. It never links to `/cases/`. |
-| `site/workboard/`, `site/workframe/` | Private landing pages (noindex). Only landing pages have versions. |
+| `site/workboard/`, `site/workframe/`, `site/workstory/` | Private landing pages (noindex). Only landing pages have versions. |
 
 - **Never copy case studies, the resume, `site.css` or `js/` into a landing folder.** A landing
   links to `/cases/<name>/` and `/resume/?from=<landing>`.

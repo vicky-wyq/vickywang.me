@@ -54,6 +54,7 @@ FILTERS=(
   --include "thumbnails/*"
   --include "workboard/*"             # landing page (noindex)
   --include "workframe/*"             # landing page (noindex)
+  --include "workstory/*"             # landing page (noindex)
 )
 for case_name in "${PUBLISHED_CASES[@]}"; do
   FILTERS+=(--include "cases/$case_name/*")
