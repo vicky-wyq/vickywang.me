@@ -74,6 +74,7 @@ if [[ "${1:-}" != "--go" ]]; then
   echo
   aws s3 sync site/ "$BUCKET" "${FILTERS[@]}" --dryrun | sed 's/^(dryrun) upload: site\//  /; s/ to s3:.*$//'
   for pair in "${EXTRA_FOLDERS[@]}"; do
+    [[ -d "${pair%%:*}" ]] || continue   # folder is not on this Mac: skip it
     aws s3 sync "${pair%%:*}/" "$BUCKET/${pair#*:}/" "${EXTRA_FILTERS[@]}" --dryrun | sed 's/^(dryrun) upload: /  /; s/ to s3:.*$//'
   done
   echo
@@ -84,6 +85,7 @@ fi
 echo "Uploading changed files to $BUCKET..."
 aws s3 sync site/ "$BUCKET" "${FILTERS[@]}" --acl public-read
 for pair in "${EXTRA_FOLDERS[@]}"; do
+  [[ -d "${pair%%:*}" ]] || continue   # folder is not on this Mac: skip it
   aws s3 sync "${pair%%:*}/" "$BUCKET/${pair#*:}/" "${EXTRA_FILTERS[@]}" --acl public-read
 done
 
