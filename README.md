@@ -13,7 +13,8 @@
 | --- | --- |
 | `site/cases/` | The case studies. One copy, shared by every landing page. **Private:** the files live in `.private-content/cases/` (private repo) and `site/cases` is only a link to them. Never put case-study files in this public repo. |
 | `site/resume/` | The resume. One web page plus the PDFs made from it. |
-| `site/index.html` | The public landing, `/`. It never links to `/cases/`. |
+| `site/index.html` | The public landing, `/`. It never links to `/cases/` and never names a private landing, not even in the page source. |
+| `site/home/` | The door design (CSS, JS, images). One copy, used by `/` and `/workstory/`. |
 | `site/workboard/`, `site/workframe/`, `site/workstory/` | Private landing pages (noindex). Only landing pages have versions. |
 
 - **Never copy case studies, the resume, `site.css` or `js/` into a landing folder.** A landing
@@ -27,43 +28,28 @@
 
 ## Landing page contract — read before editing
 
-There are two versions of the same landing design. Keep their layout, positioning,
-project copy, images, crops, frames, typography, and responsive behavior identical
-unless the user explicitly requests a difference or a test-only experiment.
+`/` and `/workstory/` are the same door design. Both load `/home/home.css`, `/home/home.js` and
+`/home/images/`, so a style or picture change reaches both. Text lives in each `index.html`:
+change it in both, except for these differences.
 
-| Rule | Public landing `/` | Workboard `/workboard/` |
+| | Public `/` | Private `/workstory/` |
 | --- | --- | --- |
-| Source | `site/index.html` | `site/workboard/index.html` |
-| Project cards | `<a href="#vrbo">` etc. that open the shared project contact modal (`#project-dialog`, titled from the card); no case-study URLs | Links to the shared case studies in `/cases/` |
-| Card hover | Same as Workboard: project cards lift; Vrbo, Inventory, Packages, and Checkout swap to their before images without zooming | Clickable cards lift; Vrbo, Inventory, Packages, and Checkout swap to their before images without zooming |
-| Design + AI | Opens the AI modal; `#ai` opens it directly | Same modal and behavior |
-| Resume | Working `/resume/` links | Working `/resume/` links |
+| Source | `site/index.html` | `site/workstory/index.html` |
+| Project button | "Ask for the full case study", opens `#project-dialog`. No case-study URLs | "View case study", links to `/cases/` |
+| BookYourPet | Text only | Links to its case study |
+| Resume | `/resume/` | `/resume/?from=workstory` |
 | Closing heading | **Open to conversations about marketplace and platform design.** | **Looking for my next product design role.** |
-| Search indexing | Keep the public SEO metadata | Keep `noindex,nofollow` |
+| Search indexing | `index,follow`, with the SEO and share-picture tags | `noindex,nofollow` |
 
-Public project cards open the project contact modal, never a case study: do not link a
-public card to a case-study URL just because the Workboard card is clickable.
-The following explicitly restored actions are intentional exceptions and must remain
-functional on both versions unless the user asks otherwise:
+`/workboard/` and `/workframe/` are older private landings with their own layout.
 
-- Contact actions: Copy email, LinkedIn, GitHub, Resume.
-- Inside the AI modal: GitHub, plus normal dialog controls.
-- Inside the public project modal: Copy email and LinkedIn.
-
-### Shared positioning and structure
-
-Use **Product Designer** for overall positioning and page titles. The employer-specific
-current role is **Senior UX Designer at BabyQuip**; do not replace the exact experience
-section titles on the resume with the general positioning title.
-
-Desktop: Demand left, introduction/About/contact in the middle, Supply right.
-The introduction comes before project cards in the HTML. Preserve the responsive
-priority order rather than relying on the source order of the three desktop columns.
+Use **Product Designer** for overall positioning and page titles. The current role is
+**Senior UX Designer at BabyQuip**; keep the exact experience titles on the resume.
 
 ### One folder for card images
 
-All final card images live directly in **`site/images/`** and are served from
-**`/images/`**. Both pages must reference exactly the same files.
+Door design images live in **`site/home/images/`**. Workboard card images live in
+**`site/images/`** and are served from **`/images/`**.
 
 - Do not recreate `site/landing/images/` or duplicate landing exports inside
   `site/workboard/images/`.
@@ -82,7 +68,7 @@ All final card images live directly in **`site/images/`** and are served from
 
   - **TOKENS**: every color, type size, spacing and radius. Edit here first.
   - **BUTTONS & FOCUS**: buttons, close (x) buttons, keyboard focus (every page).
-  - **LANDING PAGES**: `/` and `/workboard/`. Only applies inside `<body class="landing">`;
+  - **LANDING PAGES**: `/workboard/`. Only applies inside `<body class="landing">`;
     public-only rules use `body.public-landing` (project cards open `#project-dialog`). Card positions
     live only in its **PAGE LAYOUT** block: three independent columns on desktop, intro
     on top plus two columns on tablet, one ordered column on phone.
@@ -117,7 +103,6 @@ All final card images live directly in **`site/images/`** and are served from
 - For comparison experiments, use the specifically requested test route. Do not
   promote a test design to either main landing until requested.
 
-Before finishing a landing update, check both pages: matching common content/images,
-intro first in HTML, desktop/mobile order, correct closing headings, public cards
-opening the project modal (no case-study links), the shared before/after image swaps, working Workboard links/hover, Resume, AI modal,
-contact actions, and no missing local assets. Do not publish to AWS unless requested.
+Before finishing a landing update, check both `/` and `/workstory/`: same text and pictures,
+the opening and Replay, before/after sliders, dialogs, Resume, contact actions, desktop and
+phone. On `/`, check that the source has no `/cases/` link. Do not publish to AWS unless requested.

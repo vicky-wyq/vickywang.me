@@ -1,10 +1,10 @@
-/* Workstory landing: two sides open, and Vicky is in the middle.
+/* The door landing: two sides open, and Vicky is in the middle.
    Colors, type and spacing come from the TOKENS in /site.css, except the door colors.
    1. Page   2. The door (first screen)   3. Projects   4. Sections   5. Dialog */
 
 /* ---------- 1. Page ---------- */
 
-body.workstory {
+body.door-landing {
   --door-renter: #f1dccf;
   --door-provider: #d3e5da;
   --door-room: #f4efe6;
@@ -14,7 +14,7 @@ body.workstory {
   font: var(--weight-body) var(--text-md)/var(--leading-compact) var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
-:where(body.workstory) :where(h1, h2, h3, p, ol, figure) { margin: 0; }
+:where(body.door-landing) :where(h1, h2, h3, p, ol, figure) { margin: 0; }
 
 /* ---------- 2. The door ----------
    Open is the normal state. For the opening, <html> gets door-full (two colors fill the screen),
@@ -115,7 +115,7 @@ body.workstory {
 .project-result { margin-top: var(--space-6); font-size: var(--text-md); color: var(--ink-muted); text-wrap: balance; }
 .project-result strong { display: block; margin-bottom: var(--space-1); font: var(--weight-heading) var(--text-2xl)/var(--leading-heading) var(--font-sans); letter-spacing: var(--tracking-title); color: var(--demand); }
 .project--provider .project-result strong { color: var(--supply); }
-.project-link { display: inline-block; margin-top: var(--space-6); font-size: var(--text-md); font-weight: var(--weight-label); color: var(--ink); text-decoration: none; }
+.project-link { display: inline-block; margin-top: var(--space-6); padding: 0; border: 0; background: none; font: var(--weight-label) var(--text-md)/var(--leading-compact) var(--font-sans); color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; }
 .project-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Before and after: mostly after, with a gray strip of before to drag. */
@@ -211,6 +211,7 @@ body.workstory {
   padding: var(--section-space) var(--gutter);
   border-top: 1px solid var(--line);
 }
+.block:last-child { padding-bottom: calc(2 * var(--section-space)); } /* room before the footer */
 .block-label {
   margin-bottom: var(--space-3);
   font: var(--font-caption);
@@ -241,30 +242,33 @@ body.workstory {
 
 /* ---------- 5. Dialog ---------- */
 
-#ai-dialog {
-  width: min(var(--reading-width), calc(100% - 2 * var(--space-4)));
-  max-height: calc(100svh - 2 * var(--space-8));
-  padding: var(--space-10);
+.dialog {
+  box-sizing: border-box; /* padding counts inside the height, so it never passes the screen edge */
+  width: min(740px, calc(100% - 2 * var(--space-4)));
+  max-height: min(80svh, 720px);
+  padding: var(--space-8);
   border: 0;
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
   overflow: auto;
 }
-#ai-dialog::backdrop { background: var(--backdrop); }
-#ai-dialog .close { float: right; margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) 0 0; }
-#ai-dialog h2 { margin-bottom: var(--space-4); font: var(--font-heading); letter-spacing: var(--tracking-heading); }
-#ai-dialog h3 { margin: var(--space-8) 0 var(--space-3); font: var(--font-caption); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--ink-muted); }
+.dialog::backdrop { background: var(--backdrop); }
+.dialog .close { float: right; position: sticky; top: calc(var(--space-4) * -1); z-index: 1; margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) 0 0; background: var(--surface); }
+.dialog h2 { margin-bottom: var(--space-3); font: var(--weight-heading) var(--text-2xl)/var(--leading-heading) var(--font-sans); letter-spacing: var(--tracking-title); }
+.dialog :is(p, li).text-body, .dialog .text-list { font-size: var(--text-md); line-height: var(--leading-compact); }
+.dialog h3 { margin: var(--space-6) 0 var(--space-2); font: var(--font-caption); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--ink-muted); }
+.dialog .contact-links { margin-top: var(--space-6); }
 .split { width: 100%; margin-bottom: var(--space-4); border-collapse: collapse; font-size: var(--text-sm); line-height: var(--leading-compact); }
-.split :is(th, td) { padding: var(--space-3) var(--space-3) var(--space-3) 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.split :is(th, td) { padding: var(--space-2) var(--space-3) var(--space-2) 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
 .split thead th { border-top: 0; font: var(--font-caption); color: var(--ink-muted); }
 .split tbody th { font-weight: var(--weight-heading); }
 .split td:last-child { color: var(--ink-muted); }
 
 @media (max-width: 760px) {
-  #ai-dialog { padding: var(--space-6); }
+  .dialog { padding: var(--space-6); }
 }
 @media (prefers-reduced-motion: reduce) {
   .replay { display: none; }
-  .workstory * { transition: none !important; }
+  .door-landing * { transition: none !important; }
 }

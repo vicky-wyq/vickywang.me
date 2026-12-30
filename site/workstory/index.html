@@ -13,7 +13,7 @@
     (() => {
       const root = document.documentElement;
       let timers = [];
-      // Also used by the Replay button (workstory.js).
+      // Also used by the Replay button (home.js).
       window.openTheDoor = () => {
         timers.forEach(clearTimeout);
         root.classList.add('door-snap', 'door-full'); // back to the start, without animating
@@ -25,7 +25,7 @@
         ];
       };
       let seen = false;
-      try { seen = sessionStorage.getItem('workstory-opened'); sessionStorage.setItem('workstory-opened', '1'); } catch {}
+      try { seen = sessionStorage.getItem('door-opened'); sessionStorage.setItem('door-opened', '1'); } catch {}
       if (seen || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       root.classList.add('door-full');
       addEventListener('DOMContentLoaded', window.openTheDoor);
@@ -38,17 +38,17 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=charcoal-20261106">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=charcoal-20261106">
   <link rel="stylesheet" href="/site.css?v=112">
-  <link rel="stylesheet" href="./workstory.css?v=8">
+  <link rel="stylesheet" href="/home/home.css?v=4">
   <script src="/js/controls.js?v=home-link" defer></script>
-  <script src="./workstory.js?v=2" defer></script>
+  <script src="/home/home.js?v=1" defer></script>
   <script src="/analytics.js?v=production-hosts" defer></script>
 </head>
 
-<body class="workstory">
+<body class="door-landing">
   <main>
     <header class="entry">
       <div class="door">
-        <div class="room"><img src="images/vicky_portrait.png" width="600" height="632" alt="Vicky Wang"></div>
+        <div class="room"><img src="/home/images/vicky_portrait.png" width="600" height="632" alt="Vicky Wang"></div>
         <div class="leaf leaf--renter" aria-hidden="true"><span>What renters see</span></div>
         <div class="leaf leaf--provider" aria-hidden="true"><span>What providers run</span></div>
         <div class="intro">
@@ -78,8 +78,8 @@
           <a class="project-link" href="/cases/vrbo/" aria-describedby="vrbo-name">View case study <span aria-hidden="true">→</span></a>
         </div>
         <div class="compare compare--phone">
-          <img src="images/vrbo_after.jpg" width="560" height="1210" alt="Vrbo partner integration, after the redesign" loading="lazy">
-          <img class="compare-before" src="images/vrbo_before.jpg" width="560" height="1210" alt="Vrbo partner integration, before the redesign" loading="lazy">
+          <img src="/home/images/vrbo_after.jpg" width="560" height="1210" alt="Vrbo partner integration, after the redesign" loading="lazy">
+          <img class="compare-before" src="/home/images/vrbo_before.jpg" width="560" height="1210" alt="Vrbo partner integration, before the redesign" loading="lazy">
           <span class="compare-tag compare-tag--before" aria-hidden="true">Before</span><span class="compare-tag compare-tag--after" aria-hidden="true">After</span>
           <span class="compare-line" aria-hidden="true"></span>
           <input type="range" min="0" max="100" value="22" step="0.5" aria-label="Vrbo partner integration: how much of the old design to show">
@@ -95,8 +95,8 @@
           <a class="project-link" href="/cases/checkout/" aria-describedby="checkout-name">View case study <span aria-hidden="true">→</span></a>
         </div>
         <ol class="steps">
-          <li><p>First, they pay</p><img src="images/checkout_pay.svg" width="558" height="1210" alt="Checkout on a phone, ending with the Complete Reservation button" loading="lazy"></li>
-          <li><p>Then, the question</p><img src="images/checkout_question.svg" width="558" height="1200" alt="Reservation confirmed, followed by How did you hear about us?" loading="lazy"></li>
+          <li><p>First, they pay</p><img src="/home/images/checkout_pay.svg" width="558" height="1210" alt="Checkout on a phone, ending with the Complete Reservation button" loading="lazy"></li>
+          <li><p>Then, the question</p><img src="/home/images/checkout_question.svg" width="558" height="1200" alt="Reservation confirmed, followed by How did you hear about us?" loading="lazy"></li>
         </ol>
       </article>
       <article class="project project--provider" id="inventory" aria-labelledby="inventory-name">
@@ -109,8 +109,8 @@
           <a class="project-link" href="/cases/inventory/" aria-describedby="inventory-name">View case study <span aria-hidden="true">→</span></a>
         </div>
         <div class="compare compare--wide">
-          <img src="images/inventory_after.jpg" width="1293" height="732" alt="Inventory management, after the redesign" loading="lazy">
-          <img class="compare-before" src="images/inventory_before.jpg" width="1293" height="732" alt="Inventory management, before the redesign" loading="lazy">
+          <img src="/home/images/inventory_after.jpg" width="1293" height="732" alt="Inventory management, after the redesign" loading="lazy">
+          <img class="compare-before" src="/home/images/inventory_before.jpg" width="1293" height="732" alt="Inventory management, before the redesign" loading="lazy">
           <span class="compare-tag compare-tag--before" aria-hidden="true">Before</span><span class="compare-tag compare-tag--after" aria-hidden="true">After</span>
           <span class="compare-line" aria-hidden="true"></span>
           <input type="range" min="0" max="100" value="22" step="0.5" aria-label="Inventory management: how much of the old design to show">
@@ -127,8 +127,8 @@
         </div>
         <figure class="shared">
           <ul>
-            <li><p>Providers fill it with their gear</p><img src="images/packages_provider.jpg" width="572" height="693" alt="Provider’s screen: the Eat, Sleep, Play package needs a crib, toys and a high chair, filled with the provider’s own items" loading="lazy"></li>
-            <li><p>Renters find it while shopping</p><img src="images/packages_renter.jpg" width="481" height="583" alt="Renter’s shopping page: the same Eat, Sleep, Play package, next to other packages" loading="lazy"></li>
+            <li><p>Providers fill it with their gear</p><img src="/home/images/packages_provider.jpg" width="572" height="693" alt="Provider’s screen: the Eat, Sleep, Play package needs a crib, toys and a high chair, filled with the provider’s own items" loading="lazy"></li>
+            <li><p>Renters find it while shopping</p><img src="/home/images/packages_renter.jpg" width="481" height="583" alt="Renter’s shopping page: the same Eat, Sleep, Play package, next to other packages" loading="lazy"></li>
           </ul>
           <figcaption>Before, each provider defined their own packages. Now BabyQuip defines them, so it’s the same package on both sides.</figcaption>
         </figure>
@@ -167,7 +167,7 @@
     <span>© 2020–2026 Vicky Wang</span><span>Designed and built by Vicky Wang, with AI.</span>
   </footer>
 
-  <dialog id="ai-dialog" aria-labelledby="ai-title">
+  <dialog class="dialog" id="ai-dialog" aria-labelledby="ai-title">
     <button class="close" type="button" aria-label="Close Design and AI details"><span aria-hidden="true">×</span></button>
     <p class="block-label">How I work with AI</p>
     <h2 id="ai-title">I use AI at every stage, differently each time.</h2>

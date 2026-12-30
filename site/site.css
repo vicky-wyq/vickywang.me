@@ -995,7 +995,7 @@
     font-size: var(--text-2xl);
   }
   footer.wrap {
-    margin-top: 42px;
+    margin-top: var(--space-20);
   }
   .card:focus-visible {
     box-shadow: 0 12px 26px -12px var(--shadow-strong);

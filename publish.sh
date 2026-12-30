@@ -52,6 +52,7 @@ FILTERS=(
   --include "photo_profile_avatar.png"
   --include "project_images/*"      # landing card images
   --include "thumbnails/*"
+  --include "home/*"                  # the door design: / and workstory share it
   --include "workboard/*"             # landing page (noindex)
   --include "workframe/*"             # landing page (noindex)
   --include "workstory/*"             # landing page (noindex)
