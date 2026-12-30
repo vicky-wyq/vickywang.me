@@ -6,6 +6,7 @@
 
 body.door-landing {
   --door-room: #f4efe6;
+  --select: #1c9cf0; /* the selection box in the opening */
   margin: 0;
   background: var(--bg);
   color: var(--ink);
@@ -48,6 +49,39 @@ body.door-landing {
 .intro h1 { font: var(--weight-heading) calc(38 * var(--u))/1.16 var(--font-sans); letter-spacing: var(--tracking-title); text-wrap: balance; }
 .intro a { margin-top: calc(26 * var(--u)); font-size: max(15px, 18 * var(--u)); color: var(--ink); text-underline-offset: 4px; }
 .intro > :not(h1) { transition: opacity .5s .5s; }
+
+/* The opening, while the color fills the screen: "both sides" is a selected layer, a little crooked.
+   It snaps straight, a guide shows that it lines up, and the box is gone before the door forms. */
+.intro h1, .pick { position: relative; }
+.pick { display: inline-block; }
+.pick::before, .intro h1::after { content: ""; position: absolute; opacity: 0; pointer-events: none; }
+.pick::before {
+  --corner: linear-gradient(var(--select) 0 0);
+  --inside: linear-gradient(var(--surface) 0 0);
+  inset: -5px -8px;
+  background:
+    var(--inside) left 1.5px top 1.5px / 6px 6px, var(--inside) right 1.5px top 1.5px / 6px 6px,
+    var(--inside) left 1.5px bottom 1.5px / 6px 6px, var(--inside) right 1.5px bottom 1.5px / 6px 6px,
+    var(--corner) left top / 9px 9px, var(--corner) right top / 9px 9px,
+    var(--corner) left bottom / 9px 9px, var(--corner) right bottom / 9px 9px,
+    var(--corner) left 4px top / 1.5px 100%, var(--corner) right 4px top / 1.5px 100%,
+    var(--corner) left top 4px / 100% 1.5px, var(--corner) left bottom 4px / 100% 1.5px;
+  background-repeat: no-repeat;
+}
+.intro h1::after { top: calc(1.16em - .5px); left: -16%; right: -16%; height: 1.5px; background: var(--select); }
+.door-full .pick { animation: pick-word 1.4s both; }
+.door-full .pick::before { animation: pick-box 1.4s both; }
+.door-full .intro h1::after { animation: pick-guide 1.4s both; }
+@keyframes pick-word {
+  0%, 45% { transform: translate(.34em, -.12em) rotate(-5deg); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
+  68%, 100% { transform: none; }
+}
+@keyframes pick-box { 0%, 84% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pick-guide {
+  0%, 56% { opacity: 1; transform: scaleX(0); animation-timing-function: ease-out; }
+  70%, 84% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
 
 /* Each side: its name, then two projects. One sits beside the door, one at its foot, each with a line to it. */
 .side, .mini { position: absolute; width: calc(234 * var(--u)); }
