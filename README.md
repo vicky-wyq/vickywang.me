@@ -21,9 +21,9 @@
 - X and "Back to all work" return to the landing the visitor came from. `site/js/controls.js`
   handles this for links marked `data-home`, `data-resume` and `data-resume-pdf`.
 - **Resume:** edit only `site/resume/index.html`, then run `python3 scripts/build-resume-pdf.py`.
-  It makes three one-column PDFs with the same text and different portfolio links:
+  It makes four one-column PDFs with the same text and different portfolio links:
   `resume.pdf` (vickywang.me, public), `Vicky_Wang_Resume_workboard.pdf` and
-  `Vicky_Wang_Resume_workframe.pdf`. Do not edit or add PDFs by hand.
+  `Vicky_Wang_Resume_workframe.pdf` and `Vicky_Wang_Resume_workstory.pdf`. Do not edit or add PDFs by hand.
 
 ## Landing page contract — read before editing
 

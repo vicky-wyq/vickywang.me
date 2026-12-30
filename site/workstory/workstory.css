@@ -34,7 +34,7 @@ body.workstory {
   perspective: 1500px;
   transition: width var(--move), height var(--move);
 }
-.room { position: absolute; inset: 0; border-radius: var(--arch) var(--arch) 12px 12px; background: var(--door-room); transition: border-radius var(--move); }
+.room { position: absolute; inset: 0; overflow: hidden; border-radius: var(--arch) var(--arch) 12px 12px; background: var(--door-room); transition: border-radius var(--move); }
 .leaf {
   position: absolute;
   top: 0;
@@ -51,13 +51,15 @@ body.workstory {
 .leaf--provider { right: 0; border-radius: 0 var(--arch) 12px 0; background: var(--door-provider); color: var(--supply); transform: rotateY(105deg); transform-origin: 100% 50%; }
 .leaf span { font-weight: var(--weight-label); white-space: nowrap; opacity: 0; backface-visibility: hidden; transition: opacity .4s; }
 
+/* Vicky stands in the doorway, behind the doors until they open. */
+.room img { position: absolute; bottom: 0; left: 50%; width: 226px; height: auto; transform: translateX(-50%); }
+
 /* The headline never moves; everything around it arrives. */
-.intro { position: absolute; top: 50%; left: 50%; display: grid; justify-items: center; width: 312px; margin-top: 10px; text-align: center; transform: translate(-50%, -50%); }
-.intro img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; }
-.intro-name { margin-top: var(--space-6); font-size: var(--text-lg); font-weight: var(--weight-heading); }
-.intro-role { max-width: 280px; margin-bottom: var(--space-6); color: var(--ink-muted); }
+.intro { position: absolute; top: calc(50% - 206px); left: 50%; display: grid; justify-items: center; width: 312px; text-align: center; transform: translateX(-50%); }
+.intro-name { font-size: var(--text-lg); font-weight: var(--weight-heading); }
+.intro-role { max-width: 280px; margin-bottom: 20px; color: var(--ink-muted); }
 .intro h1 { font: var(--weight-heading) var(--text-3xl)/1.16 var(--font-sans); letter-spacing: var(--tracking-title); text-wrap: balance; }
-.intro a { margin-top: var(--space-6); color: var(--ink); text-underline-offset: 4px; }
+.intro a { margin-top: 20px; color: var(--ink); text-underline-offset: 4px; }
 .intro > :not(h1) { transition: opacity .5s .5s; }
 
 .side, .mini { position: absolute; width: 236px; }
@@ -174,10 +176,11 @@ body.workstory {
   }
   .door { --arch: 145px; top: var(--space-6); z-index: 2; width: 290px; height: 510px; min-height: 0; transform: translateX(-50%); transition: top var(--move), width var(--move), height var(--move); }
   .door-full .door { top: 0; width: 100vw; height: 100svh; }
-  .intro { top: 255px; width: 262px; margin-top: var(--space-2); transition: top var(--move); }
-  .door-full .intro { top: calc(255px + var(--space-6)); } /* the door starts higher; the headline stays put */
+  .intro { top: 60px; width: 262px; transition: top var(--move); }
+  .door-full .intro { top: calc(60px + var(--space-6)); } /* the door starts higher; the headline stays put */
   .intro h1 { font-size: var(--text-2xl); }
   .leaf span { font-size: var(--text-sm); }
+  .room img { width: 200px; }
 
   .side, .mini, .side--renter, .side--provider, .mini--renter, .mini--provider { position: static; width: auto; }
   .side { grid-row: 2; }

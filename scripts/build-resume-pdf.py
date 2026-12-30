@@ -16,7 +16,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph
 
-LANDINGS = ['workboard', 'workframe']  # private landings that get their own PDF
+LANDINGS = ['workboard', 'workframe', 'workstory']  # private landings that get their own PDF
 
 ROOT = Path(__file__).resolve().parents[1]
 RESUME_DIR = ROOT / 'site/resume'
