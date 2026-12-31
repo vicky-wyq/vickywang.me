@@ -172,12 +172,6 @@ body.door-landing {
 .steps--trip li:first-child { flex-grow: 402; }
 .steps--trip img { border-radius: 15.5% / 7.1%; }
 
-/* Packages: the same package on both sides. */
-.shared ul { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); max-width: 740px; margin: 0 auto; padding: 0; list-style: none; }
-.shared p { margin-bottom: var(--space-3); font-weight: var(--weight-label); text-align: center; }
-.shared img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 8px 30px var(--shadow); }
-.shared figcaption { max-width: 740px; margin: var(--space-6) auto 0; color: var(--ink-muted); text-align: center; text-wrap: balance; }
-
 /* A narrower window */
 @media (max-width: 1110px) {
   .project { grid-template-columns: 260px minmax(0, 1fr); gap: var(--space-8); padding: var(--space-8); }
@@ -231,7 +225,6 @@ body.door-landing {
   .steps--trip li:nth-child(2) { display: none; } /* three are too small on a phone */
 }
 @media (max-width: 560px) {
-  .shared ul { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   .compare--wide { aspect-ratio: 1; } /* the left part, larger */
 }
 
