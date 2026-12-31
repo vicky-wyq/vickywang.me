@@ -5,9 +5,9 @@ Read **Structure** in the README first: case studies and the resume exist once a
 shared by every landing page. Also follow @AGENTS.md and the Workboard styling notes in
 @site/cases/README.md when working on case studies.
 
-`/` and `/workboard/` share one visual design and one final image folder,
-`site/images/`. Preserve their documented differences: public project cards
-that open a contact modal, linked Workboard cards, distinct closing
+`/` and `/workstory/` share one visual design and one folder, `site/home/` (CSS, JS and
+images). Preserve their documented differences: public project buttons
+that open a contact modal, workstory buttons that link to case studies, distinct closing
 headings, and the public/private indexing metadata. Contact buttons and the links
 inside Design + AI were explicitly restored; do not remove them during synchronization.
 

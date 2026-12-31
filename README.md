@@ -36,7 +36,7 @@ change it in both, except for these differences.
 | | Public `/` | Private `/workstory/` |
 | --- | --- | --- |
 | Source | `site/index.html` | `site/workstory/index.html` |
-| Project button | "Ask for the full case study", opens `#project-dialog`. No case-study URLs | "View case study", links to `/cases/` |
+| Project button | "Ask for the full case study", opens `#project-dialog`. No case-study URLs | "View case study", a primary button that links to `/cases/` |
 | BookYourPet | Text only | Links to its case study |
 | Resume | `/resume/` | `/resume/?from=workstory` |
 | Closing heading | **Open to conversations about marketplace and platform design.** | **Looking for my next product design role.** |
@@ -47,20 +47,19 @@ change it in both, except for these differences.
 Use **Product Designer** for overall positioning and page titles. The current role is
 **Senior UX Designer at BabyQuip**; keep the exact experience titles on the resume.
 
-### One folder for card images
+### Where pictures go
 
-Door design images live in **`site/home/images/`**. Workboard card images live in
-**`site/images/`** and are served from **`/images/`**.
+| Pictures for | Folder |
+| --- | --- |
+| `/` and `/workstory/`, including the profile photo | `site/home/images/` |
+| A case study | `site/cases/<name>/` |
+| `/workboard/` | `site/workboard/images/` |
+| `/workframe/` | `site/workframe/landing-images/` |
 
-- Do not recreate `site/landing/images/` or duplicate landing exports inside
-  `site/workboard/images/`.
-- The former `site/workboard/images/` folder has been removed. Do not recreate it.
-  Keep only currently referenced card assets in `site/images/`; original
-  recordings or working assets belong outside the active landing export folder.
-- The approved Checkout artwork came from the public landing; the approved Provider
-  app artwork came from Workboard. Those selected versions are already consolidated.
-- Change an image once in the shared folder, then refresh its content-hash query in
-  both pages when necessary so browsers load the new version.
+- There is no general `site/images/` folder. Do not recreate it.
+- To change a picture, replace the file and keep its name. If browsers may have the old one, raise
+  the `?v=` number after it in the page.
+- Everything in these folders is published. Keep recordings, old versions and working files out.
 
 ### Styling and editing workflow
 

@@ -87,12 +87,14 @@ body.door-landing {
 .side, .mini { position: absolute; width: calc(234 * var(--u)); }
 .side { top: calc(50% - 216 * var(--u)); font-size: max(15px, 16 * var(--u)); font-weight: var(--weight-label); transition: opacity .5s .35s; } /* the names come first, then the projects */
 .mini { color: var(--ink); text-decoration: none; transition: opacity .6s .7s; }
+.mini--mid { transition-delay: .8s; }
 .mini--low { transition-delay: .9s; }
 .side--renter, .mini--renter { right: calc(50% + 319 * var(--u)); }
 .side--provider, .mini--provider { left: calc(50% + 319 * var(--u)); }
 .side--renter, .mini--renter strong { color: var(--demand); }
 .side--provider, .mini--provider strong { color: var(--supply); }
 .mini--top { top: calc(50% - 157 * var(--u)); }
+.mini--mid { top: calc(50% + 28 * var(--u)); } /* halfway between top and low; only workstory uses it */
 .mini--low { top: calc(50% + 213 * var(--u)); }
 .mini-name, .mini strong, .mini-label { display: block; }
 .mini-name { font: var(--weight-heading) calc(22 * var(--u))/var(--leading-heading) var(--font-sans); letter-spacing: var(--tracking-title); text-wrap: balance; }
@@ -102,6 +104,7 @@ body.door-landing {
 .mini::before { content: ""; position: absolute; top: calc(13 * var(--u)); width: calc(67 * var(--u)); height: 1.5px; background: var(--ink); opacity: .35; transition: transform .5s .75s; }
 .mini--renter::before { left: calc(100% + 8 * var(--u)); transform-origin: 100% 50%; }
 .mini--provider::before { right: calc(100% + 8 * var(--u)); transform-origin: 0 50%; }
+.mini--mid::before { transition-delay: .85s; }
 .mini--low::before { transition-delay: .9s; }
 
 :is(.door-full, .door-shut) :is(.side, .mini, .intro > :not(h1)) { opacity: 0; transition: none; }
@@ -140,6 +143,7 @@ body.door-landing {
 .project--provider .project-result strong { color: var(--supply); }
 .project-link { display: inline-block; margin-top: var(--space-6); padding: 0; border: 0; background: none; font: var(--weight-label) var(--text-md)/var(--leading-compact) var(--font-sans); color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; }
 .project-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.project .project-button { margin-top: var(--space-6); } /* the private page: opening the case study is the main action */
 
 /* Before and after: mostly after, with a gray strip of before to drag. */
 .compare { --before: 22%; position: relative; justify-self: center; width: 100%; border-radius: 14px; box-shadow: 0 8px 30px var(--shadow); overflow: hidden; touch-action: pan-y; }
@@ -202,13 +206,15 @@ body.door-landing {
   .side, .mini, .side--renter, .side--provider, .mini--renter, .mini--provider { position: static; width: auto; }
   .side { grid-row: 2; }
   .mini--top { grid-row: 3; }
-  .mini--low { grid-row: 4; }
+  .mini--mid, .mini--low { grid-row: 4; }
+  .mini--mid ~ .mini--renter.mini--low { grid-row: 5; }
   .side--renter, .mini--renter { grid-column: 1; }
   .side--provider, .mini--provider { grid-column: 2; }
   .mini-name, .mini strong { font-size: clamp(16px, 5.2vw, 20px); }
   .mini::before { display: none; }
 
   .replay { position: static; grid-area: 5 / 1 / 6 / -1; justify-self: center; padding: var(--space-3) var(--space-4); }
+  .mini--mid ~ .replay { grid-row: 6; } /* below the extra project */
 
   .projects { gap: var(--space-4); padding-inline: var(--space-4); }
   .project { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); min-height: 0; padding: var(--space-6); scroll-margin-top: var(--space-4); }

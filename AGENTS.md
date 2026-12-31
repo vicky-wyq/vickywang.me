@@ -1,13 +1,13 @@
 # Project instructions
 
 Before editing either landing page, read the **Landing page contract** in
-[README.md](README.md). It is the source of truth for `/` versus `/workboard/`.
+[README.md](README.md). It is the source of truth for `/` versus `/workstory/`.
 
 - Keep common visuals/content synchronized; preserve the intentional interaction,
   closing-heading, and indexing differences.
-- Public project cards lift and open the project contact modal; comparison cards swap images on hover.
-  Workboard retains its case-study links and hover. Preserve the contact and AI-modal links.
-- All final card images belong directly in `site/images/`, shared by both pages.
+- Public project buttons open the project contact modal; workstory buttons link to case studies.
+  Preserve the contact and AI-modal links.
+- Pictures for both pages belong in `site/home/images/`. See **Where pictures go** in README.md.
 - `site/` is the site (plain HTML, no build). Preserve unrelated user edits.
 - Case studies live once in `site/cases/` and the resume once in `site/resume/`. Never copy
   them into a landing folder; see **Structure** in README.md.

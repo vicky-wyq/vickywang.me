@@ -22,6 +22,7 @@ PUBLISHED_CASES=(
   checkout
   packages
   provider-app
+  airbnb
   bookyourpet
 )
 
@@ -32,16 +33,6 @@ FILTERS=(
   --include "analytics.js"
   --include "site.css"                 # the one stylesheet
   --include "js/*"                     # shared scripts
-  --include "images/landing_inventory_after.png"
-  --include "images/landing_inventory_before.png"
-  --include "images/landing_package_after.png"
-  --include "images/landing_package_before.png"
-  --include "images/landing_vrbo_after.svg"
-  --include "images/landing_vrbo_before.png"
-  --include "images/checkout-summary-crop.svg"
-  --include "images/checkout-summary-crop_before.png"
-  --include "images/checkout-mobile-crop.svg"
-  --include "images/checkout-mobile-crop_before.png"
   --include "resume/*"
   --include "robots.txt"
   --include "sitemap.xml"
