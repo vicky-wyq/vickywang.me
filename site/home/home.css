@@ -166,6 +166,11 @@ body.door-landing {
 .steps li { flex: 0 1 min(262px, 31vh); min-width: 0; }
 .steps p { margin-bottom: var(--space-3); font-weight: var(--weight-label); text-align: center; }
 .steps img { display: block; width: 100%; height: auto; border-radius: 13% / 6%; box-shadow: 0 8px 30px var(--shadow); }
+/* Three phones in a row. Widths follow each picture, so all heights match. */
+.steps--trip { gap: var(--space-6); width: 100%; max-width: min(680px, 108vh); margin-inline: auto; }
+.steps--trip li { flex: 393 1 0; }
+.steps--trip li:first-child { flex-grow: 402; }
+.steps--trip img { border-radius: 15.5% / 7.1%; }
 
 /* Packages: the same package on both sides. */
 .shared ul { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); max-width: 740px; margin: 0 auto; padding: 0; list-style: none; }
@@ -221,6 +226,9 @@ body.door-landing {
   .project h2 { font-size: var(--text-2xl); }
   .steps { gap: var(--space-4); }
   .steps li { flex-basis: 220px; }
+  .steps--trip { gap: var(--space-4); }
+  .steps--trip li { flex-basis: 0; }
+  .steps--trip li:nth-child(2) { display: none; } /* three are too small on a phone */
 }
 @media (max-width: 560px) {
   .shared ul { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
