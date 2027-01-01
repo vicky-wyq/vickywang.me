@@ -1,6 +1,8 @@
 /* The opening of the door landing, for / and /workstory/. Load it in <head> without defer, so it is set before the first paint.
-   1. The headline is there with a gap. "both" comes from the left and "sides" from the right to fill it.
+   1. The headline is there with a gap. "both" comes from the left and "sides" from the right to fill it,
+      each in the color of its side: renters and providers.
    2. They squeeze, and that pushes the two labels out: beside the headline, or under it on a phone.
+      The labels take the colors with them, and the two words turn dark.
    3. The door forms and the labels go to their places.
    Skip or scrolling down ends it. It plays once per visit, and never for reduced motion or a link to a section. Without it the page is simply open. */
 (() => {
@@ -31,18 +33,20 @@
     const title = document.querySelector('.intro h1').getBoundingClientRect(), under = phone.matches, middle = document.documentElement.clientWidth / 2;
     const over = h1 * .11, squeeze = h1 * .1;
     const move = (x) => `translateX(${x}px)`;
-    const word = (el, from, dir) => running.push(el.animate([
-      { offset: 0, opacity: 1, transform: move(from) },
+    const colorOf = (el) => getComputedStyle(document.querySelector(el)).color, ink = colorOf('.intro h1');
+    const word = (el, from, dir, color) => running.push(el.animate([
+      { offset: 0, opacity: 1, color, transform: move(from) },
       { offset: at(WAIT), opacity: 1, transform: move(from), easing: fast },
       { offset: at(T.meet), opacity: 1, transform: move(over * dir), easing: soft },
       { offset: at(T.settle), opacity: 1, transform: 'none' },
       { offset: at(T.squeeze), opacity: 1, transform: 'none', easing: soft },
-      { offset: at(T.slide), opacity: 1, transform: move(squeeze * dir), easing: soft },
+      { offset: at(T.slide), opacity: 1, color, transform: move(squeeze * dir), easing: soft },
       { offset: at(T.slide + SLIDE * .3), opacity: 1, transform: 'none' },
-      { offset: 1, opacity: 1, transform: 'none' },
+      { offset: at(T.past), color: ink },
+      { offset: 1, opacity: 1, color: ink, transform: 'none' },
     ], { duration: T.end, fill: 'both' }));
-    word(both, -b.right - 20, 1); // it passes behind "I design"
-    word(sides, innerWidth - s.left + 20, -1);
+    word(both, -b.right - 20, 1, colorOf('.side--renter')); // it passes behind "I design"
+    word(sides, innerWidth - s.left + 20, -1, colorOf('.side--provider'));
 
     document.querySelectorAll('.side').forEach((side) => {
       const left = side.classList.contains('side--renter'), dir = left ? -1 : 1;

@@ -49,14 +49,12 @@ body.door-landing {
 .intro a { margin-top: calc(26 * var(--u)); font-size: max(15px, 18 * var(--u)); color: var(--ink); text-underline-offset: 4px; }
 .intro > :not(h1) { transition: opacity .5s .5s; }
 
-/* The opening, while the color fills the screen (the movement is in opening.js): the headline waits with a gap,
-   lighter than the two words that fill it. It turns dark when the door forms. */
+/* The opening, while the color fills the screen (the movement is in opening.js): the headline waits with a gap
+   for the two words that fill it. */
 .both, .sides { display: inline-block; }
 .both { position: relative; }
 .intro .rest:first-child { position: relative; z-index: 1; background: var(--door-room); } /* "both" passes behind it */
 @media (prefers-reduced-motion: no-preference) {
-  .rest { transition: color .8s; }
-  .door-full .rest { color: color-mix(in srgb, var(--ink) 42%, var(--door-room)); }
   .door-full :is(.both, .sides) { opacity: 0; } /* until they come in */
 }
 
