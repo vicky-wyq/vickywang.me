@@ -43,8 +43,8 @@ body.door-landing {
 /* The headline never moves; everything around it arrives. */
 .intro { position: absolute; top: calc(140 * var(--u)); left: 50%; display: grid; justify-items: center; width: calc(356 * var(--u)); text-align: center; transform: translateX(-50%); transition: top var(--move); }
 .intro img { width: calc(93 * var(--u)); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
-.intro-name { margin-top: calc(32 * var(--u)); font-size: calc(20 * var(--u)); font-weight: var(--weight-heading); }
-.intro-role { max-width: calc(312 * var(--u)); margin-bottom: calc(30 * var(--u)); font-size: max(15px, 18 * var(--u)); color: var(--ink-muted); }
+.intro-name { margin-top: calc(26 * var(--u)); font-size: calc(20 * var(--u)); font-weight: var(--weight-heading); }
+.intro-role { max-width: calc(312 * var(--u)); margin-top: calc(6 * var(--u)); margin-bottom: calc(30 * var(--u)); font-size: max(15px, 18 * var(--u)); color: var(--ink-muted); }
 .intro h1 { font: var(--weight-heading) calc(38 * var(--u))/1.16 var(--font-sans); letter-spacing: var(--tracking-title); text-wrap: balance; }
 .intro a { margin-top: calc(26 * var(--u)); font-size: max(15px, 18 * var(--u)); color: var(--ink); text-underline-offset: 4px; }
 .intro > :not(h1) { transition: opacity .5s .5s; }
@@ -93,6 +93,10 @@ body.door-landing {
 .replay { position: absolute; right: var(--space-6); bottom: var(--space-6); z-index: 2; padding: var(--space-2) var(--space-3); border: 0; background: none; color: var(--ink-muted); font: var(--weight-label) var(--text-sm)/var(--leading-control) var(--font-sans); cursor: pointer; transition: opacity .5s 1.2s; }
 .replay:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 :is(.door-full, .door-shut) .replay { opacity: 0; pointer-events: none; transition: none; }
+/* Skip: the same quiet button in the same corner, only while the opening plays. */
+.skip { display: none; position: fixed; right: var(--space-6); bottom: var(--space-6); z-index: 4; padding: var(--space-2) var(--space-3); border: 0; background: none; color: var(--ink-muted); font: var(--weight-label) var(--text-sm)/var(--leading-control) var(--font-sans); cursor: pointer; }
+.skip:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+:is(.door-full, .door-shut) .skip { display: block; }
 .door-snap .entry * { transition: none !important; }
 
 /* ---------- 3. Projects: one big card at a time ---------- */
@@ -174,8 +178,8 @@ body.door-landing {
   .intro { top: 66px; width: 272px; }
   .door-full .intro { top: calc(66px + var(--space-6)); } /* the door starts higher; the headline stays put */
   .intro img { width: 84px; }
-  .intro-name { margin-top: var(--space-6); font-size: var(--text-lg); }
-  .intro-role { max-width: 260px; margin-bottom: var(--space-6); font-size: var(--text-md); }
+  .intro-name { margin-top: 18px; font-size: var(--text-lg); }
+  .intro-role { max-width: 260px; margin-top: 6px; margin-bottom: var(--space-6); font-size: var(--text-md); }
   .intro h1 { font-size: 30px; }
   .intro a { margin-top: 20px; font-size: var(--text-md); }
 

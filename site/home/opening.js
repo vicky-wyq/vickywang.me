@@ -2,7 +2,7 @@
    1. The headline is there with a gap. "both" comes from the left and "sides" from the right to fill it.
    2. They squeeze, and that pushes the two labels out: beside the headline, or under it on a phone.
    3. The door forms and the labels go to their places.
-   It plays once per visit, and never for reduced motion or a link to a section. Without it the page is simply open. */
+   Skip or scrolling down ends it. It plays once per visit, and never for reduced motion or a link to a section. Without it the page is simply open. */
 (() => {
   const root = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,7 +20,10 @@
   const phone = matchMedia('(max-width: 860px)'); // the same width as in home.css: the two sides are under the door
   let timers = [], running = [];
 
+  const opening = () => root.classList.contains('door-full') || root.classList.contains('door-shut');
+
   const meetAndPush = () => {
+    if (!opening()) return; // skipped already
     const both = document.querySelector('.both'), sides = document.querySelector('.sides');
     const b = both.getBoundingClientRect(), s = sides.getBoundingClientRect();
     const h1 = parseFloat(getComputedStyle(document.querySelector('.intro h1')).fontSize);
@@ -77,6 +80,7 @@
     timers.forEach(clearTimeout);
     running.forEach((a) => a.cancel());
     running = [];
+    document.querySelector('.replay').style.pointerEvents = '';
     const moves = !still.matches;
     root.classList.add('door-snap', 'door-full'); // back to the start, without animating
     root.classList.remove('door-shut');
@@ -89,9 +93,36 @@
       setTimeout(() => running.forEach((a) => a.cancel()), shut + RISE + 1200),
     ];
   };
+  // Skip: go straight to the finished page. For the button, and for anyone who just starts to scroll.
+  const skip = () => {
+    if (!opening()) return;
+    timers.forEach(clearTimeout);
+    running.forEach((a) => a.cancel());
+    running = [];
+    root.classList.add('door-snap');
+    root.classList.remove('door-full', 'door-shut');
+    const replay = document.querySelector('.replay');
+    if (replay) replay.style.pointerEvents = 'none'; // it is in the same place: a double click must not start it again
+    timers = [
+      setTimeout(() => root.classList.remove('door-snap'), 60),
+      setTimeout(() => { if (replay) replay.style.pointerEvents = ''; }, 700),
+    ];
+  };
+  addEventListener('click', (e) => { if (e.target.closest?.('.skip')) skip(); });
+  addEventListener('wheel', (e) => { if (e.deltaY > 0) skip(); }, { passive: true });
+  addEventListener('touchmove', skip, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && running.length) skip(); });
+  addEventListener('keydown', (e) => { if (['Escape', 'ArrowDown', 'PageDown', 'End'].includes(e.key)) skip(); });
+
   let seen = false;
   try { seen = sessionStorage.getItem('door-opened'); sessionStorage.setItem('door-opened', '1'); } catch {}
   if (seen || location.hash || still.matches) return;
   root.classList.add('door-full');
-  addEventListener('DOMContentLoaded', () => Promise.race([document.fonts.ready, new Promise((go) => setTimeout(go, 1500))]).then(window.openTheDoor));
+  // A tab opened in the background waits with the headline until someone looks at it. Leaving the tab ends the opening.
+  const seenNow = () => new Promise((go) => {
+    if (!document.hidden) return go();
+    document.addEventListener('visibilitychange', () => go(), { once: true });
+  });
+  addEventListener('DOMContentLoaded', () => Promise.race([document.fonts.ready, new Promise((go) => setTimeout(go, 1500))])
+    .then(seenNow).then(() => { if (opening()) window.openTheDoor(); }));
 })();
