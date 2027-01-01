@@ -12,30 +12,7 @@
   <meta property="og:description" content="I design both sides of a marketplace: what renters see and what providers run.">
   <meta property="og:image" content="https://vickywang.me/thumbnails/workstory.png">
   <meta name="twitter:card" content="summary_large_image">
-  <!-- The opening: one color, where "both sides" snaps into place, then the door, then the page. It plays once per visit, and never
-       for reduced motion or a link to a section. Without this script the page is simply open. -->
-  <script>
-    (() => {
-      const root = document.documentElement;
-      let timers = [];
-      // Also used by the Replay button (home.js).
-      window.openTheDoor = () => {
-        timers.forEach(clearTimeout);
-        root.classList.add('door-snap', 'door-full'); // back to the start, without animating
-        root.classList.remove('door-shut');
-        timers = [
-          setTimeout(() => root.classList.remove('door-snap'), 60),
-          setTimeout(() => root.classList.replace('door-full', 'door-shut'), 1450),
-          setTimeout(() => root.classList.remove('door-shut'), 2400),
-        ];
-      };
-      let seen = false;
-      try { seen = sessionStorage.getItem('door-opened'); sessionStorage.setItem('door-opened', '1'); } catch {}
-      if (seen || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      root.classList.add('door-full');
-      addEventListener('DOMContentLoaded', window.openTheDoor);
-    })();
-  </script>
+  <script src="/home/opening.js?v=1"></script>
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
@@ -43,7 +20,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=charcoal-20261106">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=charcoal-20261106">
   <link rel="stylesheet" href="/site.css?v=112">
-  <link rel="stylesheet" href="/home/home.css?v=14">
+  <link rel="stylesheet" href="/home/home.css?v=15">
   <script src="/js/controls.js?v=home-link" defer></script>
   <script src="/home/home.js?v=1" defer></script>
   <script src="/analytics.js?v=production-hosts" defer></script>
@@ -58,7 +35,7 @@
           <img src="/home/images/vicky.png" width="93" height="93" alt="Vicky Wang">
           <p class="intro-name">Vicky Wang</p>
           <p class="intro-role">Senior UX Designer at BabyQuip, a baby gear rental marketplace</p>
-          <h1>I design <span class="pick">both sides</span> of a marketplace</h1>
+          <h1><span class="rest">I design</span> <span class="both">both</span> <span class="sides">sides</span> <span class="rest">of a marketplace</span></h1>
           <a href="/resume/?from=workstory">Resume</a>
         </div>
       </div>

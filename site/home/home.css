@@ -6,7 +6,6 @@
 
 body.door-landing {
   --door-room: #f4efe6;
-  --select: #1c9cf0; /* the selection box in the opening */
   margin: 0;
   background: var(--bg);
   color: var(--ink);
@@ -50,42 +49,20 @@ body.door-landing {
 .intro a { margin-top: calc(26 * var(--u)); font-size: max(15px, 18 * var(--u)); color: var(--ink); text-underline-offset: 4px; }
 .intro > :not(h1) { transition: opacity .5s .5s; }
 
-/* The opening, while the color fills the screen: "both sides" is a selected layer, a little crooked.
-   It snaps straight, a guide shows that it lines up, and the box is gone before the door forms. */
-.intro h1, .pick { position: relative; }
-.pick { display: inline-block; }
-.pick::before, .intro h1::after { content: ""; position: absolute; opacity: 0; pointer-events: none; }
-.pick::before {
-  --corner: linear-gradient(var(--select) 0 0);
-  --inside: linear-gradient(var(--surface) 0 0);
-  inset: -5px -8px;
-  background:
-    var(--inside) left 1.5px top 1.5px / 6px 6px, var(--inside) right 1.5px top 1.5px / 6px 6px,
-    var(--inside) left 1.5px bottom 1.5px / 6px 6px, var(--inside) right 1.5px bottom 1.5px / 6px 6px,
-    var(--corner) left top / 9px 9px, var(--corner) right top / 9px 9px,
-    var(--corner) left bottom / 9px 9px, var(--corner) right bottom / 9px 9px,
-    var(--corner) left 4px top / 1.5px 100%, var(--corner) right 4px top / 1.5px 100%,
-    var(--corner) left top 4px / 100% 1.5px, var(--corner) left bottom 4px / 100% 1.5px;
-  background-repeat: no-repeat;
-}
-.intro h1::after { top: calc(1.16em - .5px); left: -16%; right: -16%; height: 1.5px; background: var(--select); }
-.door-full .pick { animation: pick-word 1.4s both; }
-.door-full .pick::before { animation: pick-box 1.4s both; }
-.door-full .intro h1::after { animation: pick-guide 1.4s both; }
-@keyframes pick-word {
-  0%, 45% { transform: translate(.34em, -.12em) rotate(-5deg); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
-  68%, 100% { transform: none; }
-}
-@keyframes pick-box { 0%, 84% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes pick-guide {
-  0%, 56% { opacity: 1; transform: scaleX(0); animation-timing-function: ease-out; }
-  70%, 84% { opacity: 1; transform: none; }
-  100% { opacity: 0; transform: none; }
+/* The opening, while the color fills the screen (the movement is in opening.js): the headline waits with a gap,
+   lighter than the two words that fill it. It turns dark when the door forms. */
+.both, .sides { display: inline-block; }
+.both { position: relative; }
+.intro .rest:first-child { position: relative; z-index: 1; background: var(--door-room); } /* "both" passes behind it */
+@media (prefers-reduced-motion: no-preference) {
+  .rest { transition: color .8s; }
+  .door-full .rest { color: color-mix(in srgb, var(--ink) 42%, var(--door-room)); }
+  .door-full :is(.both, .sides) { opacity: 0; } /* until they come in */
 }
 
 /* Each side: its name, then two projects. One sits beside the door, one at its foot, each with a line to it. */
 .side, .mini { position: absolute; width: calc(234 * var(--u)); }
-.side { top: calc(50% - 216 * var(--u)); font-size: max(15px, 16 * var(--u)); font-weight: var(--weight-label); transition: opacity .5s .35s; } /* the names come first, then the projects */
+.side { transform-origin: 0 50%; white-space: nowrap; top: calc(50% - 216 * var(--u)); font-size: max(15px, 16 * var(--u)); font-weight: var(--weight-label); transition: opacity .5s .35s; } /* the names come first, then the projects */
 .mini { color: var(--ink); text-decoration: none; transition: opacity .6s .7s; }
 .mini--mid { transition-delay: .8s; }
 .mini--low { transition-delay: .9s; }
@@ -203,7 +180,7 @@ body.door-landing {
   .intro a { margin-top: 20px; font-size: var(--text-md); }
 
   .side, .mini, .side--renter, .side--provider, .mini--renter, .mini--provider { position: static; width: auto; }
-  .side { grid-row: 2; }
+  .entry .side { position: relative; inset: auto; z-index: 3; grid-row: 2; } /* above the door while it fills the screen */
   .mini--top { grid-row: 3; }
   .mini--mid, .mini--low { grid-row: 4; }
   .mini--mid ~ .mini--renter.mini--low { grid-row: 5; }

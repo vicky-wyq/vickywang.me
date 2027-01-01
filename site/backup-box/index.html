@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Vicky Wang · Product Designer · Marketplace + Platform UX</title>
+  <meta name="description" content="Product designer for products where the hard part is the system. I simplify complex consumer, B2B, and platform products — marketplaces, operational workflows, and partner integrations.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://vickywang.me/">
+  <meta property="og:title" content="Vicky Wang — Product Designer, Marketplace + Platform UX">
+  <meta property="og:description" content="Product design across marketplace supply, demand, and platform operations.">
+  <meta property="og:url" content="https://vickywang.me/">
+  <meta property="og:image" content="https://vickywang.me/thumbnails/landing.png?v=door2">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- The opening: one color, where "both sides" snaps into place, then the door, then the page. It plays once per visit, and never
+       for reduced motion or a link to a section. Without this script the page is simply open. -->
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let timers = [];
+      // Also used by the Replay button (home.js).
+      window.openTheDoor = () => {
+        timers.forEach(clearTimeout);
+        root.classList.add('door-snap', 'door-full'); // back to the start, without animating
+        root.classList.remove('door-shut');
+        timers = [
+          setTimeout(() => root.classList.remove('door-snap'), 60),
+          setTimeout(() => root.classList.replace('door-full', 'door-shut'), 1450),
+          setTimeout(() => root.classList.remove('door-shut'), 2400),
+        ];
+      };
+      let seen = false;
+      try { seen = sessionStorage.getItem('backup-box-opened'); sessionStorage.setItem('backup-box-opened', '1'); } catch {}
+      if (seen || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      root.classList.add('door-full');
+      addEventListener('DOMContentLoaded', window.openTheDoor);
+    })();
+  </script>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico?v=charcoal-20261106" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=charcoal-20261106">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=charcoal-20261106">
+  <link rel="manifest" href="/site.webmanifest?v=charcoal-20261106">
+  <link rel="stylesheet" href="/site.css?v=112">
+  <link rel="stylesheet" href="/backup-box/home.css">
+  <script src="/js/controls.js?v=home-link" defer></script>
+  <script src="/backup-box/home.js" defer></script>
+  <script src="/analytics.js?v=production-hosts" defer></script>
+</head>
+
+<body class="door-landing">
+  <main>
+    <header class="entry">
+      <div class="door">
+        <div class="room"></div>
+        <div class="intro">
+          <img src="/home/images/vicky.png" width="93" height="93" alt="Vicky Wang">
+          <p class="intro-name">Vicky Wang</p>
+          <p class="intro-role">Senior UX Designer at BabyQuip, a baby gear rental marketplace</p>
+          <h1>I design <span class="pick">both sides</span> of a marketplace</h1>
+          <a href="/resume/">Resume</a>
+        </div>
+      </div>
+      <p class="side side--renter">What renters see</p>
+      <p class="side side--provider">What providers run</p>
+      <a class="mini mini--renter mini--top" href="#vrbo"><span class="mini-name">Vrbo partner integration</span> <strong>17% → 34%</strong> <span class="mini-label">Vrbo mobile travelers reaching shopping</span></a>
+      <a class="mini mini--renter mini--low" href="#checkout"><span class="mini-name">Checkout redesign</span> <strong>77% → 80%</strong> <span class="mini-label">mobile web checkout completion</span></a>
+      <a class="mini mini--provider mini--top" href="#inventory"><span class="mini-name">Inventory management</span> <strong>9 → 0</strong> <span class="mini-label">providers raising gear&#8209;management problems in the yearly survey</span></a>
+      <a class="mini mini--provider mini--low" href="#packages"><span class="mini-name">Standardized rental packages</span> <strong>27% → 39%</strong> <span class="mini-label">of providers with a standard package</span></a>
+      <button class="replay" type="button"><span aria-hidden="true">↻</span> Replay</button>
+    </header>
+
+    <div class="projects" id="work">
+      <article class="project project--renter" id="vrbo" aria-labelledby="vrbo-name">
+        <div class="project-text">
+          <p class="project-number" aria-hidden="true">1</p>
+          <h2 id="vrbo-name">Vrbo partner integration</h2>
+          <p>Travelers picked gear in Vrbo, then had to pick it again.</p>
+          <p class="project-change">Travelers land on the gear they picked, with their trip details.</p>
+          <p class="project-result"><strong>17% → 34%</strong> Vrbo mobile travelers reaching shopping</p>
+          <button class="project-link" type="button" data-open-dialog="project-dialog" data-summary="I redesigned the entry so travelers land on the gear they picked, with their trip details filled in." aria-haspopup="dialog" aria-describedby="vrbo-name">Ask for the full case study <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="compare compare--phone">
+          <img src="/home/images/vrbo_after.jpg" width="560" height="1210" alt="Vrbo partner integration, after the redesign" loading="lazy">
+          <img class="compare-before" src="/home/images/vrbo_before.jpg" width="560" height="1210" alt="Vrbo partner integration, before the redesign" loading="lazy">
+          <span class="compare-tag compare-tag--before" aria-hidden="true">Before</span><span class="compare-tag compare-tag--after" aria-hidden="true">After</span>
+          <span class="compare-line" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="22" step="0.5" aria-label="Vrbo partner integration: how much of the old design to show">
+        </div>
+      </article>
+      <article class="project project--renter" id="checkout" aria-labelledby="checkout-name">
+        <div class="project-text">
+          <p class="project-number" aria-hidden="true">2</p>
+          <h2 id="checkout-name">Checkout redesign</h2>
+          <p>Renters had to answer a marketing question before they could pay.</p>
+          <p class="project-change">Fewer questions before payment, so more renters finish checkout.</p>
+          <p class="project-result"><strong>77% → 80%</strong> mobile web checkout completion</p>
+          <button class="project-link" type="button" data-open-dialog="project-dialog" data-summary="I kept only what an order needs: moved the marketing survey to after booking, cut the questions about children, and removed links that led people away." aria-haspopup="dialog" aria-describedby="checkout-name">Ask for the full case study <span aria-hidden="true">→</span></button>
+        </div>
+        <ol class="steps">
+          <li><p>First, they pay</p><img src="/home/images/checkout_pay.svg?v=2" width="558" height="1210" alt="Checkout on a phone, ending with the Complete Reservation button" loading="lazy"></li>
+          <li><p>Then, the question</p><img src="/home/images/checkout_question.svg?v=2" width="558" height="1210" alt="Reservation confirmed, followed by How did you hear about us?" loading="lazy"></li>
+        </ol>
+      </article>
+      <article class="project project--provider" id="inventory" aria-labelledby="inventory-name">
+        <div class="project-text">
+          <p class="project-number" aria-hidden="true">3</p>
+          <h2 id="inventory-name">Inventory management</h2>
+          <p>Busy providers with about 150 items started over for each type of gear.</p>
+          <p class="project-change">All their gear is on one page now, with filters that stay in place.</p>
+          <p class="project-result"><strong>9 → 0</strong> providers raising gear&#8209;management problems in the yearly survey</p>
+          <button class="project-link" type="button" data-open-dialog="project-dialog" data-summary="I turned four screens into one, so providers can scan and arrange all their gear in one place." aria-haspopup="dialog" aria-describedby="inventory-name">Ask for the full case study <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="compare compare--wide">
+          <img src="/home/images/inventory_after.jpg" width="1293" height="732" alt="Inventory management, after the redesign" loading="lazy">
+          <img class="compare-before" src="/home/images/inventory_before.jpg" width="1293" height="732" alt="Inventory management, before the redesign" loading="lazy">
+          <span class="compare-tag compare-tag--before" aria-hidden="true">Before</span><span class="compare-tag compare-tag--after" aria-hidden="true">After</span>
+          <span class="compare-line" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="22" step="0.5" aria-label="Inventory management: how much of the old design to show">
+        </div>
+      </article>
+      <article class="project project--provider" id="packages" aria-labelledby="packages-name">
+        <div class="project-text">
+          <p class="project-number" aria-hidden="true">4</p>
+          <h2 id="packages-name">Standardized rental packages</h2>
+          <p>Each provider built packages their own way, so renters couldn’t shop for one.</p>
+          <p class="project-change">Now providers start from ready-made packages, and renters can find them before choosing a provider.</p>
+          <p class="project-result"><strong>27% → 39%</strong> of providers with a standard package</p>
+          <button class="project-link" type="button" data-open-dialog="project-dialog" data-summary="I redesigned package management to put BabyQuip’s standard packages first and help providers add missing gear, so renters can shop for packages before choosing a provider." aria-haspopup="dialog" aria-describedby="packages-name">Ask for the full case study <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="compare compare--wide">
+          <img src="/home/images/packages_after.jpg" width="1293" height="732" alt="Standardized rental packages, after the redesign: a page of ready-made packages to choose from" loading="lazy">
+          <img class="compare-before" src="/home/images/packages_before.jpg" width="1293" height="732" alt="Standardized rental packages, before the redesign: a form to build a package" loading="lazy">
+          <span class="compare-tag compare-tag--before" aria-hidden="true">Before</span><span class="compare-tag compare-tag--after" aria-hidden="true">After</span>
+          <span class="compare-line" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="22" step="0.5" aria-label="Standardized rental packages: how much of the old design to show">
+        </div>
+      </article>
+    </div>
+
+    <section class="block" id="ai" aria-labelledby="ai-heading">
+      <p class="block-label">Design + AI</p>
+      <h2 class="block-heading" id="ai-heading">I set the direction. AI speeds up the rest.</h2>
+      <p class="text-body">This site: hand-coded in 2020, rebuilt with AI in 2026 on shared tokens.</p>
+      <button class="btn btn-sm btn-secondary" type="button" data-open-dialog="ai-dialog" aria-haspopup="dialog">See how I split the work</button>
+    </section>
+
+    <section class="block" id="about" aria-labelledby="about-heading">
+      <p class="block-label">About</p>
+      <h2 class="block-heading" id="about-heading">I trained as an architect.</h2>
+      <p class="text-body">A building only works when structure, circulation and budget work together. Marketplaces are the same: provider tools, booking flows and partner integrations have to agree.</p>
+      <p class="block-label block-label--sub">Earlier: BookYourPet · UX Designer, 2021–24</p>
+      <p class="text-body">Sole designer for a B2B subscription platform for pet-care businesses, covering service setup, scheduling and booking.</p>
+    </section>
+
+    <section class="block" id="contact" aria-labelledby="contact-heading">
+      <p class="block-label">Contact</p>
+      <h2 class="block-heading" id="contact-heading">Open to conversations about marketplace and platform design.</h2>
+      <div class="contact-links">
+        <button class="btn btn-sm btn-primary" id="copy-email" type="button" data-email="vickyw.design@gmail.com">Copy email</button>
+        <a class="text-action" href="https://www.linkedin.com/in/vicky-wyq/">LinkedIn</a>
+        <a class="text-action" href="https://github.com/vicky-wyq">GitHub</a>
+        <a class="text-action" href="/resume/">Resume</a>
+        <span id="copy-email-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2020–2026 Vicky Wang</span><span>Designed and built by Vicky Wang, with AI.</span>
+  </footer>
+
+  <dialog class="dialog" id="project-dialog" aria-labelledby="project-title">
+    <button class="close" type="button" aria-label="Close case study details"><span aria-hidden="true">×</span></button>
+    <p class="block-label">Case study</p>
+    <h2 id="project-title">Full case study</h2>
+    <p class="text-body dialog-summary"></p>
+    <p class="text-body">Full case study available on request.</p>
+    <div class="contact-links">
+      <button class="btn btn-sm btn-primary" type="button" data-email="vickyw.design@gmail.com" data-status="project-copy-email-status">Copy email</button>
+      <a class="text-action" href="https://www.linkedin.com/in/vicky-wyq/">LinkedIn</a>
+      <span id="project-copy-email-status" role="status" aria-live="polite"></span>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="ai-dialog" aria-labelledby="ai-title">
+    <button class="close" type="button" aria-label="Close Design and AI details"><span aria-hidden="true">×</span></button>
+    <p class="block-label">How I work with AI</p>
+    <h2 id="ai-title">I use AI at every stage, differently each time.</h2>
+    <p class="text-body">I think the problem through and set the direction before asking AI to challenge it or work through the details.</p>
+    <h3>How I split the work</h3>
+    <table class="split">
+      <thead><tr><th scope="col">Area</th><th scope="col">I lead</th><th scope="col">AI helps</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Frame</th><td>Set the direction</td><td>Check my thinking for gaps</td></tr>
+        <tr><th scope="row">System</th><td>Bring business constraints and legacy context</td><td>Surface common marketplace patterns</td></tr>
+        <tr><th scope="row">Detail</th><td>Pick one and cut the rest</td><td>Generate options quickly</td></tr>
+        <tr><th scope="row">Evidence</th><td>Build the funnels and cross-check sources</td><td>Pull data outside analytics</td></tr>
+        <tr><th scope="row">Build</th><td>Set the design tokens</td><td>Write markup and styles</td></tr>
+      </tbody>
+    </table>
+    <p class="text-body">I move between these in any order. Sometimes a small detail changes the whole system. If explaining the context takes longer than doing the work, I do it myself.</p>
+    <h3>What I catch</h3>
+    <ul class="text-list">
+      <li>Advice that fits a generic marketplace but not this one</li>
+      <li>Too much small text, and the main point under-emphasized</li>
+      <li>Numbers I haven’t checked against a second source</li>
+      <li>Hard-coded values and styles that drift from the tokens</li>
+    </ul>
+    <p class="text-body">AI optimizes for making everything clear. Someone still has to decide what to leave out.</p>
+    <p class="text-body"><strong>This site is one example.</strong> Hand-coded in 2020, rebuilt with AI in 2026. Shared type, color, and spacing tokens keep the pages consistent.</p>
+    <a class="text-action" href="https://github.com/vicky-wyq/vickywang.me">GitHub</a>
+  </dialog>
+</body>
+</html>
